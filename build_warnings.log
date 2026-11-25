@@ -1,0 +1,575 @@
+Processing esp32-generic-6ch (board: esp32doit-devkit-v1; framework: arduino; platform: https://github.com/platformio/platform-espressif32.git)
+--------------------------------------------------------------------------------
+Verbose mode can be enabled via `-v, --verbose` option
+Compressing UI script(s)
+0
+0
+Compressed
+
+
+
+Not buildfs. New version.
+Build number: 6843
+Rebuilding filesystem file nlittlefs.bin
+Processing esp32-generic-6ch (board: esp32doit-devkit-v1; framework: arduino; platform: https://github.com/platformio/platform-espressif32.git)
+----------------------------------------------------------------------------------------------------------------------------------------
+Verbose mode can be enabled via `-v, --verbose` option
+Compressing UI script(s)
+0
+0
+Compressed
+
+
+
+Building filesystem. No new version. BUILD_TARGETS:
+['buildfs']
+CONFIGURATION: https://docs.platformio.org/page/boards/espressif32/esp32doit-devkit-v1.html
+PLATFORM: Espressif 32 (8.0.0+sha.05b886f) > DOIT ESP32 DEVKIT V1
+HARDWARE: ESP32 240MHz, 320KB RAM, 4MB Flash
+DEBUG: Current (cmsis-dap) External (cmsis-dap, esp-bridge, esp-prog, iot-bus-jtag, jlink, minimodule, olimex-arm-usb-ocd, olimex-arm-usb-ocd-h, olimex-arm-usb-tiny-h, olimex-jtag-tiny, tumpa)
+PACKAGES: 
+ - framework-arduinoespressif32 @ 2.0.16+sha.5492733 
+ - framework-arduinoespressif32-esp32-libs @ 3.3.12 
+ - tool-esptool @ 2.50400.0 (5.4.0) 
+ - tool-mklittlefs @ 1.203.210628 (2.3) 
+ - tool-riscv32-esp-elf-gdb @ 12.1.0+20221002 
+ - tool-xtensa-esp-elf-gdb @ 12.1.0+20221002 
+ - toolchain-riscv32-esp @ 14.2.0+20260121 
+ - toolchain-xtensa-esp-elf @ 14.2.0+20260121
+LDF: Library Dependency Finder -> https://bit.ly/configure-pio-ldf
+LDF Modes: Finder ~ chain, Compatibility ~ soft
+Found 44 compatible libraries
+Scanning dependencies...
+Dependency Graph
+|-- ESPAsyncWebServer @ 3.12.1
+|-- ArduinoJson @ 6.21.6
+|-- NTPClient @ 3.2.1
+|-- modbus-esp8266 @ 4.1.0+sha.2996663
+|-- RTClib @ 2.1.4
+|-- SPI @ 2.0.0
+|-- ESP8266 Influxdb @ 3.13.2
+|-- DallasTemperature @ 3.11.0
+|-- OneWire @ 2.3.8
+|-- ESP32Ping @ 1.7.0
+|-- SPIFFS @ 2.0.0
+|-- AsyncTCP @ 3.6.1
+|-- EEPROM @ 2.0.0
+|-- HTTPClient @ 2.0.0
+|-- HTTPUpdate @ 2.0.0
+|-- LittleFS @ 2.0.0
+|-- Update @ 2.0.0
+|-- WiFi @ 2.0.0
+Building in release mode
+Post build. Building filesystem. No new version. BUILD_TARGETS:
+['buildfs']
+Building FS image from 'data' directory to .pio/build/esp32-generic-6ch/littlefs.bin
+/data/amazon_ca.pem
+/data/favicon-32x32.png
+/data/templates.json
+/data/sectigo_ca.pem
+/data/favicon.ico
+/data/version.txt
+/data/GTS_Root_R4.pem
+/data/favicon-16x16.png
+/data/GEANTOVRSACA4.cer
+/data/variable-info.json
+/ui3.html
+/css/uwx3oza.css.gz
+/css/dashboard.css.gz
+/css/bootstrap.min.css.gz
+/cache/base.txt
+/update.html
+/js/chart.min.3.9.1-withluxon.js.gz
+/js/bootstrap.bundle.min.js.gz
+/js/jquery-3.6.0.min.js.gz
+/js/lang.fi.js
+/js/arska-ui.js.gz
+/js/lang.en.js
+/js/feather.min.js.gz
+===================================================== [SUCCESS] Took 1.04 seconds =====================================================
+
+Environment        Status    Duration
+-----------------  --------  ------------
+esp32-generic-6ch  SUCCESS   00:00:01.041
+===================================================== 1 succeeded in 00:00:01.041 =====================================================
+Processing esp32s3 (board: esp32-s3-devkitc-1; framework: arduino; platform: https://github.com/platformio/platform-espressif32.git)
+----------------------------------------------------------------------------------------------------------------------------------------
+Verbose mode can be enabled via `-v, --verbose` option
+Compressing UI script(s)
+0
+0
+Compressed
+
+
+
+Building filesystem. No new version. BUILD_TARGETS:
+['buildfs']
+CONFIGURATION: https://docs.platformio.org/page/boards/espressif32/esp32-s3-devkitc-1.html
+PLATFORM: Espressif 32 (8.0.0+sha.05b886f) > Espressif ESP32-S3-DevKitC-1-N8 (8 MB QD, No PSRAM)
+HARDWARE: ESP32S3 240MHz, 320KB RAM, 8MB Flash
+DEBUG: Current (esp-builtin) On-board (esp-builtin) External (cmsis-dap, esp-bridge, esp-prog, iot-bus-jtag, jlink, minimodule, olimex-arm-usb-ocd, olimex-arm-usb-ocd-h, olimex-arm-usb-tiny-h, olimex-jtag-tiny, tumpa)
+PACKAGES: 
+ - framework-arduinoespressif32 @ 2.0.16+sha.5492733 
+ - framework-arduinoespressif32-esp32s3-libs @ 3.3.12 
+ - tool-esptool @ 2.50400.0 (5.4.0) 
+ - tool-mklittlefs @ 1.203.210628 (2.3) 
+ - tool-riscv32-esp-elf-gdb @ 12.1.0+20221002 
+ - tool-xtensa-esp-elf-gdb @ 12.1.0+20221002 
+ - toolchain-riscv32-esp @ 14.2.0+20260121 
+ - toolchain-xtensa-esp-elf @ 14.2.0+20260121
+LDF: Library Dependency Finder -> https://bit.ly/configure-pio-ldf
+LDF Modes: Finder ~ chain, Compatibility ~ soft
+Found 44 compatible libraries
+Scanning dependencies...
+Dependency Graph
+|-- ESPAsyncWebServer @ 3.12.1
+|-- ArduinoJson @ 6.21.6
+|-- NTPClient @ 3.2.1
+|-- modbus-esp8266 @ 4.1.0+sha.2996663
+|-- RTClib @ 2.1.4
+|-- SPI @ 2.0.0
+|-- ESP8266 Influxdb @ 3.13.2
+|-- DallasTemperature @ 3.11.0
+|-- OneWire @ 2.3.8
+|-- ESP32Ping @ 1.7.0
+|-- SPIFFS @ 2.0.0
+|-- AsyncTCP @ 3.6.1
+|-- EEPROM @ 2.0.0
+|-- HTTPClient @ 2.0.0
+|-- HTTPUpdate @ 2.0.0
+|-- LittleFS @ 2.0.0
+|-- Update @ 2.0.0
+|-- WiFi @ 2.0.0
+Building in release mode
+Post build. Building filesystem. No new version. BUILD_TARGETS:
+['buildfs']
+Building FS image from 'data' directory to .pio/build/esp32s3/littlefs.bin
+/data/amazon_ca.pem
+/data/favicon-32x32.png
+/data/templates.json
+/data/sectigo_ca.pem
+/data/favicon.ico
+/data/version.txt
+/data/GTS_Root_R4.pem
+/data/favicon-16x16.png
+/data/GEANTOVRSACA4.cer
+/data/variable-info.json
+/ui3.html
+/css/uwx3oza.css.gz
+/css/dashboard.css.gz
+/css/bootstrap.min.css.gz
+/cache/base.txt
+/update.html
+/js/chart.min.3.9.1-withluxon.js.gz
+/js/bootstrap.bundle.min.js.gz
+/js/jquery-3.6.0.min.js.gz
+/js/lang.fi.js
+/js/arska-ui.js.gz
+/js/lang.en.js
+/js/feather.min.js.gz
+===================================================== [SUCCESS] Took 1.05 seconds =====================================================
+
+Environment    Status    Duration
+-------------  --------  ------------
+esp32s3        SUCCESS   00:00:01.049
+===================================================== 1 succeeded in 00:00:01.049 =====================================================
+CONFIGURATION: https://docs.platformio.org/page/boards/espressif32/esp32doit-devkit-v1.html
+PLATFORM: Espressif 32 (8.0.0+sha.05b886f) > DOIT ESP32 DEVKIT V1
+HARDWARE: ESP32 240MHz, 320KB RAM, 4MB Flash
+DEBUG: Current (cmsis-dap) External (cmsis-dap, esp-bridge, esp-prog, iot-bus-jtag, jlink, minimodule, olimex-arm-usb-ocd, olimex-arm-usb-ocd-h, olimex-arm-usb-tiny-h, olimex-jtag-tiny, tumpa)
+PACKAGES: 
+ - framework-arduinoespressif32 @ 2.0.16+sha.5492733 
+ - framework-arduinoespressif32-esp32-libs @ 3.3.12 
+ - tool-esptool @ 2.50400.0 (5.4.0) 
+ - tool-riscv32-esp-elf-gdb @ 12.1.0+20221002 
+ - tool-xtensa-esp-elf-gdb @ 12.1.0+20221002 
+ - toolchain-riscv32-esp @ 14.2.0+20260121 
+ - toolchain-xtensa-esp-elf @ 14.2.0+20260121
+LDF: Library Dependency Finder -> https://bit.ly/configure-pio-ldf
+LDF Modes: Finder ~ chain, Compatibility ~ soft
+Found 44 compatible libraries
+Scanning dependencies...
+Dependency Graph
+|-- ESPAsyncWebServer @ 3.12.1
+|-- ArduinoJson @ 6.21.6
+|-- NTPClient @ 3.2.1
+|-- modbus-esp8266 @ 4.1.0+sha.2996663
+|-- RTClib @ 2.1.4
+|-- SPI @ 2.0.0
+|-- ESP8266 Influxdb @ 3.13.2
+|-- DallasTemperature @ 3.11.0
+|-- OneWire @ 2.3.8
+|-- ESP32Ping @ 1.7.0
+|-- SPIFFS @ 2.0.0
+|-- AsyncTCP @ 3.6.1
+|-- EEPROM @ 2.0.0
+|-- HTTPClient @ 2.0.0
+|-- HTTPUpdate @ 2.0.0
+|-- LittleFS @ 2.0.0
+|-- Update @ 2.0.0
+|-- WiFi @ 2.0.0
+Building in release mode
+Compiling .pio/build/esp32-generic-6ch/src/channel_stats.cpp.o
+Compiling .pio/build/esp32-generic-6ch/src/channels.cpp.o
+Compiling .pio/build/esp32-generic-6ch/src/config_storage.cpp.o
+Compiling .pio/build/esp32-generic-6ch/src/forecast_prices.cpp.o
+In file included from src/channel_stats.cpp:1:
+include/arska_common.h:92:9: warning: "DYNAMIC_JSON_DOCUMENT_SIZE" redefined
+   92 | #define DYNAMIC_JSON_DOCUMENT_SIZE 4096
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from .pio/libdeps/esp32-generic-6ch/ESPAsyncWebServer/src/ESPAsyncWebServer.h:1813,
+                 from include/arska_common.h:87:
+.pio/libdeps/esp32-generic-6ch/ESPAsyncWebServer/src/AsyncJson.h:15:9: note: this is the location of the previous definition
+   15 | #define DYNAMIC_JSON_DOCUMENT_SIZE 1024
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~
+include/arska_common.h:320:9: warning: "STR" redefined
+  320 | #define STR(a) STR2(a)
+      |         ^~~
+In file included from .pio/libdeps/esp32-generic-6ch/ESPAsyncWebServer/src/ESPAsyncWebServer.h:68:
+.pio/libdeps/esp32-generic-6ch/ESPAsyncWebServer/src/./literals.h:21:9: note: this is the location of the previous definition
+   21 | #define STR(name)                name
+      |         ^~~
+In file included from src/channels.cpp:1:
+include/arska_common.h:92:9: warning: "DYNAMIC_JSON_DOCUMENT_SIZE" redefined
+   92 | #define DYNAMIC_JSON_DOCUMENT_SIZE 4096
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from .pio/libdeps/esp32-generic-6ch/ESPAsyncWebServer/src/ESPAsyncWebServer.h:1813,
+                 from include/arska_common.h:87:
+.pio/libdeps/esp32-generic-6ch/ESPAsyncWebServer/src/AsyncJson.h:15:9: note: this is the location of the previous definition
+   15 | #define DYNAMIC_JSON_DOCUMENT_SIZE 1024
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~
+include/arska_common.h:320:9: warning: "STR" redefined
+  320 | #define STR(a) STR2(a)
+      |         ^~~
+In file included from .pio/libdeps/esp32-generic-6ch/ESPAsyncWebServer/src/ESPAsyncWebServer.h:68:
+.pio/libdeps/esp32-generic-6ch/ESPAsyncWebServer/src/./literals.h:21:9: note: this is the location of the previous definition
+   21 | #define STR(name)                name
+      |         ^~~
+In file included from src/config_storage.cpp:1:
+include/arska_common.h:92:9: warning: "DYNAMIC_JSON_DOCUMENT_SIZE" redefined
+   92 | #define DYNAMIC_JSON_DOCUMENT_SIZE 4096
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from .pio/libdeps/esp32-generic-6ch/ESPAsyncWebServer/src/ESPAsyncWebServer.h:1813,
+                 from include/arska_common.h:87:
+.pio/libdeps/esp32-generic-6ch/ESPAsyncWebServer/src/AsyncJson.h:15:9: note: this is the location of the previous definition
+   15 | #define DYNAMIC_JSON_DOCUMENT_SIZE 1024
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~
+include/arska_common.h:320:9: warning: "STR" redefined
+  320 | #define STR(a) STR2(a)
+      |         ^~~
+In file included from .pio/libdeps/esp32-generic-6ch/ESPAsyncWebServer/src/ESPAsyncWebServer.h:68:
+.pio/libdeps/esp32-generic-6ch/ESPAsyncWebServer/src/./literals.h:21:9: note: this is the location of the previous definition
+   21 | #define STR(name)                name
+      |         ^~~
+In file included from src/forecast_prices.cpp:1:
+include/arska_common.h:92:9: warning: "DYNAMIC_JSON_DOCUMENT_SIZE" redefined
+   92 | #define DYNAMIC_JSON_DOCUMENT_SIZE 4096
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from .pio/libdeps/esp32-generic-6ch/ESPAsyncWebServer/src/ESPAsyncWebServer.h:1813,
+                 from include/arska_common.h:87:
+.pio/libdeps/esp32-generic-6ch/ESPAsyncWebServer/src/AsyncJson.h:15:9: note: this is the location of the previous definition
+   15 | #define DYNAMIC_JSON_DOCUMENT_SIZE 1024
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~
+include/arska_common.h:320:9: warning: "STR" redefined
+  320 | #define STR(a) STR2(a)
+      |         ^~~
+In file included from .pio/libdeps/esp32-generic-6ch/ESPAsyncWebServer/src/ESPAsyncWebServer.h:68:
+.pio/libdeps/esp32-generic-6ch/ESPAsyncWebServer/src/./literals.h:21:9: note: this is the location of the previous definition
+   21 | #define STR(name)                name
+      |         ^~~
+In file included from /home/olli/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/freertos/include/freertos/portable.h:51,
+                 from /home/olli/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/freertos/include/freertos/FreeRTOS.h:63,
+                 from /home/olli/.platformio/packages/framework-arduinoespressif32/cores/esp32/Arduino.h:33,
+                 from /home/olli/.platformio/packages/framework-arduinoespressif32/libraries/FS/src/FS.h:25,
+                 from /home/olli/.platformio/packages/framework-arduinoespressif32/libraries/LittleFS/src/LittleFS.h:17,
+                 from include/arska_common.h:60:
+/home/olli/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/freertos/port/xtensa/include/freertos/portmacro.h:613:48: warning: ignoring attribute 'section (".iram1.24")' because it conflicts with previous 'section (".iram1.22")' [-Wattributes]
+  613 | static inline bool IRAM_ATTR xPortCanYield(void)
+      |                                                ^
+/home/olli/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/freertos/port/xtensa/include/freertos/portmacro.h:343:30: note: previous declaration here
+  343 | static inline bool IRAM_ATTR xPortCanYield(void);
+      |                              ^~~~~~~~~~~~~
+/home/olli/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/freertos/port/xtensa/include/freertos/portmacro.h:632:55: warning: ignoring attribute 'section (".iram1.25")' because it conflicts with previous 'section (".iram1.23")' [-Wattributes]
+  632 | static inline BaseType_t IRAM_ATTR xPortGetCoreID(void)
+      |                                                       ^
+/home/olli/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/freertos/port/xtensa/include/freertos/portmacro.h:385:36: note: previous declaration here
+  385 | static inline BaseType_t IRAM_ATTR xPortGetCoreID(void);
+      |                                    ^~~~~~~~~~~~~~
+In file included from /home/olli/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/freertos/include/freertos/portable.h:51,
+                 from /home/olli/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/freertos/include/freertos/FreeRTOS.h:63,
+                 from /home/olli/.platformio/packages/framework-arduinoespressif32/cores/esp32/Arduino.h:33,
+                 from /home/olli/.platformio/packages/framework-arduinoespressif32/libraries/FS/src/FS.h:25,
+                 from /home/olli/.platformio/packages/framework-arduinoespressif32/libraries/LittleFS/src/LittleFS.h:17,
+                 from include/arska_common.h:60:
+/home/olli/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/freertos/port/xtensa/include/freertos/portmacro.h:613:48: warning: ignoring attribute 'section (".iram1.24")' because it conflicts with previous 'section (".iram1.22")' [-Wattributes]
+  613 | static inline bool IRAM_ATTR xPortCanYield(void)
+      |                                                ^
+/home/olli/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/freertos/port/xtensa/include/freertos/portmacro.h:343:30: note: previous declaration here
+  343 | static inline bool IRAM_ATTR xPortCanYield(void);
+      |                              ^~~~~~~~~~~~~
+/home/olli/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/freertos/port/xtensa/include/freertos/portmacro.h:632:55: warning: ignoring attribute 'section (".iram1.25")' because it conflicts with previous 'section (".iram1.23")' [-Wattributes]
+  632 | static inline BaseType_t IRAM_ATTR xPortGetCoreID(void)
+      |                                                       ^
+/home/olli/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/freertos/port/xtensa/include/freertos/portmacro.h:385:36: note: previous declaration here
+  385 | static inline BaseType_t IRAM_ATTR xPortGetCoreID(void);
+      |                                    ^~~~~~~~~~~~~~
+In file included from /home/olli/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/freertos/include/freertos/portable.h:51,
+                 from /home/olli/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/freertos/include/freertos/FreeRTOS.h:63,
+                 from /home/olli/.platformio/packages/framework-arduinoespressif32/cores/esp32/Arduino.h:33,
+                 from /home/olli/.platformio/packages/framework-arduinoespressif32/libraries/FS/src/FS.h:25,
+                 from /home/olli/.platformio/packages/framework-arduinoespressif32/libraries/LittleFS/src/LittleFS.h:17,
+                 from include/arska_common.h:60:
+/home/olli/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/freertos/port/xtensa/include/freertos/portmacro.h:613:48: warning: ignoring attribute 'section (".iram1.24")' because it conflicts with previous 'section (".iram1.22")' [-Wattributes]
+  613 | static inline bool IRAM_ATTR xPortCanYield(void)
+      |                                                ^
+/home/olli/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/freertos/port/xtensa/include/freertos/portmacro.h:343:30: note: previous declaration here
+  343 | static inline bool IRAM_ATTR xPortCanYield(void);
+      |                              ^~~~~~~~~~~~~
+/home/olli/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/freertos/port/xtensa/include/freertos/portmacro.h:632:55: warning: ignoring attribute 'section (".iram1.25")' because it conflicts with previous 'section (".iram1.23")' [-Wattributes]
+  632 | static inline BaseType_t IRAM_ATTR xPortGetCoreID(void)
+      |                                                       ^
+/home/olli/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/freertos/port/xtensa/include/freertos/portmacro.h:385:36: note: previous declaration here
+  385 | static inline BaseType_t IRAM_ATTR xPortGetCoreID(void);
+      |                                    ^~~~~~~~~~~~~~
+In file included from /home/olli/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/freertos/include/freertos/portable.h:51,
+                 from /home/olli/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/freertos/include/freertos/FreeRTOS.h:63,
+                 from /home/olli/.platformio/packages/framework-arduinoespressif32/cores/esp32/Arduino.h:33,
+                 from /home/olli/.platformio/packages/framework-arduinoespressif32/libraries/FS/src/FS.h:25,
+                 from /home/olli/.platformio/packages/framework-arduinoespressif32/libraries/LittleFS/src/LittleFS.h:17,
+                 from include/arska_common.h:60:
+/home/olli/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/freertos/port/xtensa/include/freertos/portmacro.h:613:48: warning: ignoring attribute 'section (".iram1.24")' because it conflicts with previous 'section (".iram1.22")' [-Wattributes]
+  613 | static inline bool IRAM_ATTR xPortCanYield(void)
+      |                                                ^
+/home/olli/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/freertos/port/xtensa/include/freertos/portmacro.h:343:30: note: previous declaration here
+  343 | static inline bool IRAM_ATTR xPortCanYield(void);
+      |                              ^~~~~~~~~~~~~
+/home/olli/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/freertos/port/xtensa/include/freertos/portmacro.h:632:55: warning: ignoring attribute 'section (".iram1.25")' because it conflicts with previous 'section (".iram1.23")' [-Wattributes]
+  632 | static inline BaseType_t IRAM_ATTR xPortGetCoreID(void)
+      |                                                       ^
+/home/olli/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/freertos/port/xtensa/include/freertos/portmacro.h:385:36: note: previous declaration here
+  385 | static inline BaseType_t IRAM_ATTR xPortGetCoreID(void);
+      |                                    ^~~~~~~~~~~~~~
+Compiling .pio/build/esp32-generic-6ch/src/han_p1.cpp.o
+In file included from src/han_p1.cpp:1:
+include/arska_common.h:92:9: warning: "DYNAMIC_JSON_DOCUMENT_SIZE" redefined
+   92 | #define DYNAMIC_JSON_DOCUMENT_SIZE 4096
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from .pio/libdeps/esp32-generic-6ch/ESPAsyncWebServer/src/ESPAsyncWebServer.h:1813,
+                 from include/arska_common.h:87:
+.pio/libdeps/esp32-generic-6ch/ESPAsyncWebServer/src/AsyncJson.h:15:9: note: this is the location of the previous definition
+   15 | #define DYNAMIC_JSON_DOCUMENT_SIZE 1024
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~
+include/arska_common.h:320:9: warning: "STR" redefined
+  320 | #define STR(a) STR2(a)
+      |         ^~~
+In file included from .pio/libdeps/esp32-generic-6ch/ESPAsyncWebServer/src/ESPAsyncWebServer.h:68:
+.pio/libdeps/esp32-generic-6ch/ESPAsyncWebServer/src/./literals.h:21:9: note: this is the location of the previous definition
+   21 | #define STR(name)                name
+      |         ^~~
+In file included from /home/olli/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/freertos/include/freertos/portable.h:51,
+                 from /home/olli/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/freertos/include/freertos/FreeRTOS.h:63,
+                 from /home/olli/.platformio/packages/framework-arduinoespressif32/cores/esp32/Arduino.h:33,
+                 from /home/olli/.platformio/packages/framework-arduinoespressif32/libraries/FS/src/FS.h:25,
+                 from /home/olli/.platformio/packages/framework-arduinoespressif32/libraries/LittleFS/src/LittleFS.h:17,
+                 from include/arska_common.h:60:
+/home/olli/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/freertos/port/xtensa/include/freertos/portmacro.h:613:48: warning: ignoring attribute 'section (".iram1.24")' because it conflicts with previous 'section (".iram1.22")' [-Wattributes]
+  613 | static inline bool IRAM_ATTR xPortCanYield(void)
+      |                                                ^
+/home/olli/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/freertos/port/xtensa/include/freertos/portmacro.h:343:30: note: previous declaration here
+  343 | static inline bool IRAM_ATTR xPortCanYield(void);
+      |                              ^~~~~~~~~~~~~
+/home/olli/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/freertos/port/xtensa/include/freertos/portmacro.h:632:55: warning: ignoring attribute 'section (".iram1.25")' because it conflicts with previous 'section (".iram1.23")' [-Wattributes]
+  632 | static inline BaseType_t IRAM_ATTR xPortGetCoreID(void)
+      |                                                       ^
+/home/olli/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/freertos/port/xtensa/include/freertos/portmacro.h:385:36: note: previous declaration here
+  385 | static inline BaseType_t IRAM_ATTR xPortGetCoreID(void);
+      |                                    ^~~~~~~~~~~~~~
+Compiling .pio/build/esp32-generic-6ch/src/main.cpp.o
+Compiling .pio/build/esp32-generic-6ch/src/modbus_inverters.cpp.o
+In file included from src/main.cpp:1:
+include/arska_common.h:92:9: warning: "DYNAMIC_JSON_DOCUMENT_SIZE" redefined
+   92 | #define DYNAMIC_JSON_DOCUMENT_SIZE 4096
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from .pio/libdeps/esp32-generic-6ch/ESPAsyncWebServer/src/ESPAsyncWebServer.h:1813,
+                 from include/arska_common.h:87:
+.pio/libdeps/esp32-generic-6ch/ESPAsyncWebServer/src/AsyncJson.h:15:9: note: this is the location of the previous definition
+   15 | #define DYNAMIC_JSON_DOCUMENT_SIZE 1024
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~
+include/arska_common.h:320:9: warning: "STR" redefined
+  320 | #define STR(a) STR2(a)
+      |         ^~~
+In file included from .pio/libdeps/esp32-generic-6ch/ESPAsyncWebServer/src/ESPAsyncWebServer.h:68:
+.pio/libdeps/esp32-generic-6ch/ESPAsyncWebServer/src/./literals.h:21:9: note: this is the location of the previous definition
+   21 | #define STR(name)                name
+      |         ^~~
+In file included from /home/olli/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/freertos/include/freertos/portable.h:51,
+                 from /home/olli/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/freertos/include/freertos/FreeRTOS.h:63,
+                 from /home/olli/.platformio/packages/framework-arduinoespressif32/cores/esp32/Arduino.h:33,
+                 from /home/olli/.platformio/packages/framework-arduinoespressif32/libraries/FS/src/FS.h:25,
+                 from /home/olli/.platformio/packages/framework-arduinoespressif32/libraries/LittleFS/src/LittleFS.h:17,
+                 from include/arska_common.h:60:
+/home/olli/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/freertos/port/xtensa/include/freertos/portmacro.h:613:48: warning: ignoring attribute 'section (".iram1.24")' because it conflicts with previous 'section (".iram1.22")' [-Wattributes]
+  613 | static inline bool IRAM_ATTR xPortCanYield(void)
+      |                                                ^
+/home/olli/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/freertos/port/xtensa/include/freertos/portmacro.h:343:30: note: previous declaration here
+  343 | static inline bool IRAM_ATTR xPortCanYield(void);
+      |                              ^~~~~~~~~~~~~
+/home/olli/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/freertos/port/xtensa/include/freertos/portmacro.h:632:55: warning: ignoring attribute 'section (".iram1.25")' because it conflicts with previous 'section (".iram1.23")' [-Wattributes]
+  632 | static inline BaseType_t IRAM_ATTR xPortGetCoreID(void)
+      |                                                       ^
+/home/olli/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/freertos/port/xtensa/include/freertos/portmacro.h:385:36: note: previous declaration here
+  385 | static inline BaseType_t IRAM_ATTR xPortGetCoreID(void);
+      |                                    ^~~~~~~~~~~~~~
+src/han_p1.cpp:253:51: warning: ignoring attribute 'section (".iram1.30")' because it conflicts with previous 'section (".iram1.28")' [-Wattributes]
+  253 | void IRAM_ATTR receive_energy_meter_han_triggered()
+      |                                                   ^
+include/arska_common.h:983:16: note: previous declaration here
+  983 | void IRAM_ATTR receive_energy_meter_han_triggered();
+      |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/han_p1.cpp:262:50: warning: ignoring attribute 'section (".iram1.31")' because it conflicts with previous 'section (".iram1.29")' [-Wattributes]
+  262 | void IRAM_ATTR receive_energy_meter_han_direct_2()
+      |                                                  ^
+include/arska_common.h:984:16: note: previous declaration here
+  984 | void IRAM_ATTR receive_energy_meter_han_direct_2();
+      |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from src/modbus_inverters.cpp:1:
+include/arska_common.h:92:9: warning: "DYNAMIC_JSON_DOCUMENT_SIZE" redefined
+   92 | #define DYNAMIC_JSON_DOCUMENT_SIZE 4096
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from .pio/libdeps/esp32-generic-6ch/ESPAsyncWebServer/src/ESPAsyncWebServer.h:1813,
+                 from include/arska_common.h:87:
+.pio/libdeps/esp32-generic-6ch/ESPAsyncWebServer/src/AsyncJson.h:15:9: note: this is the location of the previous definition
+   15 | #define DYNAMIC_JSON_DOCUMENT_SIZE 1024
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~
+include/arska_common.h:320:9: warning: "STR" redefined
+  320 | #define STR(a) STR2(a)
+      |         ^~~
+In file included from .pio/libdeps/esp32-generic-6ch/ESPAsyncWebServer/src/ESPAsyncWebServer.h:68:
+.pio/libdeps/esp32-generic-6ch/ESPAsyncWebServer/src/./literals.h:21:9: note: this is the location of the previous definition
+   21 | #define STR(name)                name
+      |         ^~~
+In file included from /home/olli/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/freertos/include/freertos/portable.h:51,
+                 from /home/olli/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/freertos/include/freertos/FreeRTOS.h:63,
+                 from /home/olli/.platformio/packages/framework-arduinoespressif32/cores/esp32/Arduino.h:33,
+                 from /home/olli/.platformio/packages/framework-arduinoespressif32/libraries/FS/src/FS.h:25,
+                 from /home/olli/.platformio/packages/framework-arduinoespressif32/libraries/LittleFS/src/LittleFS.h:17,
+                 from include/arska_common.h:60:
+/home/olli/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/freertos/port/xtensa/include/freertos/portmacro.h:613:48: warning: ignoring attribute 'section (".iram1.24")' because it conflicts with previous 'section (".iram1.22")' [-Wattributes]
+  613 | static inline bool IRAM_ATTR xPortCanYield(void)
+      |                                                ^
+/home/olli/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/freertos/port/xtensa/include/freertos/portmacro.h:343:30: note: previous declaration here
+  343 | static inline bool IRAM_ATTR xPortCanYield(void);
+      |                              ^~~~~~~~~~~~~
+/home/olli/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/freertos/port/xtensa/include/freertos/portmacro.h:632:55: warning: ignoring attribute 'section (".iram1.25")' because it conflicts with previous 'section (".iram1.23")' [-Wattributes]
+  632 | static inline BaseType_t IRAM_ATTR xPortGetCoreID(void)
+      |                                                       ^
+/home/olli/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/freertos/port/xtensa/include/freertos/portmacro.h:385:36: note: previous declaration here
+  385 | static inline BaseType_t IRAM_ATTR xPortGetCoreID(void);
+      |                                    ^~~~~~~~~~~~~~
+Compiling .pio/build/esp32-generic-6ch/src/ota_elering.cpp.o
+Compiling .pio/build/esp32-generic-6ch/src/sensors_temp.cpp.o
+src/main.cpp: In function 'void calculate_time_based_variables()':
+src/main.cpp:2163:44: error: no matching function for call to 'max(long int, time_t)'
+ 2163 |       long estimated_available_energy = max(0L, (current_period_start_ts + NETTING_PERIOD_SEC - period_started_real) * (period_power_fcst - (long)s.baseload) / 3600);
+      |                                         ~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /home/olli/.platformio/packages/toolchain-xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/algorithm:61,
+                 from /home/olli/.platformio/packages/framework-arduinoespressif32/cores/esp32/Arduino.h:184:
+/home/olli/.platformio/packages/toolchain-xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/bits/stl_algo.h:5715:5: note: candidate: 'template<class _Tp, class _Compare> _Tp std::max(initializer_list<_Tp>, _Compare)'
+ 5715 |     max(initializer_list<_Tp> __l, _Compare __comp)
+      |     ^~~
+/home/olli/.platformio/packages/toolchain-xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/bits/stl_algo.h:5715:5: note:   template argument deduction/substitution failed:
+src/main.cpp:2163:44: note:   mismatched types 'std::initializer_list<_Tp>' and 'long int'
+ 2163 |       long estimated_available_energy = max(0L, (current_period_start_ts + NETTING_PERIOD_SEC - period_started_real) * (period_power_fcst - (long)s.baseload) / 3600);
+      |                                         ~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/olli/.platformio/packages/toolchain-xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/bits/stl_algo.h:5705:5: note: candidate: 'template<class _Tp> _Tp std::max(initializer_list<_Tp>)'
+ 5705 |     max(initializer_list<_Tp> __l)
+      |     ^~~
+/home/olli/.platformio/packages/toolchain-xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/bits/stl_algo.h:5705:5: note:   candidate expects 1 argument, 2 provided
+In file included from /home/olli/.platformio/packages/toolchain-xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/array:43,
+                 from include/arska_common.h:1:
+/home/olli/.platformio/packages/toolchain-xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/bits/stl_algobase.h:303:5: note: candidate: 'template<class _Tp, class _Compare> const _Tp& std::max(const _Tp&, const _Tp&, _Compare)'
+  303 |     max(const _Tp& __a, const _Tp& __b, _Compare __comp)
+      |     ^~~
+/home/olli/.platformio/packages/toolchain-xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/bits/stl_algobase.h:303:5: note:   candidate expects 3 arguments, 2 provided
+/home/olli/.platformio/packages/toolchain-xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/bits/stl_algobase.h:257:5: note: candidate: 'template<class _Tp> const _Tp& std::max(const _Tp&, const _Tp&)'
+  257 |     max(const _Tp& __a, const _Tp& __b)
+      |     ^~~
+/home/olli/.platformio/packages/toolchain-xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/bits/stl_algobase.h:257:5: note:   template argument deduction/substitution failed:
+src/main.cpp:2163:44: note:   deduced conflicting types for parameter 'const _Tp' ('long int' and 'time_t' {aka 'long long int'})
+ 2163 |       long estimated_available_energy = max(0L, (current_period_start_ts + NETTING_PERIOD_SEC - period_started_real) * (period_power_fcst - (long)s.baseload) / 3600);
+      |                                         ~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from src/ota_elering.cpp:1:
+include/arska_common.h:92:9: warning: "DYNAMIC_JSON_DOCUMENT_SIZE" redefined
+   92 | #define DYNAMIC_JSON_DOCUMENT_SIZE 4096
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from .pio/libdeps/esp32-generic-6ch/ESPAsyncWebServer/src/ESPAsyncWebServer.h:1813,
+                 from include/arska_common.h:87:
+.pio/libdeps/esp32-generic-6ch/ESPAsyncWebServer/src/AsyncJson.h:15:9: note: this is the location of the previous definition
+   15 | #define DYNAMIC_JSON_DOCUMENT_SIZE 1024
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~
+include/arska_common.h:320:9: warning: "STR" redefined
+  320 | #define STR(a) STR2(a)
+      |         ^~~
+In file included from .pio/libdeps/esp32-generic-6ch/ESPAsyncWebServer/src/ESPAsyncWebServer.h:68:
+.pio/libdeps/esp32-generic-6ch/ESPAsyncWebServer/src/./literals.h:21:9: note: this is the location of the previous definition
+   21 | #define STR(name)                name
+      |         ^~~
+In file included from /home/olli/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/freertos/include/freertos/portable.h:51,
+                 from /home/olli/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/freertos/include/freertos/FreeRTOS.h:63,
+                 from /home/olli/.platformio/packages/framework-arduinoespressif32/cores/esp32/Arduino.h:33,
+                 from /home/olli/.platformio/packages/framework-arduinoespressif32/libraries/FS/src/FS.h:25,
+                 from /home/olli/.platformio/packages/framework-arduinoespressif32/libraries/LittleFS/src/LittleFS.h:17,
+                 from include/arska_common.h:60:
+/home/olli/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/freertos/port/xtensa/include/freertos/portmacro.h:613:48: warning: ignoring attribute 'section (".iram1.24")' because it conflicts with previous 'section (".iram1.22")' [-Wattributes]
+  613 | static inline bool IRAM_ATTR xPortCanYield(void)
+      |                                                ^
+/home/olli/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/freertos/port/xtensa/include/freertos/portmacro.h:343:30: note: previous declaration here
+  343 | static inline bool IRAM_ATTR xPortCanYield(void);
+      |                              ^~~~~~~~~~~~~
+/home/olli/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/freertos/port/xtensa/include/freertos/portmacro.h:632:55: warning: ignoring attribute 'section (".iram1.25")' because it conflicts with previous 'section (".iram1.23")' [-Wattributes]
+  632 | static inline BaseType_t IRAM_ATTR xPortGetCoreID(void)
+      |                                                       ^
+/home/olli/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/freertos/port/xtensa/include/freertos/portmacro.h:385:36: note: previous declaration here
+  385 | static inline BaseType_t IRAM_ATTR xPortGetCoreID(void);
+      |                                    ^~~~~~~~~~~~~~
+In file included from src/sensors_temp.cpp:1:
+include/arska_common.h:92:9: warning: "DYNAMIC_JSON_DOCUMENT_SIZE" redefined
+   92 | #define DYNAMIC_JSON_DOCUMENT_SIZE 4096
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from .pio/libdeps/esp32-generic-6ch/ESPAsyncWebServer/src/ESPAsyncWebServer.h:1813,
+                 from include/arska_common.h:87:
+.pio/libdeps/esp32-generic-6ch/ESPAsyncWebServer/src/AsyncJson.h:15:9: note: this is the location of the previous definition
+   15 | #define DYNAMIC_JSON_DOCUMENT_SIZE 1024
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~
+include/arska_common.h:320:9: warning: "STR" redefined
+  320 | #define STR(a) STR2(a)
+      |         ^~~
+In file included from .pio/libdeps/esp32-generic-6ch/ESPAsyncWebServer/src/ESPAsyncWebServer.h:68:
+.pio/libdeps/esp32-generic-6ch/ESPAsyncWebServer/src/./literals.h:21:9: note: this is the location of the previous definition
+   21 | #define STR(name)                name
+      |         ^~~
+*** [.pio/build/esp32-generic-6ch/src/main.cpp.o] Error 1
+In file included from /home/olli/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/freertos/include/freertos/portable.h:51,
+                 from /home/olli/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/freertos/include/freertos/FreeRTOS.h:63,
+                 from /home/olli/.platformio/packages/framework-arduinoespressif32/cores/esp32/Arduino.h:33,
+                 from /home/olli/.platformio/packages/framework-arduinoespressif32/libraries/FS/src/FS.h:25,
+                 from /home/olli/.platformio/packages/framework-arduinoespressif32/libraries/LittleFS/src/LittleFS.h:17,
+                 from include/arska_common.h:60:
+/home/olli/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/freertos/port/xtensa/include/freertos/portmacro.h:613:48: warning: ignoring attribute 'section (".iram1.24")' because it conflicts with previous 'section (".iram1.22")' [-Wattributes]
+  613 | static inline bool IRAM_ATTR xPortCanYield(void)
+      |                                                ^
+/home/olli/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/freertos/port/xtensa/include/freertos/portmacro.h:343:30: note: previous declaration here
+  343 | static inline bool IRAM_ATTR xPortCanYield(void);
+      |                              ^~~~~~~~~~~~~
+/home/olli/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/freertos/port/xtensa/include/freertos/portmacro.h:632:55: warning: ignoring attribute 'section (".iram1.25")' because it conflicts with previous 'section (".iram1.23")' [-Wattributes]
+  632 | static inline BaseType_t IRAM_ATTR xPortGetCoreID(void)
+      |                                                       ^
+/home/olli/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/freertos/port/xtensa/include/freertos/portmacro.h:385:36: note: previous declaration here
+  385 | static inline BaseType_t IRAM_ATTR xPortGetCoreID(void);
+      |                                    ^~~~~~~~~~~~~~
+========================== [FAILED] Took 9.33 seconds ==========================
+
+Environment        Status    Duration
+-----------------  --------  ------------
+esp32-generic-6ch  FAILED    00:00:09.330
+==================== 1 failed, 0 succeeded in 00:00:09.330 ====================

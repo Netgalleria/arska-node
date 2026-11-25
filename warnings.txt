@@ -1,0 +1,109 @@
+src/config_storage.cpp: In function 'void reset_config()':
+src/config_storage.cpp:52:26: warning: 'void* memset(void*, int, size_t)' clearing an object of type 'struct settings_struct' with no trivial copy-assignment; use assignment or value-initialization instead [-Wclass-memaccess]
+src/forecast_prices.cpp: In function 'bool get_price_data_entsoe()':
+src/forecast_prices.cpp:681:17: warning: format '%d' expects argument of type 'int', but argument 4 has type 'time_t' {aka 'long int'} [-Wformat=]
+src/forecast_prices.cpp:681:17: warning: format '%d' expects argument of type 'int', but argument 6 has type 'time_t' {aka 'long int'} [-Wformat=]
+src/forecast_prices.cpp:908:17: warning: format '%d' expects argument of type 'int', but argument 3 has type 'time_t' {aka 'long int'} [-Wformat=]
+src/forecast_prices.cpp:908:17: warning: format '%d' expects argument of type 'int', but argument 4 has type 'time_t' {aka 'long int'} [-Wformat=]
+src/forecast_prices.cpp:908:17: warning: format '%d' expects argument of type 'int', but argument 5 has type 'long int' [-Wformat=]
+src/forecast_prices.cpp:707:8: warning: variable 'save_on' set but not used [-Wunused-but-set-variable]
+src/channels.cpp: In function 'bool read_channel_stats_modbus(int)':
+src/channels.cpp:112:28: warning: unknown conversion type character ')' in format [-Wformat=]
+src/channels.cpp:112:28: warning: too many arguments for format [-Wformat-extra-args]
+src/channels.cpp: In function 'void calculate_channel_states()':
+src/channels.cpp:604:21: warning: format '%d' expects argument of type 'int', but argument 5 has type 'time_t' {aka 'long int'} [-Wformat=]
+src/channels.cpp: In function 'void set_relays(bool)':
+src/channels.cpp:813:24: warning: format '%ld' expects argument of type 'long int', but argument 3 has type 'int' [-Wformat=]
+src/channels.cpp:813:24: warning: format '%d' expects argument of type 'int', but argument 4 has type 'long int' [-Wformat=]
+src/channels.cpp:813:24: warning: format '%ld' expects a matching 'long int' argument [-Wformat=]
+src/config_storage.cpp: At global scope:
+src/config_storage.cpp:465:92: warning: left operand of comma operator has no effect [-Wunused-value]
+src/config_storage.cpp:465:95: warning: right operand of comma operator has no effect [-Wunused-value]
+src/config_storage.cpp:465:98: warning: right operand of comma operator has no effect [-Wunused-value]
+src/forecast_prices.cpp: In function 'bool get_renewable_forecast(uint8_t, timeSeries*)':
+src/forecast_prices.cpp:371:10: warning: 'actual_data' may be used uninitialized in this function [-Wmaybe-uninitialized]
+src/config_storage.cpp: In function 'void create_settings_doc(ArduinoJson::V6216PB2::DynamicJsonDocument&, bool)':
+src/config_storage.cpp:192:29: warning: '%02d' directive output may be truncated writing between 2 and 11 bytes into a region of size between 8 and 15 [-Wformat-truncation=]
+src/config_storage.cpp:192:29: note: directive argument in the range [-2147483647, 2147483647]
+src/config_storage.cpp:192:11: note: 'snprintf' output between 20 and 72 bytes into a destination of size 20
+src/han_p1.cpp: In function 'bool get_han_ts(const char*, time_t*)':
+src/han_p1.cpp:119:68: warning: suggest parentheses around comparison in operand of '&' [-Wparentheses]
+src/modbus_inverters.cpp: In function 'bool set_mbus_register_value(IPAddress, uint8_t, int, long int)':
+src/modbus_inverters.cpp:304:17: warning: format '%d' expects argument of type 'int', but argument 4 has type 'long int' [-Wformat=]
+src/modbus_inverters.cpp: In function 'bool read_inverter_sma_data(long int&, long int&)':
+src/modbus_inverters.cpp:362:30: warning: suggest parentheses around '&&' within '||' [-Wparentheses]
+src/main.cpp: In function 'long int channel_history_cumulative_minutes(int, int)':
+src/main.cpp:1338:10: warning: variable 'period_start' set but not used [-Wunused-but-set-variable]
+src/main.cpp: In function 'void process_settings_serial()':
+src/main.cpp:1580:28: warning: suggest parentheses around comparison in operand of '&' [-Wparentheses]
+src/main.cpp: In function 'void scan_and_store_wifis(bool, bool)':
+src/main.cpp:1662:21: warning: format '%ld' expects argument of type 'long int', but argument 5 has type 'int32_t' {aka 'int'} [-Wformat=]
+src/main.cpp:1663:25: warning: suggest parentheses around comparison in operand of '&' [-Wparentheses]
+src/main.cpp: In function 'void calculate_meter_based_variables()':
+src/main.cpp:2204:21: warning: format '%ld' expects argument of type 'long int', but argument 6 has type 'uint32_t' {aka 'unsigned int'} [-Wformat=]
+src/main.cpp: In function 'void calculate_price_rank_variables()':
+src/main.cpp:2442:17: warning: format '%ld' expects argument of type 'long int', but argument 4 has type 'int32_t' {aka 'int'} [-Wformat=]
+src/main.cpp:2442:17: warning: format '%ld' expects argument of type 'long int', but argument 5 has type 'int32_t' {aka 'int'} [-Wformat=]
+src/main.cpp: In function 'void onWebApplicationGet(AsyncWebServerRequest*)':
+src/main.cpp:2713:19: warning: variable 'json_ch_profiles' set but not used [-Wunused-but-set-variable]
+src/main.cpp: In function 'void read_energy_meter()':
+src/main.cpp:2815:17: warning: format '%lu' expects argument of type 'long unsigned int', but argument 5 has type 'uint32_t' {aka 'unsigned int'} [-Wformat=]
+src/main.cpp:2815:17: warning: format '%lu' expects argument of type 'long unsigned int', but argument 6 has type 'uint32_t' {aka 'unsigned int'} [-Wformat=]
+src/main.cpp: In function 'void read_production_meter()':
+src/main.cpp:2897:17: warning: format '%ld' expects argument of type 'long int', but argument 3 has type 'uint32_t' {aka 'unsigned int'} [-Wformat=]
+src/main.cpp:2897:17: warning: format '%ld' expects argument of type 'long int', but argument 5 has type 'uint32_t' {aka 'unsigned int'} [-Wformat=]
+src/main.cpp: In function 'bool connect_wifi()':
+src/main.cpp:3133:26: warning: format '%s' expects argument of type 'char*', but argument 4 has type 'String' [-Wformat=]
+src/main.cpp:3051:8: warning: variable 'create_wifi_ap' set but not used [-Wunused-but-set-variable]
+src/ota_elering.cpp: In function 'bool get_price_data_elering(char*)':
+src/ota_elering.cpp:200:107: warning: statement has no effect [-Wunused-value]
+src/ota_elering.cpp: In function 'void handleFirmwareUpdate(AsyncWebServerRequest*, const String&, size_t, uint8_t*, size_t, bool)':
+src/ota_elering.cpp:522:10: warning: variable 'content_len' set but not used [-Wunused-but-set-variable]
+src/sensors_temp.cpp: In function 'bool scan_sensors()':
+src/sensors_temp.cpp:88:25: warning: unknown conversion type character '\x0a' in format [-Wformat=]
+src/sensors_temp.cpp:88:25: warning: too many arguments for format [-Wformat-extra-args]
+src/main.cpp: In member function 'bool Variables::is_statement_true(statement_st*, bool, int)':
+src/main.cpp:1493:12: warning: '*((void*)& oper +16)' may be used uninitialized in this function [-Wmaybe-uninitialized]
+src/main.cpp:1520:12: warning: '*((void*)& oper +15)' may be used uninitialized in this function [-Wmaybe-uninitialized]
+src/main.cpp:1532:12: warning: '*((void*)& oper +14)' may be used uninitialized in this function [-Wmaybe-uninitialized]
+src/main.cpp:1545:12: warning: '*((void*)& oper +13)' may be used uninitialized in this function [-Wmaybe-uninitialized]
+src/main.cpp:1537:14: warning: '*((void*)& oper +12)' may be used uninitialized in this function [-Wmaybe-uninitialized]
+src/main.cpp:1540:14: warning: '*((void*)& oper +11)' may be used uninitialized in this function [-Wmaybe-uninitialized]
+src/ota_elering.cpp: In function 'bool get_price_data_elering(char*)':
+src/ota_elering.cpp:80:68: warning: '3A' directive output may be truncated writing 2 bytes into a region of size between 0 and 16 [-Wformat-truncation=]
+src/ota_elering.cpp:80:11: note: 'snprintf' output between 25 and 68 bytes into a destination of size 30
+src/ota_elering.cpp:82:64: warning: '3A' directive output may be truncated writing 2 bytes into a region of size between 0 and 16 [-Wformat-truncation=]
+src/ota_elering.cpp:82:11: note: 'snprintf' output between 25 and 68 bytes into a destination of size 30
+src/main.cpp: In function 'void log_msg(uint8_t, const char*, bool, bool)':
+src/main.cpp:342:23: warning: 'Z (' directive writing 3 bytes into a region of size between 0 and 16 [-Wformat-overflow=]
+src/main.cpp:342:12: note: 'sprintf' output between 25 and 86 bytes into a destination of size 35
+src/timeseries.cpp: In member function 'bool timeSeries::save_to_cache(time_t)':
+src/timeseries.cpp:82:17: warning: format '%d' expects argument of type 'int', but argument 4 has type 'time_t' {aka 'long int'} [-Wformat=]
+src/timeseries.cpp:82:17: warning: format '%d' expects argument of type 'int', but argument 5 has type 'time_t' {aka 'long int'} [-Wformat=]
+src/timeseries.cpp:82:17: warning: format '%lu' expects argument of type 'long unsigned int', but argument 7 has type 'unsigned int' [-Wformat=]
+src/timeseries.cpp: In member function 'bool timeSeries::read_from_cache(time_t)':
+src/timeseries.cpp:127:17: warning: format '%d' expects argument of type 'int', but argument 4 has type 'time_t' {aka 'long int'} [-Wformat=]
+src/timeseries.cpp:127:17: warning: format '%d' expects argument of type 'int', but argument 5 has type 'time_t' {aka 'long int'} [-Wformat=]
+src/timeseries.cpp:127:17: warning: format '%lu' expects argument of type 'long unsigned int', but argument 7 has type 'size_t' {aka 'unsigned int'} [-Wformat=]
+src/timeseries.cpp: In member function 'void timeSeries::debug_print(time_t, time_t, bool)':
+src/timeseries.cpp:244:17: warning: format '%d' expects argument of type 'int', but argument 6 has type 'long int' [-Wformat=]
+src/timeseries.cpp: In member function 'int timeSeries::get_period_rank(int, time_t, time_t, time_t, bool)':
+src/timeseries.cpp:325:17: warning: format '%d' expects argument of type 'int', but argument 8 has type 'time_t' {aka 'long int'} [-Wformat=]
+src/timeseries.cpp:325:17: warning: format '%d' expects argument of type 'int', but argument 9 has type 'time_t' {aka 'long int'} [-Wformat=]
+src/timeseries.cpp: In member function 'int timeSeries::get_period_rank_hour(int, time_t, time_t, time_t, bool)':
+src/timeseries.cpp:365:17: warning: format '%d' expects argument of type 'int', but argument 4 has type 'time_t' {aka 'long int'} [-Wformat=]
+src/timeseries.cpp:365:17: warning: format '%d' expects argument of type 'int', but argument 5 has type 'time_t' {aka 'long int'} [-Wformat=]
+src/timeseries.cpp:365:17: warning: format '%d' expects argument of type 'int', but argument 6 has type 'time_t' {aka 'long int'} [-Wformat=]
+src/timeseries.cpp:368:5: warning: variable 'period_avg' set but not used [-Wunused-but-set-variable]
+src/timeseries.cpp: In function 'void swap_price_timeseries()':
+src/timeseries.cpp:443:22: warning: format '%x' expects argument of type 'unsigned int', but argument 3 has type 'timeSeries*' [-Wformat=]
+src/timeseries.cpp:443:22: warning: format '%x' expects argument of type 'unsigned int', but argument 4 has type 'timeSeries*' [-Wformat=]
+src/web_handlers.cpp: In function 'void onScheduleUpdatePost(AsyncWebServerRequest*, uint8_t*, size_t, size_t, size_t)':
+src/web_handlers.cpp:114:21: warning: format '%d' expects argument of type 'int', but argument 5 has type 'time_t' {aka 'long int'} [-Wformat=]
+src/web_handlers.cpp:77:8: warning: variable 'channel_already_forced' set but not used [-Wunused-but-set-variable]
+src/timeseries.cpp: In member function 'bool timeSeries::save_to_cache(time_t)':
+src/timeseries.cpp:63:16: warning: 'sprintf' may write a terminating nul past the end of the destination [-Wformat-overflow=]
+src/timeseries.cpp:63:10: note: 'sprintf' output between 5 and 7 bytes into a destination of size 6
+src/timeseries.cpp: In member function 'bool timeSeries::read_from_cache(time_t)':
+src/timeseries.cpp:99:16: warning: 'sprintf' may write a terminating nul past the end of the destination [-Wformat-overflow=]
+src/timeseries.cpp:99:10: note: 'sprintf' output between 5 and 7 bytes into a destination of size 6

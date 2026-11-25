@@ -1,0 +1,545 @@
+
+# 2026-11-23 22:01:00.852600
++Analysoi tämä ESP32/PlatformIO-moduuli kriittisesti. Etsi ja listaa tiiviisti (tiedostonimi ja rivinumero/funktio):
++1. ESP32-muistiriskit (String-olioiden heap-fragmentaatio, ArduinoJson-puskurien koot, muistivuodot).
++2. Verkkopyyntöjen ja ulkoisten rajapintojen (HTTP/API/Shelly/EntsoE/FMI) virheenkäsittely- ja aikakatkaisupuutteet.
++3. FreeRTOS-, ajastin- (millis() overflow) ja synkronointivirheet.
++4. Konkreettiset parannusehdotukset. Jos koodi on tältä osin kunnossa, totea se lyhyesti.
+
+# 2026-11-23 22:01:00.853079
++Analysoi tämä ESP32/PlatformIO-moduuli kriittisesti. Etsi ja listaa tiiviisti (tiedostonimi ja rivinumero/funktio):
++1. ESP32-muistiriskit (String-olioiden heap-fragmentaatio, ArduinoJson-puskurien koot, muistivuodot).
++2. Verkkopyyntöjen ja ulkoisten rajapintojen (HTTP/API/Shelly/EntsoE/FMI) virheenkäsittely- ja aikakatkaisupuutteet.
++3. FreeRTOS-, ajastin- (millis() overflow) ja synkronointivirheet.
++4. Konkreettiset parannusehdotukset. Jos koodi on tältä osin kunnossa, totea se lyhyesti.
+
+# 2026-11-24 01:14:54.712039
++Analysoi tämä osa ESP32/Arduino-tiedostosta src/main.cpp (rivit 1–500). Etsi ja listaa tiiviisti funktion nimellä:
++1. ESP32-muistiriskit (String-olioiden heap-fragmentaatio, ArduinoJson-puskurien koot, muistivuodot).
++2. Verkkopyyntöjen (HTTP/API/Shelly/EntsoE/FMI) virheenkäsittely- ja aikakatkaisupuutteet.
++3. FreeRTOS-, ajastin- (millis() overflow) ja synkronointivirheet.
++4. Konkreettiset parannusehdotukset. Jos koodi on kunnossa, totea se lyhyesti.
+
+# 2026-11-24 01:14:54.712270
++Analysoi tämä osa ESP32/Arduino-tiedostosta src/main.cpp (rivit 1–500). Etsi ja listaa tiiviisti funktion nimellä:
++1. ESP32-muistiriskit (String-olioiden heap-fragmentaatio, ArduinoJson-puskurien koot, muistivuodot).
++2. Verkkopyyntöjen (HTTP/API/Shelly/EntsoE/FMI) virheenkäsittely- ja aikakatkaisupuutteet.
++3. FreeRTOS-, ajastin- (millis() overflow) ja synkronointivirheet.
++4. Konkreettiset parannusehdotukset. Jos koodi on kunnossa, totea se lyhyesti.
+
+# 2026-11-24 01:16:56.326675
++Analysoi osa tiedostosta src/main.cpp (rivit 251–750). Tiedostossa header_context.cpp on tiedoston alkuosa (includet, structit, globaalit muuttujat) ja README.md kertoo sovelluksen kokonaisarkkitehtuurin.
++Etsi ja listaa tiiviisti funktion nimellä:
++1. ESP32-muistiriskit (String-olioiden heap-fragmentaatio, ArduinoJson-puskurien koot, muistivuodot).
++2. Verkkopyyntöjen (HTTP/API/Shelly/EntsoE/FMI) virheenkäsittely- ja aikakatkaisupuutteet.
++3. FreeRTOS-, ajastin- (millis() overflow) ja synkronointivirheet.
++4. Konkreettiset parannusehdotukset. Älä valita globaaleista muuttujista, jotka on määritelty muualla. Jos koodi on kunnossa, totea se lyhyesti.
+
+# 2026-11-24 01:16:56.326956
++Analysoi osa tiedostosta src/main.cpp (rivit 251–750). Tiedostossa header_context.cpp on tiedoston alkuosa (includet, structit, globaalit muuttujat) ja README.md kertoo sovelluksen kokonaisarkkitehtuurin.
++Etsi ja listaa tiiviisti funktion nimellä:
++1. ESP32-muistiriskit (String-olioiden heap-fragmentaatio, ArduinoJson-puskurien koot, muistivuodot).
++2. Verkkopyyntöjen (HTTP/API/Shelly/EntsoE/FMI) virheenkäsittely- ja aikakatkaisupuutteet.
++3. FreeRTOS-, ajastin- (millis() overflow) ja synkronointivirheet.
++4. Konkreettiset parannusehdotukset. Älä valita globaaleista muuttujista, jotka on määritelty muualla. Jos koodi on kunnossa, totea se lyhyesti.
+
+# 2026-11-24 01:18:40.820588
++Analysoi osa tiedostosta src/main.cpp (rivit 751–1250). Tiedostossa header_context.cpp on tiedoston alkuosa (includet, structit, globaalit muuttujat) ja README.md kertoo sovelluksen kokonaisarkkitehtuurin.
++Etsi ja listaa tiiviisti funktion nimellä:
++1. ESP32-muistiriskit (String-olioiden heap-fragmentaatio, ArduinoJson-puskurien koot, muistivuodot).
++2. Verkkopyyntöjen (HTTP/API/Shelly/EntsoE/FMI) virheenkäsittely- ja aikakatkaisupuutteet.
++3. FreeRTOS-, ajastin- (millis() overflow) ja synkronointivirheet.
++4. Konkreettiset parannusehdotukset. Älä valita globaaleista muuttujista, jotka on määritelty muualla. Jos koodi on kunnossa, totea se lyhyesti.
+
+# 2026-11-24 01:18:40.820747
++Analysoi osa tiedostosta src/main.cpp (rivit 751–1250). Tiedostossa header_context.cpp on tiedoston alkuosa (includet, structit, globaalit muuttujat) ja README.md kertoo sovelluksen kokonaisarkkitehtuurin.
++Etsi ja listaa tiiviisti funktion nimellä:
++1. ESP32-muistiriskit (String-olioiden heap-fragmentaatio, ArduinoJson-puskurien koot, muistivuodot).
++2. Verkkopyyntöjen (HTTP/API/Shelly/EntsoE/FMI) virheenkäsittely- ja aikakatkaisupuutteet.
++3. FreeRTOS-, ajastin- (millis() overflow) ja synkronointivirheet.
++4. Konkreettiset parannusehdotukset. Älä valita globaaleista muuttujista, jotka on määritelty muualla. Jos koodi on kunnossa, totea se lyhyesti.
+
+# 2026-11-24 01:21:33.902495
++Analysoi tämä osa tiedostosta src/main.cpp (osa_001_rivit_1_942.cpp). Tiedostossa koko_kartta.txt on koko sovelluksen funktioiden ja globaalien muuttujien hakemisto.
++Etsi ja listaa tiiviisti funktion nimellä:
++1. ESP32-muistiriskit (String-olioiden heap-fragmentaatio, ArduinoJson-puskurien koot, muistivuodot).
++2. Verkkopyyntöjen (HTTP/API/Shelly/EntsoE/FMI) virheenkäsittely- ja aikakatkaisupuutteet.
++3. FreeRTOS-, ajastin- (millis() overflow) ja synkronointivirheet.
++4. Konkreettiset parannusehdotukset. Jos koodi on kunnossa, totea se lyhyesti.
+
+# 2026-11-24 01:21:33.902811
++Analysoi tämä osa tiedostosta src/main.cpp (osa_001_rivit_1_942.cpp). Tiedostossa koko_kartta.txt on koko sovelluksen funktioiden ja globaalien muuttujien hakemisto.
++Etsi ja listaa tiiviisti funktion nimellä:
++1. ESP32-muistiriskit (String-olioiden heap-fragmentaatio, ArduinoJson-puskurien koot, muistivuodot).
++2. Verkkopyyntöjen (HTTP/API/Shelly/EntsoE/FMI) virheenkäsittely- ja aikakatkaisupuutteet.
++3. FreeRTOS-, ajastin- (millis() overflow) ja synkronointivirheet.
++4. Konkreettiset parannusehdotukset. Jos koodi on kunnossa, totea se lyhyesti.
+
+# 2026-11-24 01:22:23.114676
++Analysoi tämä osa tiedostosta src/main.cpp (osa_002_rivit_943_1551.cpp). Tiedostossa koko_kartta.txt on koko sovelluksen funktioiden ja globaalien muuttujien hakemisto.
++Etsi ja listaa tiiviisti funktion nimellä:
++1. ESP32-muistiriskit (String-olioiden heap-fragmentaatio, ArduinoJson-puskurien koot, muistivuodot).
++2. Verkkopyyntöjen (HTTP/API/Shelly/EntsoE/FMI) virheenkäsittely- ja aikakatkaisupuutteet.
++3. FreeRTOS-, ajastin- (millis() overflow) ja synkronointivirheet.
++4. Konkreettiset parannusehdotukset. Jos koodi on kunnossa, totea se lyhyesti.
+
+# 2026-11-24 01:22:23.114990
++Analysoi tämä osa tiedostosta src/main.cpp (osa_002_rivit_943_1551.cpp). Tiedostossa koko_kartta.txt on koko sovelluksen funktioiden ja globaalien muuttujien hakemisto.
++Etsi ja listaa tiiviisti funktion nimellä:
++1. ESP32-muistiriskit (String-olioiden heap-fragmentaatio, ArduinoJson-puskurien koot, muistivuodot).
++2. Verkkopyyntöjen (HTTP/API/Shelly/EntsoE/FMI) virheenkäsittely- ja aikakatkaisupuutteet.
++3. FreeRTOS-, ajastin- (millis() overflow) ja synkronointivirheet.
++4. Konkreettiset parannusehdotukset. Jos koodi on kunnossa, totea se lyhyesti.
+
+# 2026-11-24 01:23:41.978274
++Analysoi tämä osa tiedostosta src/main.cpp (osa_003_rivit_1552_2006.cpp). Tiedostossa koko_kartta.txt on koko sovelluksen funktioiden ja globaalien muuttujien hakemisto.
++Etsi ja listaa tiiviisti funktion nimellä:
++1. ESP32-muistiriskit (String-olioiden heap-fragmentaatio, ArduinoJson-puskurien koot, muistivuodot).
++2. Verkkopyyntöjen (HTTP/API/Shelly/EntsoE/FMI) virheenkäsittely- ja aikakatkaisupuutteet.
++3. FreeRTOS-, ajastin- (millis() overflow) ja synkronointivirheet.
++4. Konkreettiset parannusehdotukset. Jos koodi on kunnossa, totea se lyhyesti.
+
+# 2026-11-24 01:23:41.978424
++Analysoi tämä osa tiedostosta src/main.cpp (osa_003_rivit_1552_2006.cpp). Tiedostossa koko_kartta.txt on koko sovelluksen funktioiden ja globaalien muuttujien hakemisto.
++Etsi ja listaa tiiviisti funktion nimellä:
++1. ESP32-muistiriskit (String-olioiden heap-fragmentaatio, ArduinoJson-puskurien koot, muistivuodot).
++2. Verkkopyyntöjen (HTTP/API/Shelly/EntsoE/FMI) virheenkäsittely- ja aikakatkaisupuutteet.
++3. FreeRTOS-, ajastin- (millis() overflow) ja synkronointivirheet.
++4. Konkreettiset parannusehdotukset. Jos koodi on kunnossa, totea se lyhyesti.
+
+# 2026-11-24 01:24:12.046777
++Analysoi tämä osa tiedostosta src/main.cpp (osa_004_rivit_2007_2471.cpp). Tiedostossa koko_kartta.txt on koko sovelluksen funktioiden ja globaalien muuttujien hakemisto.
++Etsi ja listaa tiiviisti funktion nimellä:
++1. ESP32-muistiriskit (String-olioiden heap-fragmentaatio, ArduinoJson-puskurien koot, muistivuodot).
++2. Verkkopyyntöjen (HTTP/API/Shelly/EntsoE/FMI) virheenkäsittely- ja aikakatkaisupuutteet.
++3. FreeRTOS-, ajastin- (millis() overflow) ja synkronointivirheet.
++4. Konkreettiset parannusehdotukset. Jos koodi on kunnossa, totea se lyhyesti.
+
+# 2026-11-24 01:24:12.047010
++Analysoi tämä osa tiedostosta src/main.cpp (osa_004_rivit_2007_2471.cpp). Tiedostossa koko_kartta.txt on koko sovelluksen funktioiden ja globaalien muuttujien hakemisto.
++Etsi ja listaa tiiviisti funktion nimellä:
++1. ESP32-muistiriskit (String-olioiden heap-fragmentaatio, ArduinoJson-puskurien koot, muistivuodot).
++2. Verkkopyyntöjen (HTTP/API/Shelly/EntsoE/FMI) virheenkäsittely- ja aikakatkaisupuutteet.
++3. FreeRTOS-, ajastin- (millis() overflow) ja synkronointivirheet.
++4. Konkreettiset parannusehdotukset. Jos koodi on kunnossa, totea se lyhyesti.
+
+# 2026-11-24 01:24:50.774702
++Analysoi tämä osa tiedostosta src/main.cpp (osa_005_rivit_2472_10695.cpp). Tiedostossa koko_kartta.txt on koko sovelluksen funktioiden ja globaalien muuttujien hakemisto.
++Etsi ja listaa tiiviisti funktion nimellä:
++1. ESP32-muistiriskit (String-olioiden heap-fragmentaatio, ArduinoJson-puskurien koot, muistivuodot).
++2. Verkkopyyntöjen (HTTP/API/Shelly/EntsoE/FMI) virheenkäsittely- ja aikakatkaisupuutteet.
++3. FreeRTOS-, ajastin- (millis() overflow) ja synkronointivirheet.
++4. Konkreettiset parannusehdotukset. Jos koodi on kunnossa, totea se lyhyesti.
+
+# 2026-11-24 01:24:50.774855
++Analysoi tämä osa tiedostosta src/main.cpp (osa_005_rivit_2472_10695.cpp). Tiedostossa koko_kartta.txt on koko sovelluksen funktioiden ja globaalien muuttujien hakemisto.
++Etsi ja listaa tiiviisti funktion nimellä:
++1. ESP32-muistiriskit (String-olioiden heap-fragmentaatio, ArduinoJson-puskurien koot, muistivuodot).
++2. Verkkopyyntöjen (HTTP/API/Shelly/EntsoE/FMI) virheenkäsittely- ja aikakatkaisupuutteet.
++3. FreeRTOS-, ajastin- (millis() overflow) ja synkronointivirheet.
++4. Konkreettiset parannusehdotukset. Jos koodi on kunnossa, totea se lyhyesti.
+
+# 2026-11-24 01:25:16.705887
++Lue koko edellä tuotettu osakohtainen analyysi (ANALYYSI.md), sovelluksen funktiohakemisto (koko_kartta.txt) ja README.md. Koosta niiden pohjalta kokonaisvaltainen yhteenveto:
++1. Mitkä ovat 5 kriittisintä koko sovelluksen vakauteen tai muistinkulutukseen vaikuttavaa riskiä?
++2. Miten tämä 10 000 rivin monoliittinen main.cpp kannattaisi pilkkoa järkeviksi C++-moduuleiksi (listaa ehdotetut tiedostot ja mitkä nykyiset funktiot siirtyisivät mihinkin tiedostoon)?
++3. Missä järjestyksessä parannukset kannattaa tehdä?
+
+# 2026-11-24 01:25:16.706248
++Lue koko edellä tuotettu osakohtainen analyysi (ANALYYSI.md), sovelluksen funktiohakemisto (koko_kartta.txt) ja README.md. Koosta niiden pohjalta kokonaisvaltainen yhteenveto:
++1. Mitkä ovat 5 kriittisintä koko sovelluksen vakauteen tai muistinkulutukseen vaikuttavaa riskiä?
++2. Miten tämä 10 000 rivin monoliittinen main.cpp kannattaisi pilkkoa järkeviksi C++-moduuleiksi (listaa ehdotetut tiedostot ja mitkä nykyiset funktiot siirtyisivät mihinkin tiedostoon)?
++3. Missä järjestyksessä parannukset kannattaa tehdä?
+
+# 2026-11-24 01:37:06.026896
++Analyze the C++ code in .tmp_palat/osa_001_rivit_1_942.cpp (a slice of ESP32 project src/main.cpp). Global symbols/functions are listed in .tmp_palat/symbolit.txt.
++List concise, actionable findings by function name:
++1. ESP32 memory risks (String heap fragmentation, ArduinoJson buffer sizing, leaks).
++2. Network/API robustness (HTTP/Shelly/EntsoE/FMI timeouts, missing error checks).
++3. FreeRTOS, millis() overflow, and concurrency/ISR issues.
++4. Concrete bug-fix or refactoring suggestions. Keep it brief.
+
+# 2026-11-24 01:37:06.027073
++Analyze the C++ code in .tmp_palat/osa_001_rivit_1_942.cpp (a slice of ESP32 project src/main.cpp). Global symbols/functions are listed in .tmp_palat/symbolit.txt.
++List concise, actionable findings by function name:
++1. ESP32 memory risks (String heap fragmentation, ArduinoJson buffer sizing, leaks).
++2. Network/API robustness (HTTP/Shelly/EntsoE/FMI timeouts, missing error checks).
++3. FreeRTOS, millis() overflow, and concurrency/ISR issues.
++4. Concrete bug-fix or refactoring suggestions. Keep it brief.
+
+# 2026-11-24 01:43:24.363063
++Analyze the C++ code in .tmp_palat/osa_002_rivit_943_1244.cpp (a slice of ESP32 project src/main.cpp). Global symbols/functions are listed in .tmp_palat/symbolit.txt.
++List concise, actionable findings by function name:
++1. ESP32 memory risks (String heap fragmentation, ArduinoJson buffer sizing, leaks).
++2. Network/API robustness (HTTP/Shelly/EntsoE/FMI timeouts, missing error checks).
++3. FreeRTOS, millis() overflow, and concurrency/ISR issues.
++4. Concrete bug-fix or refactoring suggestions. Keep it brief.
+
+# 2026-11-24 01:43:24.363231
++Analyze the C++ code in .tmp_palat/osa_002_rivit_943_1244.cpp (a slice of ESP32 project src/main.cpp). Global symbols/functions are listed in .tmp_palat/symbolit.txt.
++List concise, actionable findings by function name:
++1. ESP32 memory risks (String heap fragmentation, ArduinoJson buffer sizing, leaks).
++2. Network/API robustness (HTTP/Shelly/EntsoE/FMI timeouts, missing error checks).
++3. FreeRTOS, millis() overflow, and concurrency/ISR issues.
++4. Concrete bug-fix or refactoring suggestions. Keep it brief.
+
+# 2026-11-24 01:46:26.816214
++Analyze the C++ code in .tmp_palat/osa_003_rivit_1245_1551.cpp (a slice of ESP32 project src/main.cpp). Global symbols/functions are listed in .tmp_palat/symbolit.txt.
++List concise, actionable findings by function name:
++1. ESP32 memory risks (String heap fragmentation, ArduinoJson buffer sizing, leaks).
++2. Network/API robustness (HTTP/Shelly/EntsoE/FMI timeouts, missing error checks).
++3. FreeRTOS, millis() overflow, and concurrency/ISR issues.
++4. Concrete bug-fix or refactoring suggestions. Keep it brief.
+
+# 2026-11-24 01:46:26.816468
++Analyze the C++ code in .tmp_palat/osa_003_rivit_1245_1551.cpp (a slice of ESP32 project src/main.cpp). Global symbols/functions are listed in .tmp_palat/symbolit.txt.
++List concise, actionable findings by function name:
++1. ESP32 memory risks (String heap fragmentation, ArduinoJson buffer sizing, leaks).
++2. Network/API robustness (HTTP/Shelly/EntsoE/FMI timeouts, missing error checks).
++3. FreeRTOS, millis() overflow, and concurrency/ISR issues.
++4. Concrete bug-fix or refactoring suggestions. Keep it brief.
+
+# 2026-11-24 07:19:24.522674
++/exit
+
+# 2026-11-24 07:32:32.763469
++Analyze the C++ code in .tmp_palat/osa_001_rivit_1_350.cpp (a slice of ESP32 project src/main.cpp). Global symbols/functions are listed in .tmp_palat/symbolit.txt. List concise, actionable findings by function name covering: 1) ESP32 memory risks (String heap fragmentation, ArduinoJson buffer sizing, leaks), 2) Network/API robustness (HTTP/Shelly/EntsoE/FMI timeouts, missing error checks), 3) FreeRTOS, millis() overflow, and concurrency/ISR issues, 4) Concrete bug-fix or refactoring suggestions. Keep it brief.
+
+# 2026-11-24 07:32:32.763509
++Analyze the C++ code in .tmp_palat/osa_001_rivit_1_350.cpp (a slice of ESP32 project src/main.cpp). Global symbols/functions are listed in .tmp_palat/symbolit.txt. List concise, actionable findings by function name covering: 1) ESP32 memory risks (String heap fragmentation, ArduinoJson buffer sizing, leaks), 2) Network/API robustness (HTTP/Shelly/EntsoE/FMI timeouts, missing error checks), 3) FreeRTOS, millis() overflow, and concurrency/ISR issues, 4) Concrete bug-fix or refactoring suggestions. Keep it brief.
+
+# 2026-11-24 07:34:38.177633
++Analyze the C++ code in .tmp_palat/osa_002_rivit_351_700.cpp (a slice of ESP32 project src/main.cpp). Global symbols/functions are listed in .tmp_palat/symbolit.txt. List concise, actionable findings by function name covering: 1) ESP32 memory risks (String heap fragmentation, ArduinoJson buffer sizing, leaks), 2) Network/API robustness (HTTP/Shelly/EntsoE/FMI timeouts, missing error checks), 3) FreeRTOS, millis() overflow, and concurrency/ISR issues, 4) Concrete bug-fix or refactoring suggestions. Keep it brief.
+
+# 2026-11-24 07:34:38.177958
++Analyze the C++ code in .tmp_palat/osa_002_rivit_351_700.cpp (a slice of ESP32 project src/main.cpp). Global symbols/functions are listed in .tmp_palat/symbolit.txt. List concise, actionable findings by function name covering: 1) ESP32 memory risks (String heap fragmentation, ArduinoJson buffer sizing, leaks), 2) Network/API robustness (HTTP/Shelly/EntsoE/FMI timeouts, missing error checks), 3) FreeRTOS, millis() overflow, and concurrency/ISR issues, 4) Concrete bug-fix or refactoring suggestions. Keep it brief.
+
+# 2026-11-24 07:37:12.174721
++Analyze the C++ code in .tmp_palat/osa_003_rivit_701_1050.cpp (a slice of ESP32 project src/main.cpp). Global symbols/functions are listed in .tmp_palat/symbolit.txt. List concise, actionable findings by function name covering: 1) ESP32 memory risks (String heap fragmentation, ArduinoJson buffer sizing, leaks), 2) Network/API robustness (HTTP/Shelly/EntsoE/FMI timeouts, missing error checks), 3) FreeRTOS, millis() overflow, and concurrency/ISR issues, 4) Concrete bug-fix or refactoring suggestions. Keep it brief.
+
+# 2026-11-24 07:37:12.175109
++Analyze the C++ code in .tmp_palat/osa_003_rivit_701_1050.cpp (a slice of ESP32 project src/main.cpp). Global symbols/functions are listed in .tmp_palat/symbolit.txt. List concise, actionable findings by function name covering: 1) ESP32 memory risks (String heap fragmentation, ArduinoJson buffer sizing, leaks), 2) Network/API robustness (HTTP/Shelly/EntsoE/FMI timeouts, missing error checks), 3) FreeRTOS, millis() overflow, and concurrency/ISR issues, 4) Concrete bug-fix or refactoring suggestions. Keep it brief.
+
+# 2026-11-24 07:39:53.888393
++Analyze the C++ code in .tmp_palat/osa_004_rivit_1051_1400.cpp (a slice of ESP32 project src/main.cpp). Global symbols/functions are listed in .tmp_palat/symbolit.txt. List concise, actionable findings by function name covering: 1) ESP32 memory risks (String heap fragmentation, ArduinoJson buffer sizing, leaks), 2) Network/API robustness (HTTP/Shelly/EntsoE/FMI timeouts, missing error checks), 3) FreeRTOS, millis() overflow, and concurrency/ISR issues, 4) Concrete bug-fix or refactoring suggestions. Keep it brief.
+
+# 2026-11-24 07:39:53.888714
++Analyze the C++ code in .tmp_palat/osa_004_rivit_1051_1400.cpp (a slice of ESP32 project src/main.cpp). Global symbols/functions are listed in .tmp_palat/symbolit.txt. List concise, actionable findings by function name covering: 1) ESP32 memory risks (String heap fragmentation, ArduinoJson buffer sizing, leaks), 2) Network/API robustness (HTTP/Shelly/EntsoE/FMI timeouts, missing error checks), 3) FreeRTOS, millis() overflow, and concurrency/ISR issues, 4) Concrete bug-fix or refactoring suggestions. Keep it brief.
+
+# 2026-11-24 07:42:08.926529
++Analyze the C++ code in .tmp_palat/osa_005_rivit_1401_1750.cpp (a slice of ESP32 project src/main.cpp). Global symbols/functions are listed in .tmp_palat/symbolit.txt. List concise, actionable findings by function name covering: 1) ESP32 memory risks (String heap fragmentation, ArduinoJson buffer sizing, leaks), 2) Network/API robustness (HTTP/Shelly/EntsoE/FMI timeouts, missing error checks), 3) FreeRTOS, millis() overflow, and concurrency/ISR issues, 4) Concrete bug-fix or refactoring suggestions. Keep it brief.
+
+# 2026-11-24 07:42:08.926821
++Analyze the C++ code in .tmp_palat/osa_005_rivit_1401_1750.cpp (a slice of ESP32 project src/main.cpp). Global symbols/functions are listed in .tmp_palat/symbolit.txt. List concise, actionable findings by function name covering: 1) ESP32 memory risks (String heap fragmentation, ArduinoJson buffer sizing, leaks), 2) Network/API robustness (HTTP/Shelly/EntsoE/FMI timeouts, missing error checks), 3) FreeRTOS, millis() overflow, and concurrency/ISR issues, 4) Concrete bug-fix or refactoring suggestions. Keep it brief.
+
+# 2026-11-24 07:44:29.973611
++Analyze the C++ code in .tmp_palat/osa_006_rivit_1751_2100.cpp (a slice of ESP32 project src/main.cpp). Global symbols/functions are listed in .tmp_palat/symbolit.txt. List concise, actionable findings by function name covering: 1) ESP32 memory risks (String heap fragmentation, ArduinoJson buffer sizing, leaks), 2) Network/API robustness (HTTP/Shelly/EntsoE/FMI timeouts, missing error checks), 3) FreeRTOS, millis() overflow, and concurrency/ISR issues, 4) Concrete bug-fix or refactoring suggestions. Keep it brief.
+
+# 2026-11-24 07:44:29.973888
++Analyze the C++ code in .tmp_palat/osa_006_rivit_1751_2100.cpp (a slice of ESP32 project src/main.cpp). Global symbols/functions are listed in .tmp_palat/symbolit.txt. List concise, actionable findings by function name covering: 1) ESP32 memory risks (String heap fragmentation, ArduinoJson buffer sizing, leaks), 2) Network/API robustness (HTTP/Shelly/EntsoE/FMI timeouts, missing error checks), 3) FreeRTOS, millis() overflow, and concurrency/ISR issues, 4) Concrete bug-fix or refactoring suggestions. Keep it brief.
+
+# 2026-11-24 07:46:14.810341
++Analyze the C++ code in .tmp_palat/osa_007_rivit_2101_2450.cpp (a slice of ESP32 project src/main.cpp). Global symbols/functions are listed in .tmp_palat/symbolit.txt. List concise, actionable findings by function name covering: 1) ESP32 memory risks (String heap fragmentation, ArduinoJson buffer sizing, leaks), 2) Network/API robustness (HTTP/Shelly/EntsoE/FMI timeouts, missing error checks), 3) FreeRTOS, millis() overflow, and concurrency/ISR issues, 4) Concrete bug-fix or refactoring suggestions. Keep it brief.
+
+# 2026-11-24 07:46:14.810673
++Analyze the C++ code in .tmp_palat/osa_007_rivit_2101_2450.cpp (a slice of ESP32 project src/main.cpp). Global symbols/functions are listed in .tmp_palat/symbolit.txt. List concise, actionable findings by function name covering: 1) ESP32 memory risks (String heap fragmentation, ArduinoJson buffer sizing, leaks), 2) Network/API robustness (HTTP/Shelly/EntsoE/FMI timeouts, missing error checks), 3) FreeRTOS, millis() overflow, and concurrency/ISR issues, 4) Concrete bug-fix or refactoring suggestions. Keep it brief.
+
+# 2026-11-24 07:48:47.200829
++Analyze the C++ code in .tmp_palat/osa_008_rivit_2451_2800.cpp (a slice of ESP32 project src/main.cpp). Global symbols/functions are listed in .tmp_palat/symbolit.txt. List concise, actionable findings by function name covering: 1) ESP32 memory risks (String heap fragmentation, ArduinoJson buffer sizing, leaks), 2) Network/API robustness (HTTP/Shelly/EntsoE/FMI timeouts, missing error checks), 3) FreeRTOS, millis() overflow, and concurrency/ISR issues, 4) Concrete bug-fix or refactoring suggestions. Keep it brief.
+
+# 2026-11-24 07:48:47.201126
++Analyze the C++ code in .tmp_palat/osa_008_rivit_2451_2800.cpp (a slice of ESP32 project src/main.cpp). Global symbols/functions are listed in .tmp_palat/symbolit.txt. List concise, actionable findings by function name covering: 1) ESP32 memory risks (String heap fragmentation, ArduinoJson buffer sizing, leaks), 2) Network/API robustness (HTTP/Shelly/EntsoE/FMI timeouts, missing error checks), 3) FreeRTOS, millis() overflow, and concurrency/ISR issues, 4) Concrete bug-fix or refactoring suggestions. Keep it brief.
+
+# 2026-11-24 07:51:19.943493
++Analyze the C++ code in .tmp_palat/osa_009_rivit_2801_3150.cpp (a slice of ESP32 project src/main.cpp). Global symbols/functions are listed in .tmp_palat/symbolit.txt. List concise, actionable findings by function name covering: 1) ESP32 memory risks (String heap fragmentation, ArduinoJson buffer sizing, leaks), 2) Network/API robustness (HTTP/Shelly/EntsoE/FMI timeouts, missing error checks), 3) FreeRTOS, millis() overflow, and concurrency/ISR issues, 4) Concrete bug-fix or refactoring suggestions. Keep it brief.
+
+# 2026-11-24 07:51:19.943823
++Analyze the C++ code in .tmp_palat/osa_009_rivit_2801_3150.cpp (a slice of ESP32 project src/main.cpp). Global symbols/functions are listed in .tmp_palat/symbolit.txt. List concise, actionable findings by function name covering: 1) ESP32 memory risks (String heap fragmentation, ArduinoJson buffer sizing, leaks), 2) Network/API robustness (HTTP/Shelly/EntsoE/FMI timeouts, missing error checks), 3) FreeRTOS, millis() overflow, and concurrency/ISR issues, 4) Concrete bug-fix or refactoring suggestions. Keep it brief.
+
+# 2026-11-24 07:52:43.576623
++Analyze the C++ code in .tmp_palat/osa_010_rivit_3151_3500.cpp (a slice of ESP32 project src/main.cpp). Global symbols/functions are listed in .tmp_palat/symbolit.txt. List concise, actionable findings by function name covering: 1) ESP32 memory risks (String heap fragmentation, ArduinoJson buffer sizing, leaks), 2) Network/API robustness (HTTP/Shelly/EntsoE/FMI timeouts, missing error checks), 3) FreeRTOS, millis() overflow, and concurrency/ISR issues, 4) Concrete bug-fix or refactoring suggestions. Keep it brief.
+
+# 2026-11-24 07:52:43.576791
++Analyze the C++ code in .tmp_palat/osa_010_rivit_3151_3500.cpp (a slice of ESP32 project src/main.cpp). Global symbols/functions are listed in .tmp_palat/symbolit.txt. List concise, actionable findings by function name covering: 1) ESP32 memory risks (String heap fragmentation, ArduinoJson buffer sizing, leaks), 2) Network/API robustness (HTTP/Shelly/EntsoE/FMI timeouts, missing error checks), 3) FreeRTOS, millis() overflow, and concurrency/ISR issues, 4) Concrete bug-fix or refactoring suggestions. Keep it brief.
+
+# 2026-11-24 07:55:27.274637
++Analyze the C++ code in .tmp_palat/osa_011_rivit_3501_3850.cpp (a slice of ESP32 project src/main.cpp). Global symbols/functions are listed in .tmp_palat/symbolit.txt. List concise, actionable findings by function name covering: 1) ESP32 memory risks (String heap fragmentation, ArduinoJson buffer sizing, leaks), 2) Network/API robustness (HTTP/Shelly/EntsoE/FMI timeouts, missing error checks), 3) FreeRTOS, millis() overflow, and concurrency/ISR issues, 4) Concrete bug-fix or refactoring suggestions. Keep it brief.
+
+# 2026-11-24 07:55:27.274786
++Analyze the C++ code in .tmp_palat/osa_011_rivit_3501_3850.cpp (a slice of ESP32 project src/main.cpp). Global symbols/functions are listed in .tmp_palat/symbolit.txt. List concise, actionable findings by function name covering: 1) ESP32 memory risks (String heap fragmentation, ArduinoJson buffer sizing, leaks), 2) Network/API robustness (HTTP/Shelly/EntsoE/FMI timeouts, missing error checks), 3) FreeRTOS, millis() overflow, and concurrency/ISR issues, 4) Concrete bug-fix or refactoring suggestions. Keep it brief.
+
+# 2026-11-24 07:57:36.658112
++Analyze the C++ code in .tmp_palat/osa_012_rivit_3851_4200.cpp (a slice of ESP32 project src/main.cpp). Global symbols/functions are listed in .tmp_palat/symbolit.txt. List concise, actionable findings by function name covering: 1) ESP32 memory risks (String heap fragmentation, ArduinoJson buffer sizing, leaks), 2) Network/API robustness (HTTP/Shelly/EntsoE/FMI timeouts, missing error checks), 3) FreeRTOS, millis() overflow, and concurrency/ISR issues, 4) Concrete bug-fix or refactoring suggestions. Keep it brief.
+
+# 2026-11-24 07:57:36.658341
++Analyze the C++ code in .tmp_palat/osa_012_rivit_3851_4200.cpp (a slice of ESP32 project src/main.cpp). Global symbols/functions are listed in .tmp_palat/symbolit.txt. List concise, actionable findings by function name covering: 1) ESP32 memory risks (String heap fragmentation, ArduinoJson buffer sizing, leaks), 2) Network/API robustness (HTTP/Shelly/EntsoE/FMI timeouts, missing error checks), 3) FreeRTOS, millis() overflow, and concurrency/ISR issues, 4) Concrete bug-fix or refactoring suggestions. Keep it brief.
+
+# 2026-11-24 07:59:15.507535
++Analyze the C++ code in .tmp_palat/osa_013_rivit_4201_4550.cpp (a slice of ESP32 project src/main.cpp). Global symbols/functions are listed in .tmp_palat/symbolit.txt. List concise, actionable findings by function name covering: 1) ESP32 memory risks (String heap fragmentation, ArduinoJson buffer sizing, leaks), 2) Network/API robustness (HTTP/Shelly/EntsoE/FMI timeouts, missing error checks), 3) FreeRTOS, millis() overflow, and concurrency/ISR issues, 4) Concrete bug-fix or refactoring suggestions. Keep it brief.
+
+# 2026-11-24 07:59:15.507872
++Analyze the C++ code in .tmp_palat/osa_013_rivit_4201_4550.cpp (a slice of ESP32 project src/main.cpp). Global symbols/functions are listed in .tmp_palat/symbolit.txt. List concise, actionable findings by function name covering: 1) ESP32 memory risks (String heap fragmentation, ArduinoJson buffer sizing, leaks), 2) Network/API robustness (HTTP/Shelly/EntsoE/FMI timeouts, missing error checks), 3) FreeRTOS, millis() overflow, and concurrency/ISR issues, 4) Concrete bug-fix or refactoring suggestions. Keep it brief.
+
+# 2026-11-24 08:01:34.562309
++Analyze the C++ code in .tmp_palat/osa_014_rivit_4551_4900.cpp (a slice of ESP32 project src/main.cpp). Global symbols/functions are listed in .tmp_palat/symbolit.txt. List concise, actionable findings by function name covering: 1) ESP32 memory risks (String heap fragmentation, ArduinoJson buffer sizing, leaks), 2) Network/API robustness (HTTP/Shelly/EntsoE/FMI timeouts, missing error checks), 3) FreeRTOS, millis() overflow, and concurrency/ISR issues, 4) Concrete bug-fix or refactoring suggestions. Keep it brief.
+
+# 2026-11-24 08:01:34.562468
++Analyze the C++ code in .tmp_palat/osa_014_rivit_4551_4900.cpp (a slice of ESP32 project src/main.cpp). Global symbols/functions are listed in .tmp_palat/symbolit.txt. List concise, actionable findings by function name covering: 1) ESP32 memory risks (String heap fragmentation, ArduinoJson buffer sizing, leaks), 2) Network/API robustness (HTTP/Shelly/EntsoE/FMI timeouts, missing error checks), 3) FreeRTOS, millis() overflow, and concurrency/ISR issues, 4) Concrete bug-fix or refactoring suggestions. Keep it brief.
+
+# 2026-11-24 08:03:55.719939
++Analyze the C++ code in .tmp_palat/osa_015_rivit_4901_5250.cpp (a slice of ESP32 project src/main.cpp). Global symbols/functions are listed in .tmp_palat/symbolit.txt. List concise, actionable findings by function name covering: 1) ESP32 memory risks (String heap fragmentation, ArduinoJson buffer sizing, leaks), 2) Network/API robustness (HTTP/Shelly/EntsoE/FMI timeouts, missing error checks), 3) FreeRTOS, millis() overflow, and concurrency/ISR issues, 4) Concrete bug-fix or refactoring suggestions. Keep it brief.
+
+# 2026-11-24 08:03:55.720279
++Analyze the C++ code in .tmp_palat/osa_015_rivit_4901_5250.cpp (a slice of ESP32 project src/main.cpp). Global symbols/functions are listed in .tmp_palat/symbolit.txt. List concise, actionable findings by function name covering: 1) ESP32 memory risks (String heap fragmentation, ArduinoJson buffer sizing, leaks), 2) Network/API robustness (HTTP/Shelly/EntsoE/FMI timeouts, missing error checks), 3) FreeRTOS, millis() overflow, and concurrency/ISR issues, 4) Concrete bug-fix or refactoring suggestions. Keep it brief.
+
+# 2026-11-24 08:05:48.018451
++Analyze the C++ code in .tmp_palat/osa_016_rivit_5251_5600.cpp (a slice of ESP32 project src/main.cpp). Global symbols/functions are listed in .tmp_palat/symbolit.txt. List concise, actionable findings by function name covering: 1) ESP32 memory risks (String heap fragmentation, ArduinoJson buffer sizing, leaks), 2) Network/API robustness (HTTP/Shelly/EntsoE/FMI timeouts, missing error checks), 3) FreeRTOS, millis() overflow, and concurrency/ISR issues, 4) Concrete bug-fix or refactoring suggestions. Keep it brief.
+
+# 2026-11-24 08:05:48.018656
++Analyze the C++ code in .tmp_palat/osa_016_rivit_5251_5600.cpp (a slice of ESP32 project src/main.cpp). Global symbols/functions are listed in .tmp_palat/symbolit.txt. List concise, actionable findings by function name covering: 1) ESP32 memory risks (String heap fragmentation, ArduinoJson buffer sizing, leaks), 2) Network/API robustness (HTTP/Shelly/EntsoE/FMI timeouts, missing error checks), 3) FreeRTOS, millis() overflow, and concurrency/ISR issues, 4) Concrete bug-fix or refactoring suggestions. Keep it brief.
+
+# 2026-11-24 08:07:47.932424
++Analyze the C++ code in .tmp_palat/osa_017_rivit_5601_5950.cpp (a slice of ESP32 project src/main.cpp). Global symbols/functions are listed in .tmp_palat/symbolit.txt. List concise, actionable findings by function name covering: 1) ESP32 memory risks (String heap fragmentation, ArduinoJson buffer sizing, leaks), 2) Network/API robustness (HTTP/Shelly/EntsoE/FMI timeouts, missing error checks), 3) FreeRTOS, millis() overflow, and concurrency/ISR issues, 4) Concrete bug-fix or refactoring suggestions. Keep it brief.
+
+# 2026-11-24 08:07:47.932681
++Analyze the C++ code in .tmp_palat/osa_017_rivit_5601_5950.cpp (a slice of ESP32 project src/main.cpp). Global symbols/functions are listed in .tmp_palat/symbolit.txt. List concise, actionable findings by function name covering: 1) ESP32 memory risks (String heap fragmentation, ArduinoJson buffer sizing, leaks), 2) Network/API robustness (HTTP/Shelly/EntsoE/FMI timeouts, missing error checks), 3) FreeRTOS, millis() overflow, and concurrency/ISR issues, 4) Concrete bug-fix or refactoring suggestions. Keep it brief.
+
+# 2026-11-24 08:10:18.147931
++Analyze the C++ code in .tmp_palat/osa_018_rivit_5951_6300.cpp (a slice of ESP32 project src/main.cpp). Global symbols/functions are listed in .tmp_palat/symbolit.txt. List concise, actionable findings by function name covering: 1) ESP32 memory risks (String heap fragmentation, ArduinoJson buffer sizing, leaks), 2) Network/API robustness (HTTP/Shelly/EntsoE/FMI timeouts, missing error checks), 3) FreeRTOS, millis() overflow, and concurrency/ISR issues, 4) Concrete bug-fix or refactoring suggestions. Keep it brief.
+
+# 2026-11-24 08:10:18.148239
++Analyze the C++ code in .tmp_palat/osa_018_rivit_5951_6300.cpp (a slice of ESP32 project src/main.cpp). Global symbols/functions are listed in .tmp_palat/symbolit.txt. List concise, actionable findings by function name covering: 1) ESP32 memory risks (String heap fragmentation, ArduinoJson buffer sizing, leaks), 2) Network/API robustness (HTTP/Shelly/EntsoE/FMI timeouts, missing error checks), 3) FreeRTOS, millis() overflow, and concurrency/ISR issues, 4) Concrete bug-fix or refactoring suggestions. Keep it brief.
+
+# 2026-11-24 08:12:09.867207
++Analyze the C++ code in .tmp_palat/osa_019_rivit_6301_6650.cpp (a slice of ESP32 project src/main.cpp). Global symbols/functions are listed in .tmp_palat/symbolit.txt. List concise, actionable findings by function name covering: 1) ESP32 memory risks (String heap fragmentation, ArduinoJson buffer sizing, leaks), 2) Network/API robustness (HTTP/Shelly/EntsoE/FMI timeouts, missing error checks), 3) FreeRTOS, millis() overflow, and concurrency/ISR issues, 4) Concrete bug-fix or refactoring suggestions. Keep it brief.
+
+# 2026-11-24 08:12:09.867574
++Analyze the C++ code in .tmp_palat/osa_019_rivit_6301_6650.cpp (a slice of ESP32 project src/main.cpp). Global symbols/functions are listed in .tmp_palat/symbolit.txt. List concise, actionable findings by function name covering: 1) ESP32 memory risks (String heap fragmentation, ArduinoJson buffer sizing, leaks), 2) Network/API robustness (HTTP/Shelly/EntsoE/FMI timeouts, missing error checks), 3) FreeRTOS, millis() overflow, and concurrency/ISR issues, 4) Concrete bug-fix or refactoring suggestions. Keep it brief.
+
+# 2026-11-24 08:13:54.868896
++Analyze the C++ code in .tmp_palat/osa_020_rivit_6651_7000.cpp (a slice of ESP32 project src/main.cpp). Global symbols/functions are listed in .tmp_palat/symbolit.txt. List concise, actionable findings by function name covering: 1) ESP32 memory risks (String heap fragmentation, ArduinoJson buffer sizing, leaks), 2) Network/API robustness (HTTP/Shelly/EntsoE/FMI timeouts, missing error checks), 3) FreeRTOS, millis() overflow, and concurrency/ISR issues, 4) Concrete bug-fix or refactoring suggestions. Keep it brief.
+
+# 2026-11-24 08:13:54.869044
++Analyze the C++ code in .tmp_palat/osa_020_rivit_6651_7000.cpp (a slice of ESP32 project src/main.cpp). Global symbols/functions are listed in .tmp_palat/symbolit.txt. List concise, actionable findings by function name covering: 1) ESP32 memory risks (String heap fragmentation, ArduinoJson buffer sizing, leaks), 2) Network/API robustness (HTTP/Shelly/EntsoE/FMI timeouts, missing error checks), 3) FreeRTOS, millis() overflow, and concurrency/ISR issues, 4) Concrete bug-fix or refactoring suggestions. Keep it brief.
+
+# 2026-11-24 08:15:36.416829
++Analyze the C++ code in .tmp_palat/osa_021_rivit_7001_7350.cpp (a slice of ESP32 project src/main.cpp). Global symbols/functions are listed in .tmp_palat/symbolit.txt. List concise, actionable findings by function name covering: 1) ESP32 memory risks (String heap fragmentation, ArduinoJson buffer sizing, leaks), 2) Network/API robustness (HTTP/Shelly/EntsoE/FMI timeouts, missing error checks), 3) FreeRTOS, millis() overflow, and concurrency/ISR issues, 4) Concrete bug-fix or refactoring suggestions. Keep it brief.
+
+# 2026-11-24 08:15:36.416968
++Analyze the C++ code in .tmp_palat/osa_021_rivit_7001_7350.cpp (a slice of ESP32 project src/main.cpp). Global symbols/functions are listed in .tmp_palat/symbolit.txt. List concise, actionable findings by function name covering: 1) ESP32 memory risks (String heap fragmentation, ArduinoJson buffer sizing, leaks), 2) Network/API robustness (HTTP/Shelly/EntsoE/FMI timeouts, missing error checks), 3) FreeRTOS, millis() overflow, and concurrency/ISR issues, 4) Concrete bug-fix or refactoring suggestions. Keep it brief.
+
+# 2026-11-24 08:18:11.870125
++Analyze the C++ code in .tmp_palat/osa_022_rivit_7351_7700.cpp (a slice of ESP32 project src/main.cpp). Global symbols/functions are listed in .tmp_palat/symbolit.txt. List concise, actionable findings by function name covering: 1) ESP32 memory risks (String heap fragmentation, ArduinoJson buffer sizing, leaks), 2) Network/API robustness (HTTP/Shelly/EntsoE/FMI timeouts, missing error checks), 3) FreeRTOS, millis() overflow, and concurrency/ISR issues, 4) Concrete bug-fix or refactoring suggestions. Keep it brief.
+
+# 2026-11-24 08:18:11.870324
++Analyze the C++ code in .tmp_palat/osa_022_rivit_7351_7700.cpp (a slice of ESP32 project src/main.cpp). Global symbols/functions are listed in .tmp_palat/symbolit.txt. List concise, actionable findings by function name covering: 1) ESP32 memory risks (String heap fragmentation, ArduinoJson buffer sizing, leaks), 2) Network/API robustness (HTTP/Shelly/EntsoE/FMI timeouts, missing error checks), 3) FreeRTOS, millis() overflow, and concurrency/ISR issues, 4) Concrete bug-fix or refactoring suggestions. Keep it brief.
+
+# 2026-11-24 08:21:13.441325
++Analyze the C++ code in .tmp_palat/osa_023_rivit_7701_8050.cpp (a slice of ESP32 project src/main.cpp). Global symbols/functions are listed in .tmp_palat/symbolit.txt. List concise, actionable findings by function name covering: 1) ESP32 memory risks (String heap fragmentation, ArduinoJson buffer sizing, leaks), 2) Network/API robustness (HTTP/Shelly/EntsoE/FMI timeouts, missing error checks), 3) FreeRTOS, millis() overflow, and concurrency/ISR issues, 4) Concrete bug-fix or refactoring suggestions. Keep it brief.
+
+# 2026-11-24 08:21:13.441658
++Analyze the C++ code in .tmp_palat/osa_023_rivit_7701_8050.cpp (a slice of ESP32 project src/main.cpp). Global symbols/functions are listed in .tmp_palat/symbolit.txt. List concise, actionable findings by function name covering: 1) ESP32 memory risks (String heap fragmentation, ArduinoJson buffer sizing, leaks), 2) Network/API robustness (HTTP/Shelly/EntsoE/FMI timeouts, missing error checks), 3) FreeRTOS, millis() overflow, and concurrency/ISR issues, 4) Concrete bug-fix or refactoring suggestions. Keep it brief.
+
+# 2026-11-24 08:25:16.321414
++Analyze the C++ code in .tmp_palat/osa_024_rivit_8051_8400.cpp (a slice of ESP32 project src/main.cpp). Global symbols/functions are listed in .tmp_palat/symbolit.txt. List concise, actionable findings by function name covering: 1) ESP32 memory risks (String heap fragmentation, ArduinoJson buffer sizing, leaks), 2) Network/API robustness (HTTP/Shelly/EntsoE/FMI timeouts, missing error checks), 3) FreeRTOS, millis() overflow, and concurrency/ISR issues, 4) Concrete bug-fix or refactoring suggestions. Keep it brief.
+
+# 2026-11-24 08:25:16.321727
++Analyze the C++ code in .tmp_palat/osa_024_rivit_8051_8400.cpp (a slice of ESP32 project src/main.cpp). Global symbols/functions are listed in .tmp_palat/symbolit.txt. List concise, actionable findings by function name covering: 1) ESP32 memory risks (String heap fragmentation, ArduinoJson buffer sizing, leaks), 2) Network/API robustness (HTTP/Shelly/EntsoE/FMI timeouts, missing error checks), 3) FreeRTOS, millis() overflow, and concurrency/ISR issues, 4) Concrete bug-fix or refactoring suggestions. Keep it brief.
+
+# 2026-11-24 08:28:03.090548
++Analyze the C++ code in .tmp_palat/osa_025_rivit_8401_8750.cpp (a slice of ESP32 project src/main.cpp). Global symbols/functions are listed in .tmp_palat/symbolit.txt. List concise, actionable findings by function name covering: 1) ESP32 memory risks (String heap fragmentation, ArduinoJson buffer sizing, leaks), 2) Network/API robustness (HTTP/Shelly/EntsoE/FMI timeouts, missing error checks), 3) FreeRTOS, millis() overflow, and concurrency/ISR issues, 4) Concrete bug-fix or refactoring suggestions. Keep it brief.
+
+# 2026-11-24 08:28:03.090808
++Analyze the C++ code in .tmp_palat/osa_025_rivit_8401_8750.cpp (a slice of ESP32 project src/main.cpp). Global symbols/functions are listed in .tmp_palat/symbolit.txt. List concise, actionable findings by function name covering: 1) ESP32 memory risks (String heap fragmentation, ArduinoJson buffer sizing, leaks), 2) Network/API robustness (HTTP/Shelly/EntsoE/FMI timeouts, missing error checks), 3) FreeRTOS, millis() overflow, and concurrency/ISR issues, 4) Concrete bug-fix or refactoring suggestions. Keep it brief.
+
+# 2026-11-24 08:30:47.769425
++Analyze the C++ code in .tmp_palat/osa_026_rivit_8751_9100.cpp (a slice of ESP32 project src/main.cpp). Global symbols/functions are listed in .tmp_palat/symbolit.txt. List concise, actionable findings by function name covering: 1) ESP32 memory risks (String heap fragmentation, ArduinoJson buffer sizing, leaks), 2) Network/API robustness (HTTP/Shelly/EntsoE/FMI timeouts, missing error checks), 3) FreeRTOS, millis() overflow, and concurrency/ISR issues, 4) Concrete bug-fix or refactoring suggestions. Keep it brief.
+
+# 2026-11-24 08:30:47.769489
++Analyze the C++ code in .tmp_palat/osa_026_rivit_8751_9100.cpp (a slice of ESP32 project src/main.cpp). Global symbols/functions are listed in .tmp_palat/symbolit.txt. List concise, actionable findings by function name covering: 1) ESP32 memory risks (String heap fragmentation, ArduinoJson buffer sizing, leaks), 2) Network/API robustness (HTTP/Shelly/EntsoE/FMI timeouts, missing error checks), 3) FreeRTOS, millis() overflow, and concurrency/ISR issues, 4) Concrete bug-fix or refactoring suggestions. Keep it brief.
+
+# 2026-11-24 08:32:04.518176
++Analyze the C++ code in .tmp_palat/osa_027_rivit_9101_9450.cpp (a slice of ESP32 project src/main.cpp). Global symbols/functions are listed in .tmp_palat/symbolit.txt. List concise, actionable findings by function name covering: 1) ESP32 memory risks (String heap fragmentation, ArduinoJson buffer sizing, leaks), 2) Network/API robustness (HTTP/Shelly/EntsoE/FMI timeouts, missing error checks), 3) FreeRTOS, millis() overflow, and concurrency/ISR issues, 4) Concrete bug-fix or refactoring suggestions. Keep it brief.
+
+# 2026-11-24 08:32:04.518319
++Analyze the C++ code in .tmp_palat/osa_027_rivit_9101_9450.cpp (a slice of ESP32 project src/main.cpp). Global symbols/functions are listed in .tmp_palat/symbolit.txt. List concise, actionable findings by function name covering: 1) ESP32 memory risks (String heap fragmentation, ArduinoJson buffer sizing, leaks), 2) Network/API robustness (HTTP/Shelly/EntsoE/FMI timeouts, missing error checks), 3) FreeRTOS, millis() overflow, and concurrency/ISR issues, 4) Concrete bug-fix or refactoring suggestions. Keep it brief.
+
+# 2026-11-24 08:34:19.670721
++Analyze the C++ code in .tmp_palat/osa_028_rivit_9451_9800.cpp (a slice of ESP32 project src/main.cpp). Global symbols/functions are listed in .tmp_palat/symbolit.txt. List concise, actionable findings by function name covering: 1) ESP32 memory risks (String heap fragmentation, ArduinoJson buffer sizing, leaks), 2) Network/API robustness (HTTP/Shelly/EntsoE/FMI timeouts, missing error checks), 3) FreeRTOS, millis() overflow, and concurrency/ISR issues, 4) Concrete bug-fix or refactoring suggestions. Keep it brief.
+
+# 2026-11-24 08:34:19.670983
++Analyze the C++ code in .tmp_palat/osa_028_rivit_9451_9800.cpp (a slice of ESP32 project src/main.cpp). Global symbols/functions are listed in .tmp_palat/symbolit.txt. List concise, actionable findings by function name covering: 1) ESP32 memory risks (String heap fragmentation, ArduinoJson buffer sizing, leaks), 2) Network/API robustness (HTTP/Shelly/EntsoE/FMI timeouts, missing error checks), 3) FreeRTOS, millis() overflow, and concurrency/ISR issues, 4) Concrete bug-fix or refactoring suggestions. Keep it brief.
+
+# 2026-11-24 08:36:17.849162
++Analyze the C++ code in .tmp_palat/osa_029_rivit_9801_10150.cpp (a slice of ESP32 project src/main.cpp). Global symbols/functions are listed in .tmp_palat/symbolit.txt. List concise, actionable findings by function name covering: 1) ESP32 memory risks (String heap fragmentation, ArduinoJson buffer sizing, leaks), 2) Network/API robustness (HTTP/Shelly/EntsoE/FMI timeouts, missing error checks), 3) FreeRTOS, millis() overflow, and concurrency/ISR issues, 4) Concrete bug-fix or refactoring suggestions. Keep it brief.
+
+# 2026-11-24 08:36:17.849358
++Analyze the C++ code in .tmp_palat/osa_029_rivit_9801_10150.cpp (a slice of ESP32 project src/main.cpp). Global symbols/functions are listed in .tmp_palat/symbolit.txt. List concise, actionable findings by function name covering: 1) ESP32 memory risks (String heap fragmentation, ArduinoJson buffer sizing, leaks), 2) Network/API robustness (HTTP/Shelly/EntsoE/FMI timeouts, missing error checks), 3) FreeRTOS, millis() overflow, and concurrency/ISR issues, 4) Concrete bug-fix or refactoring suggestions. Keep it brief.
+
+# 2026-11-24 08:38:51.919788
++Analyze the C++ code in .tmp_palat/osa_030_rivit_10151_10500.cpp (a slice of ESP32 project src/main.cpp). Global symbols/functions are listed in .tmp_palat/symbolit.txt. List concise, actionable findings by function name covering: 1) ESP32 memory risks (String heap fragmentation, ArduinoJson buffer sizing, leaks), 2) Network/API robustness (HTTP/Shelly/EntsoE/FMI timeouts, missing error checks), 3) FreeRTOS, millis() overflow, and concurrency/ISR issues, 4) Concrete bug-fix or refactoring suggestions. Keep it brief.
+
+# 2026-11-24 08:38:51.919831
++Analyze the C++ code in .tmp_palat/osa_030_rivit_10151_10500.cpp (a slice of ESP32 project src/main.cpp). Global symbols/functions are listed in .tmp_palat/symbolit.txt. List concise, actionable findings by function name covering: 1) ESP32 memory risks (String heap fragmentation, ArduinoJson buffer sizing, leaks), 2) Network/API robustness (HTTP/Shelly/EntsoE/FMI timeouts, missing error checks), 3) FreeRTOS, millis() overflow, and concurrency/ISR issues, 4) Concrete bug-fix or refactoring suggestions. Keep it brief.
+
+# 2026-11-24 08:41:06.287128
++Analyze the C++ code in .tmp_palat/osa_031_rivit_10501_10695.cpp (a slice of ESP32 project src/main.cpp). Global symbols/functions are listed in .tmp_palat/symbolit.txt. List concise, actionable findings by function name covering: 1) ESP32 memory risks (String heap fragmentation, ArduinoJson buffer sizing, leaks), 2) Network/API robustness (HTTP/Shelly/EntsoE/FMI timeouts, missing error checks), 3) FreeRTOS, millis() overflow, and concurrency/ISR issues, 4) Concrete bug-fix or refactoring suggestions. Keep it brief.
+
+# 2026-11-24 08:41:06.287449
++Analyze the C++ code in .tmp_palat/osa_031_rivit_10501_10695.cpp (a slice of ESP32 project src/main.cpp). Global symbols/functions are listed in .tmp_palat/symbolit.txt. List concise, actionable findings by function name covering: 1) ESP32 memory risks (String heap fragmentation, ArduinoJson buffer sizing, leaks), 2) Network/API robustness (HTTP/Shelly/EntsoE/FMI timeouts, missing error checks), 3) FreeRTOS, millis() overflow, and concurrency/ISR issues, 4) Concrete bug-fix or refactoring suggestions. Keep it brief.
+
+# 2026-11-24 09:40:18.860364
++Analysoi tämä osa tiedostosta data/ui3.html (ESP32 Web UI). Listaa tiiviisti: 1) Kutsutut REST API -päätepisteet (/api/... ym.), WebSocket-viestit ja datarakenteet, 2) Keskeiset UI-toiminnot, 3) Mahdolliset tietoturva-, muisti- tai suorituskykyhuomiot. Älä toista koodia.
+
+# 2026-11-24 09:40:18.860791
++Analysoi tämä osa tiedostosta data/ui3.html (ESP32 Web UI). Listaa tiiviisti: 1) Kutsutut REST API -päätepisteet (/api/... ym.), WebSocket-viestit ja datarakenteet, 2) Keskeiset UI-toiminnot, 3) Mahdolliset tietoturva-, muisti- tai suorituskykyhuomiot. Älä toista koodia.
+
+# 2026-11-24 09:41:55.064526
++Analysoi tämä osa tiedostosta data/ui3.html (ESP32 Web UI). Listaa tiiviisti: 1) Kutsutut REST API -päätepisteet (/api/... ym.), WebSocket-viestit ja datarakenteet, 2) Keskeiset UI-toiminnot, 3) Mahdolliset tietoturva-, muisti- tai suorituskykyhuomiot. Älä toista koodia.
+
+# 2026-11-24 09:41:55.064790
++Analysoi tämä osa tiedostosta data/ui3.html (ESP32 Web UI). Listaa tiiviisti: 1) Kutsutut REST API -päätepisteet (/api/... ym.), WebSocket-viestit ja datarakenteet, 2) Keskeiset UI-toiminnot, 3) Mahdolliset tietoturva-, muisti- tai suorituskykyhuomiot. Älä toista koodia.
+
+# 2026-11-24 09:43:51.925628
++Analysoi tämä osa tiedostosta data/ui3.html (ESP32 Web UI). Listaa tiiviisti: 1) Kutsutut REST API -päätepisteet (/api/... ym.), WebSocket-viestit ja datarakenteet, 2) Keskeiset UI-toiminnot, 3) Mahdolliset tietoturva-, muisti- tai suorituskykyhuomiot. Älä toista koodia.
+
+# 2026-11-24 09:43:51.925902
++Analysoi tämä osa tiedostosta data/ui3.html (ESP32 Web UI). Listaa tiiviisti: 1) Kutsutut REST API -päätepisteet (/api/... ym.), WebSocket-viestit ja datarakenteet, 2) Keskeiset UI-toiminnot, 3) Mahdolliset tietoturva-, muisti- tai suorituskykyhuomiot. Älä toista koodia.
+
+# 2026-11-24 09:46:19.095057
++Analysoi tämä osa tiedostosta data/ui3.html (ESP32 Web UI). Listaa tiiviisti: 1) Kutsutut REST API -päätepisteet (/api/... ym.), WebSocket-viestit ja datarakenteet, 2) Keskeiset UI-toiminnot, 3) Mahdolliset tietoturva-, muisti- tai suorituskykyhuomiot. Älä toista koodia.
+
+# 2026-11-24 09:46:19.095390
++Analysoi tämä osa tiedostosta data/ui3.html (ESP32 Web UI). Listaa tiiviisti: 1) Kutsutut REST API -päätepisteet (/api/... ym.), WebSocket-viestit ja datarakenteet, 2) Keskeiset UI-toiminnot, 3) Mahdolliset tietoturva-, muisti- tai suorituskykyhuomiot. Älä toista koodia.
+
+# 2026-11-24 09:48:53.122539
++Analysoi tämä osa tiedostosta data/ui3.html (ESP32 Web UI). Listaa tiiviisti: 1) Kutsutut REST API -päätepisteet (/api/... ym.), WebSocket-viestit ja datarakenteet, 2) Keskeiset UI-toiminnot, 3) Mahdolliset tietoturva-, muisti- tai suorituskykyhuomiot. Älä toista koodia.
+
+# 2026-11-24 09:48:53.122715
++Analysoi tämä osa tiedostosta data/ui3.html (ESP32 Web UI). Listaa tiiviisti: 1) Kutsutut REST API -päätepisteet (/api/... ym.), WebSocket-viestit ja datarakenteet, 2) Keskeiset UI-toiminnot, 3) Mahdolliset tietoturva-, muisti- tai suorituskykyhuomiot. Älä toista koodia.
+
+# 2026-11-24 10:01:59.257760
++Based on the provided code analysis and symbol list of this ESP32 (PlatformIO / C++ / Arduino) project, produce a comprehensive architecture and refactoring plan. Structure your response strictly into these 4 sections: 1. System Architecture, 2. Critical Technical Debt & Bug Risks, 3. Modular Refactoring Plan (src/main.cpp -> src/ & include/), 4. Step-by-Step Implementation Order so 'pio run' compiles cleanly after every step.
+
+# 2026-11-24 10:01:59.257964
++Based on the provided code analysis and symbol list of this ESP32 (PlatformIO / C++ / Arduino) project, produce a comprehensive architecture and refactoring plan. Structure your response strictly into these 4 sections: 1. System Architecture, 2. Critical Technical Debt & Bug Risks, 3. Modular Refactoring Plan (src/main.cpp -> src/ & include/), 4. Step-by-Step Implementation Order so 'pio run' compiles cleanly after every step.
+
+# 2026-11-24 10:11:58.223313
++Analyze this chunk of data/ui3.html (ESP32 Web UI). List concisely: 1) Called REST API endpoints (/api/... etc.), WebSocket messages, and JSON payload structures, 2) Core UI features and state management, 3) Potential security, memory, or performance issues on an embedded ESP32 web server. Do not repeat raw code.
+
+# 2026-11-24 10:11:58.223515
++Analyze this chunk of data/ui3.html (ESP32 Web UI). List concisely: 1) Called REST API endpoints (/api/... etc.), WebSocket messages, and JSON payload structures, 2) Core UI features and state management, 3) Potential security, memory, or performance issues on an embedded ESP32 web server. Do not repeat raw code.
+
+# 2026-11-24 10:13:14.785015
++Analyze this chunk of data/ui3.html (ESP32 Web UI). List concisely: 1) Called REST API endpoints (/api/... etc.), WebSocket messages, and JSON payload structures, 2) Core UI features and state management, 3) Potential security, memory, or performance issues on an embedded ESP32 web server. Do not repeat raw code.
+
+# 2026-11-24 10:13:14.785232
++Analyze this chunk of data/ui3.html (ESP32 Web UI). List concisely: 1) Called REST API endpoints (/api/... etc.), WebSocket messages, and JSON payload structures, 2) Core UI features and state management, 3) Potential security, memory, or performance issues on an embedded ESP32 web server. Do not repeat raw code.
+
+# 2026-11-24 10:15:12.308933
++Analyze this chunk of data/ui3.html (ESP32 Web UI). List concisely: 1) Called REST API endpoints (/api/... etc.), WebSocket messages, and JSON payload structures, 2) Core UI features and state management, 3) Potential security, memory, or performance issues on an embedded ESP32 web server. Do not repeat raw code.
+
+# 2026-11-24 10:15:12.309259
++Analyze this chunk of data/ui3.html (ESP32 Web UI). List concisely: 1) Called REST API endpoints (/api/... etc.), WebSocket messages, and JSON payload structures, 2) Core UI features and state management, 3) Potential security, memory, or performance issues on an embedded ESP32 web server. Do not repeat raw code.
+
+# 2026-11-24 10:17:27.393871
++Analyze this chunk of data/ui3.html (ESP32 Web UI). List concisely: 1) Called REST API endpoints (/api/... etc.), WebSocket messages, and JSON payload structures, 2) Core UI features and state management, 3) Potential security, memory, or performance issues on an embedded ESP32 web server. Do not repeat raw code.
+
+# 2026-11-24 10:17:27.394347
++Analyze this chunk of data/ui3.html (ESP32 Web UI). List concisely: 1) Called REST API endpoints (/api/... etc.), WebSocket messages, and JSON payload structures, 2) Core UI features and state management, 3) Potential security, memory, or performance issues on an embedded ESP32 web server. Do not repeat raw code.
+
+# 2026-11-24 10:19:35.012262
++Analyze this chunk of data/ui3.html (ESP32 Web UI). List concisely: 1) Called REST API endpoints (/api/... etc.), WebSocket messages, and JSON payload structures, 2) Core UI features and state management, 3) Potential security, memory, or performance issues on an embedded ESP32 web server. Do not repeat raw code.
+
+# 2026-11-24 10:19:35.012522
++Analyze this chunk of data/ui3.html (ESP32 Web UI). List concisely: 1) Called REST API endpoints (/api/... etc.), WebSocket messages, and JSON payload structures, 2) Core UI features and state management, 3) Potential security, memory, or performance issues on an embedded ESP32 web server. Do not repeat raw code.
+
+# 2026-11-24 10:20:44.110477
++Analyze this chunk of data/update.html (ESP32 Web UI). List concisely: 1) Called REST API endpoints (/api/... etc.), WebSocket messages, and JSON payload structures, 2) Core UI features and state management, 3) Potential security, memory, or performance issues on an embedded ESP32 web server. Do not repeat raw code.
+
+# 2026-11-24 10:20:44.110648
++Analyze this chunk of data/update.html (ESP32 Web UI). List concisely: 1) Called REST API endpoints (/api/... etc.), WebSocket messages, and JSON payload structures, 2) Core UI features and state management, 3) Potential security, memory, or performance issues on an embedded ESP32 web server. Do not repeat raw code.
+
+# 2026-11-24 10:26:54.762998
++Based on the provided code analysis and symbol list of this ESP32 (PlatformIO / C++ / Arduino) project, produce a comprehensive architecture and refactoring plan. Structure your response strictly into these 4 sections: 1. System Architecture, 2. Critical Technical Debt & Bug Risks, 3. Modular Refactoring Plan (src/main.cpp -> src/ & include/), 4. Step-by-Step Implementation Order so 'pio run' compiles cleanly after every step.
+
+# 2026-11-24 10:26:54.763368
++Based on the provided code analysis and symbol list of this ESP32 (PlatformIO / C++ / Arduino) project, produce a comprehensive architecture and refactoring plan. Structure your response strictly into these 4 sections: 1. System Architecture, 2. Critical Technical Debt & Bug Risks, 3. Modular Refactoring Plan (src/main.cpp -> src/ & include/), 4. Step-by-Step Implementation Order so 'pio run' compiles cleanly after every step.
+
+# 2026-11-24 10:55:52.956931
++Extract the timeSeries class and its typedef T from .tmp_ref/ts_raw.cpp into include/timeseries.h (declaration) and src/timeseries.cpp (implementation). Include necessary headers (like Arduino.h, Preferences.h, time.h) and add extern declarations in timeseries.cpp for any external globals/functions it references (such as settings struct s, log_msg, etc.). STRICT RULE: Do NOT fix bugs, do NOT rename variables/methods, and do NOT change any logic or values. Keep the code 100% functionally identical.
+
+# 2026-11-24 10:55:52.957032
++Extract the timeSeries class and its typedef T from .tmp_ref/ts_raw.cpp into include/timeseries.h (declaration) and src/timeseries.cpp (implementation). Include necessary headers (like Arduino.h, Preferences.h, time.h) and add extern declarations in timeseries.cpp for any external globals/functions it references (such as settings struct s, log_msg, etc.). STRICT RULE: Do NOT fix bugs, do NOT rename variables/methods, and do NOT change any logic or values. Keep the code 100% functionally identical.
+
+# 2026-11-24 19:49:23.820172
++Fix all compiler warnings in src/config_storage.cpp:
++1. Line 52 (reset_config): Replace memset on settings_struct (which contains non-trivial C++ members like String) with safe value-initialization (settings = settings_struct{}; or explicit field resets) so C++ object internals are not zero-wiped.
++2. Line 465: Fix the comma-operator warning (operand of comma operator has no effect)—check whether this was meant to be multi-dimensional indexing, a function call, or a typo.
++3. Line 192 (create_settings_doc): Widen the char buffer used with snprintf or constrain formatting so -Wformat-truncation is eliminated.
++Keep all existing JSON keys, #ifdef blocks, and behavior unchanged.
++
+
+# 2026-11-24 19:50:41.194179
++/exit
+
+# 2026-11-24 19:50:58.639281
++Fix all compiler warnings in src/config_storage.cpp:
++1. Line 52 (reset_config): Replace memset on settings_struct (which contains non-trivial C++ members like String) with safe value-initialization (settings = settings_struct{}; or explicit field resets) so C++ object internals are not zero-wiped.
++2. Line 465: Fix the comma-operator warning (operand of comma operator has no effect)—check whether this was meant to be multi-dimensional indexing, a function call, or a typo.
++3. Line 192 (create_settings_doc): Widen the char buffer used with snprintf or constrain formatting so -Wformat-truncation is eliminated.
++Keep all existing JSON keys, #ifdef blocks, and behavior unchanged.
++
+
+# 2026-11-24 20:31:21.394026
++/exit
+
+# 2026-11-24 20:32:22.769982
++Fix all compiler warnings in src/channels.cpp:
++1. Line 112 (read_channel_stats_modbus): Fix the malformed format string (unknown conversion type character ')')—escape literal % as %% or supply the missing specifier so format arguments match.
++2. Line 813 (set_relays): Fix the mismatched %ld / %d specifiers and supply the missing argument so every format placeholder matches its argument type.
++3. Line 604 (calculate_channel_states): Cast time_t to long (%ld) to fix -Wformat.
++Preserve all #ifdef blocks and relay logic.
+
+# 2026-11-24 20:32:22.770190
++Fix all compiler warnings in src/channels.cpp:
++1. Line 112 (read_channel_stats_modbus): Fix the malformed format string (unknown conversion type character ')')—escape literal % as %% or supply the missing specifier so format arguments match.
++2. Line 813 (set_relays): Fix the mismatched %ld / %d specifiers and supply the missing argument so every format placeholder matches its argument type.
++3. Line 604 (calculate_channel_states): Cast time_t to long (%ld) to fix -Wformat.
++Preserve all #ifdef blocks and relay logic.
+
+# 2026-11-24 20:46:45.991276
++Fix all compiler warnings in src/ota_elering.cpp and src/sensors_temp.cpp:
++1. In src/ota_elering.cpp line 200 (get_price_data_elering), inspect the 'statement has no effect [-Wunused-value]' warning and fix the intended assignment or logic.
++2. In src/ota_elering.cpp lines 80 and 82, enlarge the destination char buffer from 30 bytes (e.g. to 64 bytes) so snprintf URL encoding cannot truncate.
++3. In src/sensors_temp.cpp line 88 (scan_sensors), fix the stray % before \n in the format string so the arguments match cleanly.
+
+# 2026-11-24 20:46:45.991729
++Fix all compiler warnings in src/ota_elering.cpp and src/sensors_temp.cpp:
++1. In src/ota_elering.cpp line 200 (get_price_data_elering), inspect the 'statement has no effect [-Wunused-value]' warning and fix the intended assignment or logic.
++2. In src/ota_elering.cpp lines 80 and 82, enlarge the destination char buffer from 30 bytes (e.g. to 64 bytes) so snprintf URL encoding cannot truncate.
++3. In src/sensors_temp.cpp line 88 (scan_sensors), fix the stray % before \n in the format string so the arguments match cleanly.
+
+# 2026-11-24 21:14:29.002124
++Fix all compiler warnings in src/han_p1.cpp and src/modbus_inverters.cpp:
++1. In src/han_p1.cpp line 119 (get_han_ts), inspect the '&' vs comparison precedence warning (-Wparentheses), verify the intended bitwise vs logical operation, and add explicit parentheses.
++2. In src/modbus_inverters.cpp line 362 (read_inverter_sma_data), add explicit parentheses around && inside || to clarify precedence.
++3. In src/modbus_inverters.cpp line 304, fix the %d vs long int format specifier (%ld).
+
+# 2026-11-24 21:14:29.002644
++Fix all compiler warnings in src/han_p1.cpp and src/modbus_inverters.cpp:
++1. In src/han_p1.cpp line 119 (get_han_ts), inspect the '&' vs comparison precedence warning (-Wparentheses), verify the intended bitwise vs logical operation, and add explicit parentheses.
++2. In src/modbus_inverters.cpp line 362 (read_inverter_sma_data), add explicit parentheses around && inside || to clarify precedence.
++3. In src/modbus_inverters.cpp line 304, fix the %d vs long int format specifier (%ld).
+
+# 2026-11-24 22:00:12.381571
++Fix all compiler warnings in src/forecast_prices.cpp:
++1. Line 371 (get_renewable_forecast): Initialize actual_data explicitly at declaration so it can never be read uninitialized.
++2. Lines 681 and 908 (get_price_data_entsoe): Fix %d format specifiers for time_t / long int arguments using (long) casts and %ld.
++3. Line 707: Remove or use the unused save_on variable cleanly without changing function behavior.
+
+# 2026-11-24 22:00:12.381837
++Fix all compiler warnings in src/forecast_prices.cpp:
++1. Line 371 (get_renewable_forecast): Initialize actual_data explicitly at declaration so it can never be read uninitialized.
++2. Lines 681 and 908 (get_price_data_entsoe): Fix %d format specifiers for time_t / long int arguments using (long) casts and %ld.
++3. Line 707: Remove or use the unused save_on variable cleanly without changing function behavior.

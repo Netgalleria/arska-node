@@ -1100,6 +1100,43 @@ extern bool todo_in_loop_reapply_relay_states;
 int get_hw_template_idx(int id);
 #ifdef SENSOR_DS18B20_ENABLED
 bool scan_sensors();
+
+// Added for variables.cpp & hw_io.cpp split
+extern struct tm tm_struct_l;
+int get_variable_history_idx(int id);
+extern byte led_rgb[3];
+extern hw_timer_t *led_timer;
+extern u32_t led_pattern;
+extern int led_noshow_ticks;
+extern int led_tick_count_cyclic;
+void led_write_color(bool show = true);
+void led_set_color_rgb(byte r, byte g, byte b);
+void io_tasks(uint8_t state);
+#define LED_TIMER_INTERVAL_US 100000
+extern uint32_t reset_button_push_started_ms;
+void check_reset_button();
+void IRAM_ATTR on_led_timer();
+void set_led(byte r, byte g, byte b, int noshow_ticks, u32_t pattern);
+
+
+
+// Added for network_vpn.cpp split
+extern String serial_command;
+extern uint8_t serial_command_state;
+extern int network_count;
+void clear_serial_input_buffer();
+void process_settings_serial();
+void scan_and_store_wifis(bool print_out, bool store);
+bool set_netting_source();
+void readFromServer();
+bool wg_handshake(bool force_reconnect = true);
+void start_mdns_service();
+#define WIFI_LIST_COUNT 6
+#define CONSOLE_SETTINGS_EDITABLE_SECS 120
+extern wifi_st wifis[WIFI_LIST_COUNT];
+void ch_prio_sort();
+
+
 #endif
 
 // --- Shared globals & declarations (batch 10: Web Handlers) ---
