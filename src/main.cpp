@@ -1224,9 +1224,13 @@ void log_msg(uint8_t type, const char *msg, bool write_to_file = false, bool upd
 
 #ifdef DEBUG_FILE_ENABLED
   char datebuff[35];
+  bool fs_full = false;
   if (write_to_file && fs_mounted)
   {
-    File log_file = FILESYSTEM.open(debug_filename, "a");
+    // delete log file if not enough space
+    fs_full =  (FILESYSTEM.totalBytes() - FILESYSTEM.usedBytes() < 2048);
+    File log_file = FILESYSTEM.open(debug_filename, fs_full ? FILE_WRITE:FILE_APPEND);
+
     if (!log_file)
     {
       Serial.println(F("Cannot open the log file."));
@@ -1666,7 +1670,6 @@ void led_set_color_rgb(byte r, byte g, byte b)
 
 void IRAM_ATTR on_led_timer()
 {
-  // Serial.printf("on_led_timer  %d, %lu\n",led_tick_count_cyclic,millis());
   int pattern_length = (int)log2(led_pattern) + 1;
   bool pattern_on = (led_tick_count_cyclic < pattern_length); // led pattern blinking during first ticks
   bool led_on = (1 == ((led_pattern >> led_tick_count_cyclic) & 1));
