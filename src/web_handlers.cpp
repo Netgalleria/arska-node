@@ -551,7 +551,7 @@ void onWebStatusGet(AsyncWebServerRequest *request)
   doc["last_msg_type"] = last_msg.type;
   doc["energy_meter_read_last_ts"] = energy_meter_read_succesfully_ts;
   doc["production_meter_read_last_ts"] = production_meter_read_last_ts;
-  doc["next_process_in"] = max((long)0, (long)next_process_ts - time(nullptr));
+  doc["next_process_in"] = max((time_t)0, next_process_ts - time(nullptr));
 
 #ifdef LOAD_MGMT_ENABLED
   for (int l = 0; l < s.load_manager_phase_count; l++)

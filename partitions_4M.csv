@@ -1,8 +1,7 @@
 # Name, Type, SubType, Offset, Size, Flags
-nvs,data,nvs,0x9000,20K,
-otadata,data,ota,0xe000,8K,
-app0,app,ota_0,0x10000,1280K,
-app1,app,ota_1,0x150000,1280K,
-spiffs,data,spiffs,0x290000,1408K,
+nvs,data,nvs,0x9000,84K,
+otadata,data,ota,0x1e000,8K,
+app0,app,ota_0,0x20000,1664K,
+app1,app,ota_1,0x1c0000,1664K,
+spiffs,data,spiffs,0x360000,576K,
 coredump,data,coredump,0x3f0000,64K,
-

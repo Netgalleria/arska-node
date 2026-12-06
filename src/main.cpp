@@ -928,7 +928,7 @@ void calculate_time_based_variables()
 
     if (vars.get_l(VARIABLE_NET_ESTIMATE_SOURCE) == VARIABLE_NET_ESTIMATE_SOURCE_SOLAR_FORECAST)
     {
-      time_t period_started_real = max(processing_started_ts, current_period_start_ts);
+      time_t period_started_real = max((time_t)processing_started_ts, current_period_start_ts);
 
 #define ALLOCATE_WHOLE_ESTIMATED_PERIOD
 #ifndef ALLOCATE_WHOLE_ESTIMATED_PERIOD // will allocate forecatested production for use gradually, more dynamic and more switching
@@ -938,7 +938,7 @@ void calculate_time_based_variables()
       vars.set(VARIABLE_OVERPRODUCTION, (long)vars.get_l(VARIABLE_SELLING_ENERGY_ESTIMATE) > 0L ? 1L : 0L);
       Serial.printf("VARIABLE_SELLING_ENERGY_ESTIMATE %ld ; prod %ld , channels %ld , baseload so far %ld  \n", vars.get_l(VARIABLE_SELLING_ENERGY_ESTIMATE), production_estimate_sofar, vars.get_l(VARIABLE_ESTIMATED_CHANNELS_CONSUMPTION), baseload_energy_period_sofar);
 #else // allocate all estimated available energy for use from actual start to the end of period, less swtiching
-      long estimated_available_energy = max(0L, (current_period_start_ts + NETTING_PERIOD_SEC - period_started_real) * (period_power_fcst - (long)s.baseload) / 3600);
+      long estimated_available_energy = max((time_t)0, (current_period_start_ts + NETTING_PERIOD_SEC - period_started_real) * (period_power_fcst - (long)s.baseload) / 3600);
       vars.set(VARIABLE_SELLING_ENERGY_ESTIMATE, estimated_available_energy - (vars.get_l(VARIABLE_ESTIMATED_CHANNELS_CONSUMPTION, 0)));
       vars.set(VARIABLE_OVERPRODUCTION, (long)vars.get_l(VARIABLE_SELLING_ENERGY_ESTIMATE) > 0L ? 1L : 0L);
       //    Serial.printf("VARIABLE_SELLING_ENERGY_ESTIMATE %ld ; available %ld , channels used  %ld  \n", vars.get_l(VARIABLE_SELLING_ENERGY_ESTIMATE), estimated_available_energy, vars.get_l(VARIABLE_ESTIMATED_CHANNELS_CONSUMPTION));
@@ -975,7 +975,7 @@ void calculate_meter_based_variables()
 
     if (vars.get_l(VARIABLE_NET_ESTIMATE_SOURCE) == VARIABLE_NET_ESTIMATE_SOURCE_MEAS_PRODUCTION)
     {
-      time_t period_started_real = max(processing_started_ts, current_period_start_ts);
+      time_t period_started_real = max((time_t)processing_started_ts, current_period_start_ts);
       uint32_t baseload_energy_period_sofar = (time(nullptr) - period_started_real) * s.baseload / 3600;
       vars.set(VARIABLE_SELLING_ENERGY_ESTIMATE, (long)(energy_produced_period - (vars.get_l(VARIABLE_ESTIMATED_CHANNELS_CONSUMPTION, 0) + baseload_energy_period_sofar)));
       vars.set(VARIABLE_OVERPRODUCTION, (long)vars.get_l(VARIABLE_SELLING_ENERGY_ESTIMATE) > 0L ? 1L : 0L);
@@ -1777,10 +1777,10 @@ void wifi_event_handler(WiFiEvent_t event)
 {
   switch (event)
   {
-  case SYSTEM_EVENT_STA_CONNECTED:
+  case ARDUINO_EVENT_WIFI_STA_CONNECTED:
     //  Serial.println(F("Connected to WiFi Network"));
     break;
-  case SYSTEM_EVENT_STA_GOT_IP:
+  case ARDUINO_EVENT_WIFI_STA_GOT_IP:
     wifi_sta_connected = true;
 
     if (server_web_running)
@@ -1799,7 +1799,7 @@ void wifi_event_handler(WiFiEvent_t event)
 #endif
 
     break;
-  case SYSTEM_EVENT_STA_DISCONNECTED:
+  case ARDUINO_EVENT_WIFI_STA_DISCONNECTED:
     if (wifi_sta_connected)
     {
       wifi_sta_connection_ended_ms = millis();
@@ -1808,13 +1808,13 @@ void wifi_event_handler(WiFiEvent_t event)
 
     Serial.println(F("Disconnected from WiFi Network"));
     break;
-  case SYSTEM_EVENT_AP_START:
+  case ARDUINO_EVENT_WIFI_AP_START:
     Serial.println(F("ESP soft AP started"));
     break;
-  case SYSTEM_EVENT_AP_STACONNECTED:
+  case ARDUINO_EVENT_WIFI_AP_STACONNECTED:
     Serial.println(F("Station connected to ESP soft AP"));
     break;
-  case SYSTEM_EVENT_AP_STADISCONNECTED:
+  case ARDUINO_EVENT_WIFI_AP_STADISCONNECTED:
     Serial.println(F("Station disconnected from ESP soft AP"));
     break;
   default:
@@ -2308,10 +2308,9 @@ void setup()
     }
     // setup() led
     set_led(255, 0, 0, 30, LED_PATTERN_SHORT_LONG_SHORT);
-    led_timer = timerBegin(0, 80, true);
-    timerAttachInterrupt(led_timer, &on_led_timer, true);
-    timerAlarmWrite(led_timer, LED_TIMER_INTERVAL_US, true);
-    timerAlarmEnable(led_timer);
+    led_timer = timerBegin(1000000);
+    timerAttachInterrupt(led_timer, &on_led_timer);
+    timerAlarm(led_timer, LED_TIMER_INTERVAL_US, true, 0);
   }
 
   Serial.println("Starting wifi");
