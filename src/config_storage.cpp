@@ -186,7 +186,7 @@ void create_settings_doc(DynamicJsonDocument &doc, bool include_password)
   int active_rule_idx;
   char char_buffer[20];
 
-  char export_time[20];
+  char export_time[30];
   time_t current_time_ts = time(nullptr);
   localtime_r(&current_time_ts, &tm_struct);
   snprintf(export_time, 20, "%04d-%02d-%02dT%02d:%02d:%02d", tm_struct.tm_year + 1900, tm_struct.tm_mon + 1, tm_struct.tm_mday, tm_struct.tm_hour, tm_struct.tm_min, tm_struct.tm_sec);
@@ -298,7 +298,7 @@ void create_settings_doc(DynamicJsonDocument &doc, bool include_password)
     doc["ch"][channel_idx]["template_id"] = s.ch[channel_idx].template_id;
     doc["ch"][channel_idx]["uptime_minimum"] = int(s.ch[channel_idx].uptime_minimum);
     doc["ch"][channel_idx]["load"] = int(s.ch[channel_idx].load);
-    snprintf(char_buffer, 8, "#%06x", s.ch[channel_idx].channel_color);
+    snprintf(char_buffer, 8, "#%06lx", s.ch[channel_idx].channel_color);
     doc["ch"][channel_idx]["channel_color"] = char_buffer;
     doc["ch"][channel_idx]["priority"] = s.ch[channel_idx].priority;
 
@@ -714,7 +714,9 @@ bool store_settings_from_json_doc_dyn(DynamicJsonDocument doc)
           s.ch[channel_idx].rules[rule_idx].statements[stmt_idx].const_val = ch_rule_stmt[3];
         }
         else
+        {
           s.ch[channel_idx].rules[rule_idx].statements[stmt_idx].const_val = vars.float_to_internal_l(ch_rule_stmt[0], ch_rule_stmt[3]);
+        }
 
         Serial.printf("rules/stmts: [%d, %d, %ld]", s.ch[channel_idx].rules[rule_idx].statements[stmt_idx].variable_id, (int)s.ch[channel_idx].rules[rule_idx].statements[stmt_idx].oper_id, s.ch[channel_idx].rules[rule_idx].statements[stmt_idx].const_val);
         stmt_idx++;
