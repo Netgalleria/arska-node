@@ -76,7 +76,7 @@ bool read_channel_stats_modbus(int channel_idx)
     return false;
   }
   yield();
-  Serial.printf("Read ModBus host: [%s], ip_port: [%d], unit_id: [%d] \n", ip_address.toString().c_str(), ip_port, modbusip_unit);
+  Serial.printf("Read ModBus host: [%s], ip_port: [%d], unit_id: [%d]\n", ip_address.toString().c_str(), ip_port, modbusip_unit);
 
   mb.task();
   yield();
@@ -262,7 +262,7 @@ bool test_set_gpio_pinmode(int channel_idx, bool set_pinmode = true)
 bool switch_http_relay(int channel_idx, bool up)
 {
   // char error_msg[ERROR_MSG_LEN];
-  char url_to_call[50];
+  char url_to_call[100];
 
   char response_key[20];
   bool switch_set_ok = false;
@@ -601,7 +601,7 @@ void calculate_channel_states()
     // reset rule_active variable
     bool wait_minimum_uptime = (ch_counters.get_duration_in_this_state(channel_idx) < s.ch[channel_idx].uptime_minimum); // channel must stay up minimum time
     if (print_debug_info)
-      Serial.printf("\ncalculate_channel_states channel_idx %d, wait_minimum_uptime %s, duration %d\n", channel_idx, wait_minimum_uptime ? "true" : "false", ch_counters.get_duration_in_this_state(channel_idx));
+      Serial.printf("\ncalculate_channel_states channel_idx %d, wait_minimum_uptime %s, duration %ld\n", channel_idx, wait_minimum_uptime ? "true" : "false", (long long)ch_counters.get_duration_in_this_state(channel_idx));
 
     if (s.ch[channel_idx].force_state_until_ts == -1)
     { // force down
@@ -885,7 +885,7 @@ void set_relays(bool grid_protection_delay_used)
       }
       else
       {
-        Serial.printf("Switching ch %d  (%d) from %d -> %d\n", ch_to_switch, s.ch[ch_to_switch].relay_id, s.ch[ch_to_switch].is_up, is_rise);
+        Serial.printf("Switching ch %d  (%d) from %s -> %s\n", ch_to_switch, s.ch[ch_to_switch].relay_id, s.ch[ch_to_switch].is_up ? "HIGH" : "LOW", is_rise ? "HIGH" : "LOW");
         s.ch[ch_to_switch].is_up = is_rise;
         s.ch[ch_to_switch].profile = drop_rise;
       }
