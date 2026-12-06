@@ -100,7 +100,7 @@ bool get_han_ts(const char *strp, time_t *returned)
   *returned = getTimestamp(2000 + splitted[0], splitted[1], splitted[2], splitted[3], splitted[4], splitted[5]) - tz_secs;
 
   // assume that we get clock from direct connection
-  if (s.energy_meter_type == ENERGYM_HAN_DIRECT && *returned > ACCEPTED_TIMESTAMP_MINIMUM && ((time(nullptr) < ACCEPTED_TIMESTAMP_MINIMUM) || (millis() - time_corrected_last_ms > CORRECTION_DURATION_MINIMUM_HAN_MS)))
+  if (s.energy_meter_type == ENERGYM_HAN_DIRECT && *returned > ACCEPTED_TIMESTAMP_MINIMUM && (((time(nullptr) < ACCEPTED_TIMESTAMP_MINIMUM) || (millis() - time_corrected_last_ms > CORRECTION_DURATION_MINIMUM_HAN_MS))))
   {
     Serial.println("get_han_ts: set internal clock:");
     Serial.println(*returned);
