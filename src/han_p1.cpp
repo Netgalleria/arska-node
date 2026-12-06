@@ -100,7 +100,7 @@ bool get_han_ts(const char *strp, time_t *returned)
   *returned = getTimestamp(2000 + splitted[0], splitted[1], splitted[2], splitted[3], splitted[4], splitted[5]) - tz_secs;
 
   // assume that we get clock from direct connection
-  if (s.energy_meter_type == ENERGYM_HAN_DIRECT && *returned > ACCEPTED_TIMESTAMP_MINIMUM && (time(nullptr) < ACCEPTED_TIMESTAMP_MINIMUM || (millis() - time_corrected_last_ms > CORRECTION_DURATION_MINIMUM_HAN_MS)))
+  if (s.energy_meter_type == ENERGYM_HAN_DIRECT && *returned > ACCEPTED_TIMESTAMP_MINIMUM && ((time(nullptr) < ACCEPTED_TIMESTAMP_MINIMUM) || (millis() - time_corrected_last_ms > CORRECTION_DURATION_MINIMUM_HAN_MS)))
   {
     Serial.println("get_han_ts: set internal clock:");
     Serial.println(*returned);
@@ -250,7 +250,7 @@ volatile unsigned han_telegram_received_ms = 0;
 volatile bool todo_in_loop_read_han_message = false;
 
 #ifdef HAN_READ_IN_LOOP
-void IRAM_ATTR receive_energy_meter_han_triggered()
+void receive_energy_meter_han_triggered()
 {
   todo_in_loop_read_han_message = true;
 }
@@ -259,7 +259,7 @@ void IRAM_ATTR receive_energy_meter_han_triggered()
 
 volatile int last_han_buffer_cleanup = 0;
 
-void IRAM_ATTR receive_energy_meter_han_direct_2()
+void receive_energy_meter_han_direct_2()
 {
   //  ets_printf("receive_energy_meter_han_direct_2 %lu\n",han_telegram_count);
   delay(100); // there should be some delay to fill the buffer, shouldn´t there...
@@ -280,7 +280,8 @@ void IRAM_ATTR receive_energy_meter_han_direct_2()
     char c = HAN_P1_SERIAL.read();
     if (hanIndex < HAN_BUFFER_SIZE - 2)
     {
-      han_message_buffer[hanIndex++] = c;
+      han_message_buffer[hanIndex] = c;
+      hanIndex = hanIndex + 1;
     }
   }
   han_message_buffer[hanIndex] = '\0'; // Null-terminate safely
