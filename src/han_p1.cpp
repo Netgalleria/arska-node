@@ -138,7 +138,7 @@ bool get_han_dbl(const char *rowp, const char *obis_code, double *returned)
   // check OBIS basic format
   if (vs == NULL || va == NULL || strchr(rowp, ')') == NULL)
     return false;
-  if (strstr(rowp, "*kW") != NULL)
+  if ((strstr(rowp, "*kW") != NULL))
   {
     factor_w = 1000;
     //   Serial.print("*kW");
