@@ -103,7 +103,7 @@ bool get_han_ts(const char *strp, time_t *returned)
   if (s.energy_meter_type == ENERGYM_HAN_DIRECT && *returned > ACCEPTED_TIMESTAMP_MINIMUM && (((time(nullptr) < ACCEPTED_TIMESTAMP_MINIMUM) || (millis() - time_corrected_last_ms > CORRECTION_DURATION_MINIMUM_HAN_MS))))
   {
     Serial.println("get_han_ts: set internal clock:");
-    Serial.println(*returned);
+    Serial.printf("%lld\n", (long long)*returned);
     setInternalTime(*returned);
     time_corrected_last_ms = millis();
 #ifdef RTC_PCF8563_ENABLED
@@ -388,16 +388,16 @@ bool parse_han_message() // direct
 
   if (energy_meter_cumulative_latest_in_vol > han_buffer_value[2])
   {
-    Serial.printf(PSTR("DEBUG  %lu: Anomaly in energy_meter_cumulative_latest_in_vol %s \n"), time(nullptr), row_buffer);
+    Serial.printf(PSTR("DEBUG  %lld: Anomaly in energy_meter_cumulative_latest_in_vol %s \n"), (long long)time(nullptr), row_buffer);
     return false;
   }
   if (energy_meter_cumulative_latest_out_vol > han_buffer_value[3])
   {
-    Serial.printf(PSTR("DEBUG  %lu: Anomaly in energy_meter_cumulative_latest_out_vol %s \n"), time(nullptr), row_buffer);
+    Serial.printf(PSTR("DEBUG  %lld: Anomaly in energy_meter_cumulative_latest_out_vol %s \n"), (long long)time(nullptr), row_buffer);
     return false;
   }
 
-  // Serial.printf(PSTR("DEBUG  %lu: han_value_count %d,phases %d \n"), time(nullptr), han_value_count, three_phase_detected ? 3 : 1);
+  // Serial.printf(PSTR("DEBUG  %lld: han_value_count %d,phases %d \n"), (long long)time(nullptr), han_value_count, three_phase_detected ? 3 : 1);
 
   // if value count ok, store to final variables
   if (han_value_count == (three_phase_detected ? HAN_VALUES_EXPECTED_PHASE3 : HAN_VALUES_EXPECTED_PHASE1)) // time stamp + double values
