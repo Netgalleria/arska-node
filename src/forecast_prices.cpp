@@ -678,8 +678,7 @@ bool get_price_data_entsoe()
   int pos = -1; //, last_pos = -1;
   long price = VARIABLE_LONG_UNKNOWN;
 
-  Serial.printf("Query period: %s (%d) - %s (%d)\n", query_period_start_cet_str, history_wanted_min_ts, query_period_end_cet_str, future_wanted_max_ts);
-
+  Serial.printf("Query period: %s (%lld) - %s (%lld)\n", query_period_start_cet_str, (long long)history_wanted_min_ts, query_period_end_cet_str, (long long)future_wanted_max_ts);
   if (!setCACertificate(&client_https, nullptr, entsoe_ca_filename, "Entso-E", s.disable_ca_checks))
     return false;
 
