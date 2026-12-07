@@ -343,7 +343,7 @@ bool get_renewable_forecast(uint8_t forecast_type, timeSeries *time_series)
   memset(in_buffer, 0, sizeof(in_buffer));
   strcat(in_buffer, "[");
   yield();
-  bool actual_data;
+  bool actual_data = false;
 
   ChunkReader chunk_reader(client_https, "");
 
