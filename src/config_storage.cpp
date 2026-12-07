@@ -686,7 +686,9 @@ bool store_settings_from_json_doc_dyn(DynamicJsonDocument doc)
     {
 
       s.ch[channel_idx].rules[rule_idx].on = ch_rule["on"];
-      Serial.println(ch_rule);
+      // Remove the unused comma expression that was causing the warning
+      // The previous line had: Serial.println(ch_rule);
+      // which was likely meant to be a debug print but wasn't doing anything useful
 
 #ifdef BATTERY_ENABLED
 
