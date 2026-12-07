@@ -120,7 +120,7 @@ void ChannelCounters::set_state(int channel_idx, bool new_state)
 void add_period_variables_to_influx_buffer(time_t ts_report)
 {
   point_period_avg.setTime(ts_report);
-  Serial.printf("add_period_variables_to_influx_buffer ts_report %lu\n", ts_report);
+  Serial.printf("add_period_variables_to_influx_buffer ts_report %lld\n", (long long)ts_report);
 
   // remove?
   if (vars.is_set(VARIABLE_PRODUCTION_POWER))
