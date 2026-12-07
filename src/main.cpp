@@ -1,3 +1,4 @@
+#include <esp_wifi.h>
 #include "arska_common.h"
 // --- Globals moved from arska_common.h ---
 const char *host_prices PROGMEM = "web-api.tp.entsoe.eu";
@@ -1904,12 +1905,14 @@ bool connect_wifi()
   Serial.print("Creating AP");
 
   String APSSID = String("ARSKA-") + wifi_mac_short;
-  int wifi_channel = (int)random(1, 14);
+  wifi_country_t country_fi = {"FI", 1, 13, 0, WIFI_COUNTRY_POLICY_MANUAL};
+  esp_wifi_set_country(&country_fi);
+  int wifi_channel = (int)random(1, 12);
   if (WiFi.softAP(APSSID.c_str(), (const char *)__null, wifi_channel, 0, 3) == true)
   {
     if (wifi_sta_connection_required)
     {
-      Serial.printf(PSTR("\nEnter valid WiFi SSID and password:, two methods:\n 1) Connect to WiFi %s and go to url http://%s to update your WiFi info.\n 2) Give WiFi code (see the list above, e.g. WIFI1<enter>) and give WiFi password <enter>.\n\n "), APSSID.c_str(), WiFi.softAPIP().toString());
+      Serial.printf(PSTR("\nEnter valid WiFi SSID and password:, two methods:\n 1) Connect to WiFi %s and go to url http://%s to update your WiFi info.\n 2) Give WiFi code (see the list above, e.g. WIFI1<enter>) and give WiFi password <enter>.\n\n "), APSSID.c_str(), WiFi.softAPIP().toString().c_str());
       if (Serial)
       {
         clear_serial_input_buffer();
