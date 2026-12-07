@@ -1,6 +1,6 @@
 Import("env")
-import os
+import os, glob
 pkg_dir = env.PioPlatform().get_package_dir("framework-arduinoespressif32")
-net_src = os.path.join(pkg_dir, "libraries", "Network", "src")
-if os.path.isdir(net_src):
-    env.Append(CPPPATH=[net_src])
+if pkg_dir:
+    lib_srcs = glob.glob(os.path.join(pkg_dir, "libraries", "*", "src"))
+    env.Append(CPPPATH=[p for p in lib_srcs if os.path.isdir(p)])
