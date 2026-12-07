@@ -262,7 +262,7 @@ bool test_set_gpio_pinmode(int channel_idx, bool set_pinmode = true)
 bool switch_http_relay(int channel_idx, bool up)
 {
   // char error_msg[ERROR_MSG_LEN];
-  char url_to_call[100];
+  char url_to_call[256];
 
   char response_key[20];
   bool switch_set_ok = false;
@@ -498,7 +498,7 @@ bool apply_relay_state(int channel_idx, bool init_relay)
   if (!init_relay && !up)
   { // channel goes normally down,
     s.ch[channel_idx].up_last_ts = time(nullptr);
-    Serial.printf("Channel %d seen up now at %ld \n", channel_idx, (long)s.ch[channel_idx].up_last_ts);
+    Serial.printf("Channel %d seen up now at %lld \n", channel_idx, (long long)s.ch[channel_idx].up_last_ts);
   }
 #ifdef STATUS_VARIABLES_ENABLED
   vars.set(VARIABLE_CHANNEL_STATUS_BASE_0 + channel_idx + 1, (long)s.ch[channel_idx].profile);
@@ -601,7 +601,7 @@ void calculate_channel_states()
     // reset rule_active variable
     bool wait_minimum_uptime = (ch_counters.get_duration_in_this_state(channel_idx) < s.ch[channel_idx].uptime_minimum); // channel must stay up minimum time
     if (print_debug_info)
-      Serial.printf("\ncalculate_channel_states channel_idx %d, wait_minimum_uptime %s, duration %ld\n", channel_idx, wait_minimum_uptime ? "true" : "false", (long long)ch_counters.get_duration_in_this_state(channel_idx));
+      Serial.printf("\ncalculate_channel_states channel_idx %d, wait_minimum_uptime %s, duration %lld\n", channel_idx, wait_minimum_uptime ? "true" : "false", (long long)ch_counters.get_duration_in_this_state(channel_idx));
 
     if (s.ch[channel_idx].force_state_until_ts == -1)
     { // force down
@@ -790,7 +790,7 @@ void calculate_channel_states()
   // first test, move to channel loop when ready
   time_t since_last_up_secs = time(nullptr) - s.ch[0].up_last_ts;
   if (since_last_up_secs<0 || since_last_up_secs> (SECONDS_IN_DAY*30)) {
-    Serial.printf("Not valid since_last_up_secs %ld\nn",(long)since_last_up_secs);
+    Serial.printf("Not valid since_last_up_secs %lld\nn",(long long)since_last_up_secs);
     vars.set_NA(VARIABLE_BEEN_UP_AGO_HOURS_0);
   }
   else {
