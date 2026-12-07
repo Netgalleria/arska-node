@@ -343,7 +343,7 @@ bool get_renewable_forecast(uint8_t forecast_type, timeSeries *time_series)
   memset(in_buffer, 0, sizeof(in_buffer));
   strcat(in_buffer, "[");
   yield();
-  bool actual_data = false;
+  bool actual_data = false; // Initialize explicitly to fix -Wmaybe-uninitialized warning
 
   ChunkReader chunk_reader(client_https, "");
 
@@ -800,7 +800,7 @@ bool get_price_data_entsoe()
       record_end_excl = period_end;
       Serial.printf("Debug before get_price_data_entsoe %lu, %d", period_end, prices_in->n());
       // skip prices too far in the future
-      prices_in->set_store_start(min(future_wanted_max_ts, period_end - prices_in->n() * prices_in->resolution_sec()));
+      prices_in->set_store_start(min((long long)future_wanted_max_ts, (long long)(period_end - prices_in->n() * prices_in->resolution_sec())));
 
       // prepare for Entso-E missing data points
       for (int store_idx = 0; store_idx < prices_in->n(); store_idx++)
@@ -832,7 +832,7 @@ bool get_price_data_entsoe()
       resolution = SECONDS_IN_PT60M;
     // DEBUG
     if (line.endsWith(F("</resolution>")))
-      Serial.printf("DEBUG: got time series resolution: %d \n", (int)resolution);
+      Serial.printf("DEBUG: got time series resolution: %lld \n", (long long)resolution);
 
     if (line.endsWith(F("</position>")))
     {
@@ -878,7 +878,6 @@ bool get_price_data_entsoe()
       prices_in->debug_print();
 
       end_reached = true;
-      save_on = false;
       read_ok = true;
       Serial.println(F("end_reached"));
       break;
@@ -904,7 +903,7 @@ bool get_price_data_entsoe()
   // client_https.stop();
   clean_stop_client(client_https);
 
-  Serial.printf("DEBUG: ENTSO-E prices %d - %d, %d hours \n", period_start_min, period_end_max, (period_end_max - period_start_min) / SECONDS_IN_HOUR);
+  Serial.printf("DEBUG: ENTSO-E prices %lld - %lld, %d hours \n", (long long)period_start_min, (long long)period_end_max, (period_end_max - period_start_min) / SECONDS_IN_HOUR);
   // if (end_reached && (price_rows >= MAX_PRICE_PERIODS))
   // if (end_reached && ((period_end_max - period_start_min) / SECONDS_IN_HOUR >= MAX_PRICE_HOURS))
   if (end_reached && ((period_end_max - period_start_min) / SECONDS_IN_HOUR >= (MAX_PRICE_HOURS - 1))) // accept a few "missing rows", e.g. same price not duplicated
