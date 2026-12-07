@@ -109,7 +109,7 @@ bool read_channel_stats_modbus(int channel_idx)
       }
       else
       {
-        Serial.printf(PSTR("Cannot read Soc (0x%02) \n"), Modbus::EX_SUCCESS);
+        Serial.printf(PSTR("Cannot read Soc (0x%%02) \n"), Modbus::EX_SUCCESS);
       }
 
       break;
@@ -810,7 +810,7 @@ void set_relays(bool grid_protection_delay_used)
   // check if random delay is used (optional way:we could also limit rise_count?)
   if (grid_protection_delay_used && (time(nullptr) < (current_period_start_ts + grid_protection_delay_interval)))
   {
-    Serial.printf(PSTR("Grid protection delay %ld of %d secs, %ld left\n"), grid_protection_delay_interval, (current_period_start_ts + grid_protection_delay_interval - time(nullptr)));
+    Serial.printf(PSTR("Grid protection delay %d of %d secs, %d left\n"), grid_protection_delay_interval, (current_period_start_ts + grid_protection_delay_interval - time(nullptr)), (current_period_start_ts + grid_protection_delay_interval - time(nullptr)));
     return;
   }
 
