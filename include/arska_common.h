@@ -80,6 +80,7 @@ extern String version_fs_base;     //;
 extern uint8_t now_updating;
 
 extern char ca_cert_buffer[3000];
+#include <Network.h>
 #include <WiFi.h>
 #include <AsyncTCP.h>
 #include <HTTPClient.h>
