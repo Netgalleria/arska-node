@@ -543,3 +543,72 @@
 +1. Line 371 (get_renewable_forecast): Initialize actual_data explicitly at declaration so it can never be read uninitialized.
 +2. Lines 681 and 908 (get_price_data_entsoe): Fix %d format specifiers for time_t / long int arguments using (long) casts and %ld.
 +3. Line 707: Remove or use the unused save_on variable cleanly without changing function behavior.
+
+# 2026-12-06 18:22:30.947702
++Fix the build error and ISR attribute warnings caused by ESP-IDF 5.x / GCC 14:
++1. In src/main.cpp around line 941 (calculate_time_based_variables), fix max(long int, time_t) where time_t is now long long int (e.g., cast to time_t or std::max<time_t>(...)).
++2. Fix ignoring attribute 'section (".iram1...")' because it conflicts with previous in src/han_p1.cpp and src/hw_io.cpp by keeping IRAM_ATTR on the function definition (or declaration, not duplicated in both if GCC 14 rejects it—check include/arska_common.h vs .cpp).
++3. In src/han_p1.cpp (receive_energy_meter_han_direct_2), replace deprecated volatile ++ with var = var + 1 (-Wvolatile), and add parentheses around & vs comparison in get_han_ts().
+
+# 2026-12-06 18:24:33.307598
++/exit
+
+# 2026-12-06 18:28:07.328185
++In src/main.cpp around line 941 inside calculate_time_based_variables(), fix the compilation error no matching function for call to 'max(long int, time_t)' (where time_t is 64-bit long long int in ESP-IDF 5.x) by casting both arguments to time_t or using std::max<time_t>(...). Do not touch anything else.
+
+# 2026-12-06 18:30:24.583342
++/exit
+
+# 2026-12-06 18:32:26.817250
++Fix these warnings in src/han_p1.cpp: 1) Remove duplicate IRAM_ATTR around lines 253 and 262. 2) Around line 283 in receive_energy_meter_han_direct_2(), replace deprecated volatile ++ with var = var + 1. 3) Around line 119 in get_han_ts(), add explicit parentheses around comparison mixed with &.
+
+# 2026-12-06 18:32:26.817323
++Fix these warnings in src/han_p1.cpp: 1) Remove duplicate IRAM_ATTR around lines 253 and 262. 2) Around line 283 in receive_energy_meter_han_direct_2(), replace deprecated volatile ++ with var = var + 1. 3) Around line 119 in get_han_ts(), add explicit parentheses around comparison mixed with &.
+
+# 2026-12-06 19:07:50.886436
++Fix these warnings in src/han_p1.cpp: 1) Remove duplicate IRAM_ATTR around lines 253 and 262. 2) Around line 283 in receive_energy_meter_han_direct_2(), replace deprecated volatile ++ with var = var + 1. 3) Around line 119 in get_han_ts(), add explicit parentheses around comparison mixed with &.
+
+# 2026-12-06 19:07:50.886736
++Fix these warnings in src/han_p1.cpp: 1) Remove duplicate IRAM_ATTR around lines 253 and 262. 2) Around line 283 in receive_energy_meter_han_direct_2(), replace deprecated volatile ++ with var = var + 1. 3) Around line 119 in get_han_ts(), add explicit parentheses around comparison mixed with &.
+
+# 2026-12-06 19:13:31.255517
++Fix these warnings in src/han_p1.cpp: 1) Remove duplicate IRAM_ATTR around lines 253 and 262. 2) Around line 283 in receive_energy_meter_han_direct_2(), replace deprecated volatile ++ with var = var + 1. 3) Around line 119 in get_han_ts(), add explicit parentheses around comparison mixed with &.
+
+# 2026-12-06 19:13:31.255726
++Fix these warnings in src/han_p1.cpp: 1) Remove duplicate IRAM_ATTR around lines 253 and 262. 2) Around line 283 in receive_energy_meter_han_direct_2(), replace deprecated volatile ++ with var = var + 1. 3) Around line 119 in get_han_ts(), add explicit parentheses around comparison mixed with &.
+
+# 2026-12-06 20:17:32.466399
++Fix these warnings in src/han_p1.cpp: 1) Remove duplicate IRAM_ATTR around lines 253 and 262. 2) Around line 283 in receive_energy_meter_han_direct_2(), replace deprecated volatile ++ with var = var + 1. 3) Around line 119 in get_han_ts(), add explicit parentheses around comparison mixed with &.
+
+# 2026-12-06 20:17:32.467691
++Fix these warnings in src/han_p1.cpp: 1) Remove duplicate IRAM_ATTR around lines 253 and 262. 2) Around line 283 in receive_energy_meter_han_direct_2(), replace deprecated volatile ++ with var = var + 1. 3) Around line 119 in get_han_ts(), add explicit parentheses around comparison mixed with &.
+
+# 2026-12-06 20:21:19.202963
++Fix warnings in src/channels.cpp: 1) Fix unknown conversion type ')' in read_channel_stats_modbus(). 2) Fix mismatched/missing format arguments in set_relays(). 3) Widen buffer in switch_http_relay() to fix -Wformat-truncation. 4) Cast time_t to (long long) with %lld in calculate_channel_states().
+
+# 2026-12-06 20:21:19.203266
++Fix warnings in src/channels.cpp: 1) Fix unknown conversion type ')' in read_channel_stats_modbus(). 2) Fix mismatched/missing format arguments in set_relays(). 3) Widen buffer in switch_http_relay() to fix -Wformat-truncation. 4) Cast time_t to (long long) with %lld in calculate_channel_states().
+
+# 2026-12-06 20:28:09.196363
++Fix warnings in src/config_storage.cpp: 1) Fix the comma-operator warning around line 465 (operand of comma operator has no effect). 2) Widen buffer in create_settings_doc() to fix -Wformat-truncation. 3) Change %x to %lx for uint32_t.
+
+# 2026-12-06 20:28:09.196656
++Fix warnings in src/config_storage.cpp: 1) Fix the comma-operator warning around line 465 (operand of comma operator has no effect). 2) Widen buffer in create_settings_doc() to fix -Wformat-truncation. 3) Change %x to %lx for uint32_t.
+
+# 2026-12-07 08:47:33.994852
++Fix the format string bugs in src/channels.cpp: 1) Line 112 in read_channel_stats_modbus(): fix unknown conversion type ')' (escape literal % as %%). 2) Line 813 in set_relays(): fix the mismatched %ld/%d specifiers and supply the missing argument.
+
+# 2026-12-07 08:47:33.995265
++Fix the format string bugs in src/channels.cpp: 1) Line 112 in read_channel_stats_modbus(): fix unknown conversion type ')' (escape literal % as %%). 2) Line 813 in set_relays(): fix the mismatched %ld/%d specifiers and supply the missing argument.
+
+# 2026-12-07 08:52:37.642086
++In src/config_storage.cpp around line 465, inspect and fix the 'operand of comma operator has no effect [-Wunused-value]' warning without changing intended array indexing or logic.
+
+# 2026-12-07 08:52:37.642135
++In src/config_storage.cpp around line 465, inspect and fix the 'operand of comma operator has no effect [-Wunused-value]' warning without changing intended array indexing or logic.
+
+# 2026-12-07 09:00:53.852823
++In src/forecast_prices.cpp inside get_renewable_forecast() (around line 346-371), initialize actual_data explicitly at declaration so -Wmaybe-uninitialized is resolved.
+
+# 2026-12-07 09:00:53.853087
++In src/forecast_prices.cpp inside get_renewable_forecast() (around line 346-371), initialize actual_data explicitly at declaration so -Wmaybe-uninitialized is resolved.
