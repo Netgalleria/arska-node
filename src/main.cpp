@@ -161,6 +161,7 @@ bool ajson_bool_get(JsonVariant parent_node, char *doc_key, bool default_val);
 int32_t ajson_int_get(JsonVariant parent_node, char *doc_key, int32_t default_val);
 float ajson_float_get(JsonVariant parent_node, char *doc_key, float default_val);
 IPAddress ajson_ip_get(JsonVariant parent_node, char *doc_key, IPAddress default_val);
+
 time_t ElementToUTCts(String elem);
 String getElementValue(String outerXML);
 

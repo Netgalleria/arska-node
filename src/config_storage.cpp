@@ -462,7 +462,8 @@ float ajson_float_get(JsonVariant parent_node, char *doc_key, float default_val 
  * @param default_val
  * @return IPAddress
  */
-IPAddress ajson_ip_get(JsonVariant parent_node, char *doc_key, IPAddress default_val = (0, 0, 0, 0))
+
+IPAddress ajson_ip_get(JsonVariant parent_node, char *doc_key, IPAddress default_val = IPAddress(0, 0, 0, 0))
 {
   JsonVariant element = parent_node[doc_key];
   if (!element.isNull())
