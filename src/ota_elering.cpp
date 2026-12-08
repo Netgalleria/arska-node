@@ -229,7 +229,7 @@ bool get_price_data_elering(char *country_code)
   // prices_in->debug_print();
   prices_in->fill_gaps();
   prices_expires_ts = ts_max - (10 * SECONDS_IN_HOUR); // prices for next day should come after 12hUTC, so no need to query before that
-  Serial.printf("prices_expires_ts %lu\n", prices_expires_ts);
+  Serial.printf("prices_expires_ts %lld\n", (long long)prices_expires_ts);
   Serial.println(F("Finished succesfully get_price_data_elering."));
 
   prices_in->apply_pricemodifier(false);
