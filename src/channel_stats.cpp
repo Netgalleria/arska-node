@@ -52,7 +52,7 @@ void ChannelCounters::new_log_period(time_t ts_report)
   // influx buffer
   if (!point_period_avg.hasTime())
     point_period_avg.setTime(ts_report);
-  char field_name[20];
+  char field_name[30];
 #endif
   for (int channel_idx = 0; channel_idx < CHANNEL_COUNT; channel_idx++)
   {
