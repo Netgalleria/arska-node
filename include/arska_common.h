@@ -90,7 +90,9 @@ extern char ca_cert_buffer[3000];
 #include <time.h>
 #include <WiFiClient.h>
 
+#ifndef DYNAMIC_JSON_DOCUMENT_SIZE
 #define DYNAMIC_JSON_DOCUMENT_SIZE 4096
+#endif
 #include "AsyncJson.h" //https://github.com/me-no-dev/ESPAsyncWebServer#json-body-handling-with-arduinojson
 #include <ArduinoJson.h>
 // 1024 default in non 5
