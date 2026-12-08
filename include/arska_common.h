@@ -319,8 +319,10 @@ extern const char *timezone_info_cet;
 #define RELEASES_URL_BASE "/arska-install/releases.php?pre_releases=true"
 #define VERSION_SEPARATOR "&version="
 
+#ifndef STR
 #define STR2(a) #a
 #define STR(a) STR2(a)
+#endif
 // #define RELEASES_URL RELEASES_URL_BASE OTA_BOOTLOADER VERSION_SEPARATOR VERSION_BASE "&esp_idf_version=" ESP_IDF_VERSION_CUSTOM
 #define RELEASES_URL RELEASES_URL_BASE VERSION_SEPARATOR VERSION_BASE "&esp_idf_version=" ESP_IDF_VERSION_CUSTOM "&chip_family=" CHIP_FAMILY
 
