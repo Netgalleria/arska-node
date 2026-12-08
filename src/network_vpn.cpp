@@ -25,7 +25,7 @@ void process_settings_serial()
 {
   //  handle initial wifi setting from the serial console command line, first 2 minutes only
   // if (!wifi_sta_connected && Serial.available() && millis() < 1000 * 120)
-  if ((serial_command_state <= SERIAL_COMMAND_STATE_WAITWIFIPWD) && (!(wifi_sta_connected)))
+  if ((serial_command_state <= SERIAL_COMMAND_STATE_WAITWIFIPWD) && (!(wifi_sta_connected))))
   {
     if (Serial.available())
     {
