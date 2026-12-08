@@ -318,8 +318,8 @@ bool wg_handshake(bool force_reconnect)
 
   if (strlen(s.wg_private_key) < 44)
   {
-    return false;
     wg_status = REMOTE_STATUS_INVALID_PARAMS;
+    return false;
   }
   if (s.wg_peer_id == 0)
   {
