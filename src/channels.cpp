@@ -790,7 +790,7 @@ void calculate_channel_states()
   // first test, move to channel loop when ready
   time_t since_last_up_secs = time(nullptr) - s.ch[0].up_last_ts;
   if (since_last_up_secs<0 || since_last_up_secs> (SECONDS_IN_DAY*30)) {
-    Serial.printf("Not valid since_last_up_secs %lld\nn",(long long)since_last_up_secs);
+    Serial.printf("Not valid since_last_up_secs %lld\n", (long long)since_last_up_secs);
     vars.set_NA(VARIABLE_BEEN_UP_AGO_HOURS_0);
   }
   else {
