@@ -322,7 +322,7 @@ int timeSeries::get_period_rank(const int id, time_t period_ts, time_t start_ts,
   int start_idx = max(0, get_idx(start_ts));
   int end_idx = min(get_idx(end_ts_incl), store.n - 1); // 12.4.25 -1 added
   int this_period_idx = get_idx(period_ts);
-  Serial.printf("get_period_rank (id:%d) period_ts %ld, start_idx %d, this_period_idx %d, end_idx %d,start_ts %d,  end_ts_incl %d, 15-mins %ld\n", id, period_ts, start_idx, this_period_idx, end_idx, start_ts, end_ts_incl, (get_netting_period_start_time(end_ts_incl) - get_netting_period_start_time(start_ts)) / 900 + 1);
+  Serial.printf("get_period_rank (id:%d) period_ts %lld, start_idx %d, this_period_idx %d, end_idx %d,start_ts %lld,  end_ts_incl %lld, 15-mins %ld\n", id, (long long)period_ts, start_idx, this_period_idx, end_idx, (long long)start_ts, (long long)end_ts_incl, (get_netting_period_start_time(end_ts_incl) - get_netting_period_start_time(start_ts)) / 900 + 1);
 
   if (start_idx <= this_period_idx && this_period_idx <= end_idx)
   {
@@ -456,6 +456,6 @@ void swap_price_timeseries()
  */
 time_t get_netting_period_start_time(time_t ts)
 {
-  return long(ts / (NETTING_PERIOD_SEC)) * (NETTING_PERIOD_SEC);
+  return (long)(ts / (NETTING_PERIOD_SEC)) * (NETTING_PERIOD_SEC);
 }
 
