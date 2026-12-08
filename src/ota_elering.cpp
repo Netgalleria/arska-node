@@ -51,8 +51,8 @@ bool get_price_data_elering(char *country_code)
   String ts_string, val_string;
   time_t ts;
   float price;
-  char query_period_start_str[70];
-  char query_period_end_str[70];
+  char query_period_start_str[80];
+  char query_period_end_str[80];
   int price_rows = 0;
   time_t ts_min = 4102444800;
   time_t ts_max = 0; // in the future
@@ -192,7 +192,6 @@ bool get_price_data_elering(char *country_code)
         //   price_idx = price_rows % MAX_PRICE_PERIODS;
         //   prices_local[price_idx] = (long)(price * 100 + 0.5);
         price_rows++;
-        (void)ts_min_stored; // Suppress unused variable warning
         ts_min = min(ts_min, ts);
         ts_max = max(ts_max, ts);
 #ifdef MTU15M_ENABLED
@@ -553,6 +552,7 @@ void onWebUpdateGet(AsyncWebServerRequest *request)
  * @param index
  * @param data
  * @param len
+ * @param final
  */
 void handleFirmwareUpdate(AsyncWebServerRequest *request, const String &filename, size_t index, uint8_t *data, size_t len, bool final)
 {
