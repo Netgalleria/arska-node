@@ -220,7 +220,7 @@ long int get_mbus_value(IPAddress remote, const int reg_offset, uint16_t reg_num
   }
   else if (reg_num == 2)
   {
-    Serial.printf("buf[0] %d, buf[1] %d \n", (int)buf[0], (int)buf[1]);
+    Serial.printf("buf[0] %ld, buf[1] %ld \n", (long)buf[0], (long)buf[1]);
     combined = buf[0] * (65536) + buf[1];
     if (buf[0] == 32768)
     { // special case
