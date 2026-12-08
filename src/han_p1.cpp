@@ -116,7 +116,7 @@ bool get_han_ts(const char *strp, time_t *returned)
   time_t ts_age_s = time(nullptr) - (*returned);
   // Serial.printf("han_ts: %ld, ts: %ld , %ld s ago\n", (time_t)(*returned), time(nullptr), ts_age_s);
   // experimental, try to adjust polling time to meter updates, could be removed, does not work well if meter and mcuu times are not in sync
-  if ((energy_meter_read_ok_count % 2 == 0) && s.energy_meter_type == ENERGYM_HAN_WIFI & (ts_age_s > 2))
+  if ((energy_meter_read_ok_count % 2) == 0 && s.energy_meter_type == ENERGYM_HAN_WIFI && (ts_age_s > 2))
   {
     next_energy_meter_read_ts -= 1;
     Serial.println("Tuning polling time ***.");
@@ -419,7 +419,7 @@ bool parse_han_message() // direct
   else
   {
     log_msg(MSG_TYPE_WARN, "HAN P1 message parsing failed");
-    Serial.printf(PSTR("DEBUG  %lu: parse_han_message failed, han_value_count %d,  %d-phase\n"), time(nullptr), han_value_count, three_phase_detected ? 3 : 1);
+    Serial.printf(PSTR("DEBUG  %lld: parse_han_message failed, han_value_count %d,  %d-phase\n"), (long long)time(nullptr), han_value_count, three_phase_detected ? 3 : 1);
     return false;
   }
 
