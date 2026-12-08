@@ -241,7 +241,7 @@ int32_t timeSeries::sum()
 
 void timeSeries::debug_print(time_t start_ts, time_t end_ts_incl, bool print_rows = true)
 {
-  Serial.printf("Debug print store.start %lu -> %lu, store.resolution_sec %d, store.n: %d ,idx: %d - %d , init_value %d\n", start_ts, end_ts_incl, store.resolution_sec, (end_ts_incl - start_ts) / store.resolution_sec + 1, store.min_value_idx, store.max_value_idx, init_value_);
+  Serial.printf("Debug print store.start %lld -> %lld, store.resolution_sec %d, store.n: %d ,idx: %d - %d , init_value %d\n", (long long)start_ts, (long long)end_ts_incl, store.resolution_sec, (int)((end_ts_incl - start_ts) / store.resolution_sec + 1), store.min_value_idx, store.max_value_idx, init_value_);
 
   yield();
   if (print_rows)
