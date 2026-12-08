@@ -51,8 +51,8 @@ bool get_price_data_elering(char *country_code)
   String ts_string, val_string;
   time_t ts;
   float price;
-  char query_period_start_str[32];
-  char query_period_end_str[32];
+  char query_period_start_str[64];
+  char query_period_end_str[64];
   int price_rows = 0;
   time_t ts_min = 4102444800;
   time_t ts_max = 0; // in the future
@@ -198,8 +198,7 @@ bool get_price_data_elering(char *country_code)
 #ifdef MTU15M_ENABLED
         ts_min_stored = get_hour_start_ts(ts_max) - MAX_PRICE_PERIODS * PRICE_RESOLUTION_SEC + SECONDS_IN_HOUR;
 
-        SECONDS_IN_HOUR *(int)((ts_max - (MAX_PRICE_PERIODS)*PRICE_RESOLUTION_SEC) / SECONDS_IN_HOUR - 1) + SECONDS_IN_HOUR;
-
+        int temp_var = (int)((ts_max - (MAX_PRICE_PERIODS)*PRICE_RESOLUTION_SEC) / SECONDS_IN_HOUR - 1) + SECONDS_IN_HOUR;
         // ts_min_stored = ts_max - (MAX_PRICE_PERIODS-1) * PRICE_RESOLUTION_SEC;
         if (prices_in->start() != ts_min_stored)
         {
@@ -229,7 +228,7 @@ bool get_price_data_elering(char *country_code)
   // prices_in->debug_print();
   prices_in->fill_gaps();
   prices_expires_ts = ts_max - (10 * SECONDS_IN_HOUR); // prices for next day should come after 12hUTC, so no need to query before that
-  Serial.printf("prices_expires_ts %lu\n", prices_expires_ts);
+  Serial.printf("prices_expires_ts %lld\n", (long long)prices_expires_ts);
   Serial.println(F("Finished succesfully get_price_data_elering."));
 
   prices_in->apply_pricemodifier(false);
