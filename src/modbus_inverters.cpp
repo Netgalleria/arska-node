@@ -301,7 +301,7 @@ bool set_mbus_register_value(IPAddress remote, uint8_t modbusip_unit, const int 
 {
   uint16_t trans = mb.writeHreg(remote, reg_offset, value, modbus_callback, modbusip_unit);
 
-  Serial.printf("set_mbus_register_value %d %d (trans %u)\n", reg_offset, value, trans);
+  Serial.printf("set_mbus_register_value %d %ld (trans %u)\n", reg_offset, value, trans);
 
   while (mb.isTransaction(trans))
   { // Check if transaction is active
@@ -359,7 +359,7 @@ bool read_inverter_sma_data(long int &total_energy, long int &current_power)
     total_energy_new = get_mbus_value(s.production_meter_ip, SMA_TOTALENERGY_OFFSET, 2, modbusip_unit);
 
     // validity check
-    if (total_energy_new > 0 && (abs(total_energy_new - inverter_total_value_last) < 1000) || inverter_total_value_last == 0)
+    if (total_energy_new > 0 && (abs(total_energy_new - inverter_total_value_last) < 1000 || inverter_total_value_last == 0))
     {
       total_energy = total_energy_new;
       inverter_total_value_last = total_energy_new; // this variable is for checking validity
