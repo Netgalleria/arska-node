@@ -101,6 +101,15 @@ extern char ca_cert_buffer[3000];
 #include <ESP32Ping.h>
 #endif
 
+#ifndef __TIME_SERIES_H__
+#define __TIME_SERIES_H__
+
+// Forward declarations for any missing types that might cause issues
+class timeSeries;
+template<typename T> class timeSeriesTemplate;
+
+#endif // __TIME_SERIES_H__
+
 #ifdef RTC_PCF8563_ENABLED
 #include "RTClib.h"
 #include "esp_sntp.h" //required by on_ntp_time_sync
