@@ -85,7 +85,7 @@ bool scan_sensors()
         else
         {
           print_onewire_address(device_address);
-          Serial.printf("DEBUG:  %02X <> %042\n", (int)device_address[1], (int)s.sensors[k].address[1]);
+          Serial.printf("DEBUG:  %02X <> %02X\n", (int)device_address[1], (int)s.sensors[k].address[1]);
         }
       }
       if (!sensor_already_listed)
