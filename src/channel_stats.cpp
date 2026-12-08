@@ -59,6 +59,7 @@ void ChannelCounters::new_log_period(time_t ts_report)
     update_times(channel_idx);
 
 #ifdef INFLUX_REPORT_ENABLED
+    char field_name[24]; // Increased from 9 to prevent -Wformat-truncation warning for "chup%d"
     snprintf(field_name, sizeof(field_name), "chup%d", channel_idx + 1);      // 1-indexed channel numbers in UI
     point_period_avg.addField(field_name, channel_logs[channel_idx].on_time); // now minutes
 #endif
