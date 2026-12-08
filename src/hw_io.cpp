@@ -90,7 +90,7 @@ void set_led(byte color, int noshow_ticks, u32_t pattern)
 #ifdef RESET_BUTTON_ENABLED
 uint32_t reset_button_push_started_ms;
 
-void IRAM_ATTR check_reset_button()
+void check_reset_button()
 {
   // reset buutton gpio defined in hardware template, skip if undefined, ski
   if (hw_templates[hw_template_idx].hw_io.reset_button_gpio == ID_NA)
