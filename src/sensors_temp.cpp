@@ -103,7 +103,7 @@ bool scan_sensors()
         { // now we have a slot for the sensor just found
           Serial.printf("DEBUG: new sensor to slot slot %d\n", first_free_slot);
           memcpy(s.sensors[first_free_slot].address, device_address, sizeof(device_address));
-          printf(s.sensors[first_free_slot].id_str, "sensor %d", j + 1);
+          snprintf(s.sensors[first_free_slot].id_str, sizeof(s.sensors[first_free_slot].id_str), "sensor %d", j + 1);
         }
         else
           break; // no more free slots, no reason to loop
@@ -148,7 +148,7 @@ bool read_ds18b20_sensors()
   for (j = 0; j < MAX_DS18B20_SENSORS; j++)
   {
     // Get the  address
-    if (s.sensors[j].address != 0)
+    if (s.sensors[j].address[0] != 0)
     {
       memcpy(device_address, s.sensors[j].address, sizeof(device_address));
       temp_raw = sensors.getTemp(s.sensors[j].address);
