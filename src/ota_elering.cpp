@@ -500,6 +500,7 @@ const char update_page_html[] PROGMEM = "<html><head><!-- Copyright Netgalleria 
 "Current versions:<br /><table><tr><td>Firmware:</td><td><span id='ver_sw'>*</span></td></tr>"
 "<tr><td>Filesystem:</td><td><span id='ver_fs'>*</span></td></tr></table><br />"
 "<a href='/'>Return to Arska</a></body></html>";
+
 #define U_PART U_SPIFFS
 /**
  * @brief Sends update form (url: /update)
