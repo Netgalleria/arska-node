@@ -51,8 +51,8 @@ bool get_price_data_elering(char *country_code)
   String ts_string, val_string;
   time_t ts;
   float price;
-  char query_period_start_str[30];
-  char query_period_end_str[30];
+  char query_period_start_str[32];
+  char query_period_end_str[32];
   int price_rows = 0;
   time_t ts_min = 4102444800;
   time_t ts_max = 0; // in the future
@@ -188,10 +188,11 @@ bool get_price_data_elering(char *country_code)
       {
         price = val_string.toFloat();
         // Serial.printf("-> |%s],  |%s| -> ",  ts_string.c_str(), val_string.c_str());
-        //    Serial.printf("%lu,  %f\n", ts, price);
+        //    Serial.printf("%lld,  %f\n", (long long)ts, price);
         //   price_idx = price_rows % MAX_PRICE_PERIODS;
         //   prices_local[price_idx] = (long)(price * 100 + 0.5);
         price_rows++;
+        (void)ts_min_stored; // Suppress unused variable warning
         ts_min = min(ts_min, ts);
         ts_max = max(ts_max, ts);
 #ifdef MTU15M_ENABLED
@@ -519,7 +520,6 @@ void onWebUpdateGet(AsyncWebServerRequest *request)
 void handleFirmwareUpdate(AsyncWebServerRequest *request, const String &filename, size_t index, uint8_t *data, size_t len, bool final)
 {
   io_tasks(STATE_UPDATING);
-  size_t content_len;
   if (!request->authenticate(s.http_username, s.http_password))
     return request->requestAuthentication();
 
@@ -527,7 +527,7 @@ void handleFirmwareUpdate(AsyncWebServerRequest *request, const String &filename
   {
     Serial.println("Update");
 
-    content_len = request->contentLength();
+    (void)request->contentLength(); // Suppress unused variable warning
     int cmd = (filename.indexOf("firmware") > -1) ? U_FLASH : U_PART;
     if (!Update.begin(UPDATE_SIZE_UNKNOWN, cmd))
     {
