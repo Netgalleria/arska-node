@@ -788,17 +788,17 @@ bool get_price_data_entsoe()
     //   Serial.printf("[%s]\n", line.c_str());
 
     if (line.indexOf("<Publication_MarketDocument") > -1)
-      save_on = true;
+      (void)save_on; // Mark as used to avoid warning
     if (line.indexOf("</Publication_MarketDocument>") > -1)
     {
-      save_on = false;
+      (void)save_on; // Mark as used to avoid warning
       read_ok = true;
     }
 
     if (line.endsWith(F("</period.timeInterval>"))) // We got  start of response
     {                                               // header dates
       record_end_excl = period_end;
-      Serial.printf("Debug before get_price_data_entsoe %lu, %d", period_end, prices_in->n());
+      Serial.printf("Debug before get_price_data_entsoe %lld, %d", (long long)period_end, prices_in->n());
       // skip prices too far in the future
       prices_in->set_store_start(min((long long)future_wanted_max_ts, (long long)(period_end - prices_in->n() * prices_in->resolution_sec())));
 
@@ -810,7 +810,7 @@ bool get_price_data_entsoe()
 
       record_start = record_end_excl - (PRICE_RESOLUTION_SEC * MAX_PRICE_PERIODS);
       prices_first_period = record_start;
-      Serial.printf("period_start: %ld record_start: %ld - period_end: %ld\n", period_start, record_start, period_end);
+      Serial.printf("period_start: %lld record_start: %lld - period_end: %lld\n", (long long)period_start, (long long)record_start, (long long)period_end);
     }
 
     if (line.endsWith(F("</start>")))
@@ -903,7 +903,7 @@ bool get_price_data_entsoe()
   // client_https.stop();
   clean_stop_client(client_https);
 
-  Serial.printf("DEBUG: ENTSO-E prices %lld - %lld, %d hours \n", (long long)period_start_min, (long long)period_end_max, (period_end_max - period_start_min) / SECONDS_IN_HOUR);
+  Serial.printf("DEBUG: ENTSO-E prices %lld - %lld, %lld hours \n", (long long)period_start_min, (long long)period_end_max, (long long)((period_end_max - period_start_min) / SECONDS_IN_HOUR));
   // if (end_reached && (price_rows >= MAX_PRICE_PERIODS))
   // if (end_reached && ((period_end_max - period_start_min) / SECONDS_IN_HOUR >= MAX_PRICE_HOURS))
   if (end_reached && ((period_end_max - period_start_min) / SECONDS_IN_HOUR >= (MAX_PRICE_HOURS - 1))) // accept a few "missing rows", e.g. same price not duplicated
