@@ -184,9 +184,9 @@ bool ajson_str_to_mem(JsonVariant parent_node, char *doc_key, char *tostr, size_
 void create_settings_doc(DynamicJsonDocument &doc, bool include_password)
 {
   int active_rule_idx;
-  char char_buffer[30];  // Increase buffer size to avoid format truncation warning
+  char char_buffer[32];  // Increase buffer size to avoid format truncation warning
 
-  char export_time[30];
+  char export_time[32];
   time_t current_time_ts = time(nullptr);
   localtime_r(&current_time_ts, &tm_struct);
   snprintf(export_time, sizeof(export_time), "%04d-%02d-%02dT%02d:%02d:%02d", tm_struct.tm_year + 1900, tm_struct.tm_mon + 1, tm_struct.tm_mday, tm_struct.tm_hour, tm_struct.tm_min, tm_struct.tm_sec);
@@ -298,7 +298,7 @@ void create_settings_doc(DynamicJsonDocument &doc, bool include_password)
     doc["ch"][channel_idx]["template_id"] = s.ch[channel_idx].template_id;
     doc["ch"][channel_idx]["uptime_minimum"] = int(s.ch[channel_idx].uptime_minimum);
     doc["ch"][channel_idx]["load"] = int(s.ch[channel_idx].load);
-    snprintf(char_buffer, 8, "#%06lx", s.ch[channel_idx].channel_color);
+    snprintf(char_buffer, sizeof(char_buffer), "#%06lx", s.ch[channel_idx].channel_color);
     doc["ch"][channel_idx]["channel_color"] = char_buffer;
     doc["ch"][channel_idx]["priority"] = s.ch[channel_idx].priority;
 
