@@ -296,7 +296,7 @@ void io_tasks(uint8_t state)
 // #endif // COOLINGEXPR_ENABLED
 
 #ifdef INFLUX_REPORT_ENABLED
-const char *influx_device_id_prefix PROGMEM = "arska-";
+const char *influx_device_id_prefix = "arska-";
 Point point_sensor_values("sensors");
 Point point_period_avg("period_avg"); //!< Influx buffer
 #endif
