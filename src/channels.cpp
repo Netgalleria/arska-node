@@ -109,7 +109,7 @@ bool read_channel_stats_modbus(int channel_idx)
       }
       else
       {
-        Serial.printf(PSTR("Cannot read Soc (0x%%02) \n"), Modbus::EX_SUCCESS);
+        Serial.printf(PSTR("Cannot read Soc (0x%02X) \n"), Modbus::EX_SUCCESS);
       }
 
       break;
