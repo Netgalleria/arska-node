@@ -36,7 +36,7 @@ void timeSeries::clear_store(bool reset_cache)
   store.min_value_idx = store.n;
   store.max_value_idx = -1;
 
-  Serial.println(store.n);
+  Serial.printf(PSTR("%d\n"), store.n);
   for (int store_idx = 0; store_idx < store.n; store_idx++)
   {
     store.arr[store_idx] = init_value_;
@@ -79,7 +79,7 @@ bool timeSeries::save_to_cache(time_t expires) // save to nvs,true if successful
   // Close
 
   nvs_close(my_handle);
-  Serial.printf("save_to_cache, wrote time series %d, %d - %d,  expiration %lu, size %lu\n", (int)id_, start(), end(), expires, sizeof(store));
+  Serial.printf("save_to_cache, wrote time series %d, %ld - %ld,  expiration %lld, size %zu\n", (int)id_, (long long)start(), (long long)end(), (long long)expires, sizeof(store));
   //  if (id_==0) Serial.printf("save_to_cache, got time series %d, expiration %lu,  store.min_value_idx %d, store.max_value_idx %d\n", (int)id_, store.expires, store.min_value_idx, store.max_value_idx);
 
   return true;
@@ -124,7 +124,7 @@ bool timeSeries::read_from_cache(time_t expire_not_before) //  https://github.co
   }
   // Close
   nvs_close(my_handle);
-  Serial.printf("read_from_cache, read time series %d, %d - %d,  expiration %lu, size: %lu\n", (int)id_, start(), end(), store.expires, required_size);
+  Serial.printf("read_from_cache, read time series %d, %ld - %ld,  expiration %lld, size: %zu\n", (int)id_, (long long)start(), (long long)end(), (long long)store.expires, required_size);
   return (store.expires > expire_not_before); // check expiration
 };
 
@@ -156,7 +156,7 @@ int timeSeries::get_idx(time_t ts)
   {
     if (abs(index_candidate) > store.n * 10)
     { // something wrong
-      Serial.printf("***Invalid timeSeries (%d) index %d, ts %lu, start_ %lu\n", (int)id_, index_candidate, ts, store.start);
+      Serial.printf("***Invalid timeSeries (%d) index %d, ts %lld, start_ %lld\n", (int)id_, index_candidate, (long long)ts, (long long)store.start);
     }
     // Serial.printf("DEBUG -1 --- get_idx (%d),ts %ld, store.start %ld, index_candidate %d \n", (int)id_, ts, store.start, index_candidate);
 
@@ -206,7 +206,7 @@ T timeSeries::avg(time_t start_ts, time_t end_ts_incl)
 void timeSeries::stats(time_t ts, time_t start_ts, time_t end_ts_incl, T *avg_, T *differs_avg, long *ratio_avg)
 {
   yield();
-  Serial.printf("stats ts %ld, start_ts %ld, end_ts_incl %ld, 15-mins %ld \n", ts, start_ts, end_ts_incl, (get_netting_period_start_time(end_ts_incl) - get_netting_period_start_time(start_ts)) / 900 + 1);
+  Serial.printf("stats ts %lld, start_ts %lld, end_ts_incl %lld, 15-mins %ld \n", (long long)ts, (long long)start_ts, (long long)end_ts_incl, (get_netting_period_start_time(end_ts_incl) - get_netting_period_start_time(start_ts)) / 900 + 1);
   *avg_ = avg(start_ts, end_ts_incl);
   *differs_avg = get(ts) - *avg_;
   T suma = sum(start_ts, end_ts_incl);
@@ -248,7 +248,7 @@ void timeSeries::debug_print(time_t start_ts, time_t end_ts_incl, bool print_row
   {
     for (int store_idx = 0; store_idx < store.n; store_idx++)
     {
-      Serial.printf("%d, %lu  ", store_idx, store.start + store_idx * store.resolution_sec);
+      Serial.printf("%d, %lld  ", store_idx, (long long)(store.start + store_idx * store.resolution_sec));
       Serial.println(store.arr[store_idx]);
     }
   }
@@ -267,7 +267,7 @@ void timeSeries::debug_print(bool rows)
 void timeSeries::set_store_start(time_t new_start)
 {
   int index_delta = (int)((store.start - new_start) / store.resolution_sec);
-  // Serial.printf("DEBUG set_store_start  %lu -> %lu, index_delta %d\n", store.start, new_start, index_delta);
+  // Serial.printf("DEBUG set_store_start  %lld -> %lld, index_delta %d\n", (long long)store.start, (long long)new_start, index_delta);
   if (index_delta == 0)
     return;
 
@@ -420,7 +420,7 @@ void timeSeries::apply_pricemodifier(bool debug)
     }
     if (debug)
     {
-      Serial.printf("%d, %lu  hour %d  %s", store_idx, start_ts, tm_struct.tm_hour, hour_modified ? "M" : " ");
+      Serial.printf("%d, %lld  hour %d  %s", store_idx, (long long)start_ts, tm_struct.tm_hour, hour_modified ? "M" : " ");
       Serial.println(store.arr[store_idx]);
     }
   }
