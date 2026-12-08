@@ -678,7 +678,7 @@ bool get_price_data_entsoe()
   int pos = -1; //, last_pos = -1;
   long price = VARIABLE_LONG_UNKNOWN;
 
-  Serial.printf("Query period: %s (%lld) - %s (%lld)\n", query_period_start_cet_str, (long long)history_wanted_min_ts, query_period_end_cet_str, (long long)future_wanted_max_ts);
+  Serial.printf("Query period: %s (%lld) - %s (%lld)\n", query_period_start_cet_str, (long long)*history_wanted_min_ts, query_period_end_cet_str, (long long)*future_wanted_max_ts);
   if (!setCACertificate(&client_https, nullptr, entsoe_ca_filename, "Entso-E", s.disable_ca_checks))
     return false;
 
@@ -703,7 +703,6 @@ bool get_price_data_entsoe()
 
   Serial.println("request sent");
 
-  bool save_on = false;
   bool read_ok = false;
   bool response_is_chunked = false;
   ChunkReader chunk_reader(client_https, "</Publication_MarketDocument>");
@@ -788,10 +787,14 @@ bool get_price_data_entsoe()
     //   Serial.printf("[%s]\n", line.c_str());
 
     if (line.indexOf("<Publication_MarketDocument") > -1)
-      (void)save_on; // Mark as used to avoid warning
+    {
+      // Mark as used to avoid warning
+      (void)read_ok;
+    }
     if (line.indexOf("</Publication_MarketDocument>") > -1)
     {
-      (void)save_on; // Mark as used to avoid warning
+      // Mark as used to avoid warning
+      (void)read_ok;
       read_ok = true;
     }
 
@@ -800,7 +803,7 @@ bool get_price_data_entsoe()
       record_end_excl = period_end;
       Serial.printf("Debug before get_price_data_entsoe %lld, %d", (long long)period_end, prices_in->n());
       // skip prices too far in the future
-      prices_in->set_store_start(min((long long)future_wanted_max_ts, (long long)(period_end - prices_in->n() * prices_in->resolution_sec())));
+      prices_in->set_store_start(min((long long)*future_wanted_max_ts, (long long)(period_end - prices_in->n() * prices_in->resolution_sec())));
 
       // prepare for Entso-E missing data points
       for (int store_idx = 0; store_idx < prices_in->n(); store_idx++)
@@ -858,7 +861,7 @@ bool get_price_data_entsoe()
       //  prices_in->set(period_start + (pos - 1) * PRICE_RESOLUTION_SEC, price);
       // MTU15M
 
-      if (period_start + (pos - 1) * resolution <= future_wanted_max_ts)
+      if (period_start + (pos - 1) * resolution <= *future_wanted_max_ts)
       { // skip prices too far in the future
         prices_in->set(period_start + (pos - 1) * resolution, price);
       }
@@ -918,7 +921,7 @@ bool get_price_data_entsoe()
     else
     {
       prices_expires_ts = record_end_excl - (11 * SECONDS_IN_HOUR); // prices for next day should come after 12hUTC, so no need to query before that
-      Serial.printf("No zero prices. Prices expires at %ld\n", prices_expires_ts);
+      Serial.printf("No zero prices. Prices expires at %lld\n", (long long)prices_expires_ts);
     }
 
     prices_in->apply_pricemodifier(); // modify prices for defined hours
