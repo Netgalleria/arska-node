@@ -51,8 +51,8 @@ bool get_price_data_elering(char *country_code)
   String ts_string, val_string;
   time_t ts;
   float price;
-  char query_period_start_str[64];
-  char query_period_end_str[64];
+  char query_period_start_str[70];
+  char query_period_end_str[70];
   int price_rows = 0;
   time_t ts_min = 4102444800;
   time_t ts_max = 0; // in the future
@@ -197,8 +197,6 @@ bool get_price_data_elering(char *country_code)
         ts_max = max(ts_max, ts);
 #ifdef MTU15M_ENABLED
         ts_min_stored = get_hour_start_ts(ts_max) - MAX_PRICE_PERIODS * PRICE_RESOLUTION_SEC + SECONDS_IN_HOUR;
-
-        (void)((int)((ts_max - (MAX_PRICE_PERIODS)*PRICE_RESOLUTION_SEC) / SECONDS_IN_HOUR - 1) + SECONDS_IN_HOUR);
 
         // ts_min_stored = ts_max - (MAX_PRICE_PERIODS-1) * PRICE_RESOLUTION_SEC;
         if (prices_in->start() != ts_min_stored)
@@ -514,6 +512,7 @@ void onWebUpdatePost(AsyncWebServerRequest *request)
   if (!request->authenticate(s.http_username, s.http_password))
     return request->requestAuthentication();
 
+  (void)request->contentLength(); // Suppress unused variable warning
   update_release_selected = request->getParam("release", true)->value();
   if (!(update_release_selected.equals(String(VERSION_BASE))))
   {
