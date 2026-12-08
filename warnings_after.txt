@@ -1,37 +1,21 @@
-src/channel_stats.cpp: In function 'void add_period_variables_to_influx_buffer(time_t)':
-src/channel_stats.cpp:123:68: warning: format '%lu' expects argument of type 'long unsigned int', but argument 3 has type 'time_t' {aka 'long long int'} [-Wformat=]
-src/channel_stats.cpp: In function 'bool write_buffer_to_influx()':
-src/channel_stats.cpp:219:55: warning: '%i' directive output may be truncated writing between 1 and 10 bytes into a region of size 4 [-Wformat-truncation=]
-src/channel_stats.cpp:219:48: note: directive argument in the range [1, 2147483448]
-src/channel_stats.cpp:219:15: note: 'snprintf' output between 8 and 17 bytes into a destination of size 10
 src/channels.cpp: In function 'bool read_channel_stats_modbus(int)':
-src/channels.cpp:112:28: warning: unknown conversion type character ')' in format [-Wformat=]
 src/channels.cpp:112:28: warning: too many arguments for format [-Wformat-extra-args]
-src/channels.cpp: In function 'void calculate_channel_states()':
-src/channels.cpp:604:100: warning: format '%ld' expects argument of type 'long int', but argument 5 has type 'long long int' [-Wformat=]
 src/channels.cpp: In function 'void set_relays(bool)':
-src/channels.cpp:813:24: warning: format '%ld' expects argument of type 'long int', but argument 3 has type 'int' [-Wformat=]
 src/channels.cpp:813:24: warning: format '%d' expects argument of type 'int', but argument 4 has type 'time_t' {aka 'long long int'} [-Wformat=]
-src/channels.cpp:813:24: warning: format '%ld' expects a matching 'long int' argument [-Wformat=]
-src/config_storage.cpp: At global scope:
-src/config_storage.cpp:465:89: warning: left operand of comma operator has no effect [-Wunused-value]
-src/config_storage.cpp:465:95: warning: right operand of comma operator has no effect [-Wunused-value]
-src/config_storage.cpp:465:98: warning: right operand of comma operator has no effect [-Wunused-value]
+src/channels.cpp:813:24: warning: format '%d' expects argument of type 'int', but argument 5 has type 'time_t' {aka 'long long int'} [-Wformat=]
+src/channels.cpp:81:10:   required from here
+src/channel_stats.cpp: In function 'bool write_buffer_to_influx()':
+src/channel_stats.cpp:219:55: warning: '%i' directive output may be truncated writing between 1 and 10 bytes into a region of size 9 [-Wformat-truncation=]
+src/channel_stats.cpp:219:48: note: directive argument in the range [1, 2147483448]
+src/channel_stats.cpp:219:15: note: 'snprintf' output between 8 and 17 bytes into a destination of size 15
 src/forecast_prices.cpp: In function 'bool get_price_data_entsoe()':
-src/forecast_prices.cpp:681:37: warning: format '%d' expects argument of type 'int', but argument 4 has type 'time_t' {aka 'long long int'} [-Wformat=]
-src/forecast_prices.cpp:681:47: warning: format '%d' expects argument of type 'int', but argument 6 has type 'time_t' {aka 'long long int'} [-Wformat=]
-src/forecast_prices.cpp:802:59: warning: format '%lu' expects argument of type 'long unsigned int', but argument 3 has type 'time_t' {aka 'long long int'} [-Wformat=]
-src/forecast_prices.cpp:814:38: warning: format '%ld' expects argument of type 'long int', but argument 3 has type 'time_t' {aka 'long long int'} [-Wformat=]
-src/forecast_prices.cpp:814:56: warning: format '%ld' expects argument of type 'long int', but argument 4 has type 'time_t' {aka 'long long int'} [-Wformat=]
-src/forecast_prices.cpp:814:74: warning: format '%ld' expects argument of type 'long int', but argument 5 has type 'time_t' {aka 'long long int'} [-Wformat=]
-src/forecast_prices.cpp:908:41: warning: format '%d' expects argument of type 'int', but argument 3 has type 'time_t' {aka 'long long int'} [-Wformat=]
-src/forecast_prices.cpp:908:46: warning: format '%d' expects argument of type 'int', but argument 4 has type 'time_t' {aka 'long long int'} [-Wformat=]
-src/forecast_prices.cpp:908:50: warning: format '%d' expects argument of type 'int', but argument 5 has type 'time_t' {aka 'long long int'} [-Wformat=]
-src/forecast_prices.cpp:923:58: warning: format '%ld' expects argument of type 'long int', but argument 3 has type 'time_t' {aka 'long long int'} [-Wformat=]
-src/forecast_prices.cpp:707:8: warning: variable 'save_on' set but not used [-Wunused-but-set-variable]
-src/forecast_prices.cpp: In function 'bool get_renewable_forecast(uint8_t, timeSeries*)':
-src/forecast_prices.cpp:371:10: warning: 'actual_data' may be used uninitialized [-Wmaybe-uninitialized]
-src/forecast_prices.cpp:346:8: note: 'actual_data' was declared here
+src/forecast_prices.cpp:801:59: warning: format '%lu' expects argument of type 'long unsigned int', but argument 3 has type 'time_t' {aka 'long long int'} [-Wformat=]
+src/forecast_prices.cpp:813:38: warning: format '%ld' expects argument of type 'long int', but argument 3 has type 'time_t' {aka 'long long int'} [-Wformat=]
+src/forecast_prices.cpp:813:56: warning: format '%ld' expects argument of type 'long int', but argument 4 has type 'time_t' {aka 'long long int'} [-Wformat=]
+src/forecast_prices.cpp:813:74: warning: format '%ld' expects argument of type 'long int', but argument 5 has type 'time_t' {aka 'long long int'} [-Wformat=]
+src/forecast_prices.cpp:906:54: warning: format '%d' expects argument of type 'int', but argument 5 has type 'time_t' {aka 'long long int'} [-Wformat=]
+src/forecast_prices.cpp:921:58: warning: format '%ld' expects argument of type 'long int', but argument 3 has type 'time_t' {aka 'long long int'} [-Wformat=]
+src/forecast_prices.cpp:706:8: warning: variable 'save_on' set but not used [-Wunused-but-set-variable]
 src/config_storage.cpp: In function 'void create_settings_doc(ArduinoJson::V6216PB2::DynamicJsonDocument&, bool)':
 src/config_storage.cpp:192:35: warning: '%02d' directive output may be truncated writing between 2 and 11 bytes into a region of size between 8 and 15 [-Wformat-truncation=]
 src/config_storage.cpp:192:29: note: directive argument in the range [-2147483647, 2147483647]
@@ -39,62 +23,60 @@ src/config_storage.cpp:192:11: note: 'snprintf' output between 20 and 72 bytes i
 src/han_p1.cpp: In function 'bool get_han_ts(const char*, time_t*)':
 src/han_p1.cpp:119:68: warning: suggest parentheses around comparison in operand of '&' [-Wparentheses]
 src/han_p1.cpp: In function 'bool parse_han_message()':
-src/han_p1.cpp:391:24: warning: format '%lu' expects argument of type 'long unsigned int', but argument 3 has type 'time_t' {aka 'long long int'} [-Wformat=]
-src/han_p1.cpp:396:24: warning: format '%lu' expects argument of type 'long unsigned int', but argument 3 has type 'time_t' {aka 'long long int'} [-Wformat=]
 src/han_p1.cpp:422:24: warning: format '%lu' expects argument of type 'long unsigned int', but argument 3 has type 'time_t' {aka 'long long int'} [-Wformat=]
-src/hw_io.cpp: At global scope:
 src/hw_io.cpp:44:29: warning: ignoring attribute 'section (".iram1.3")' because it conflicts with previous 'section (".iram1.2")' [-Wattributes]
 src/main.cpp: In function 'void process_energy_meter_readings()':
-src/main.cpp:812:28: warning: format '%lu' expects argument of type 'long unsigned int', but argument 3 has type 'time_t' {aka 'long long int'} [-Wformat=]
-src/main.cpp:840:29: warning: format '%lu' expects argument of type 'long unsigned int', but argument 3 has type 'time_t' {aka 'long long int'} [-Wformat=]
+src/main.cpp:814:28: warning: format '%lu' expects argument of type 'long unsigned int', but argument 3 has type 'time_t' {aka 'long long int'} [-Wformat=]
+src/main.cpp:842:29: warning: format '%lu' expects argument of type 'long unsigned int', but argument 3 has type 'time_t' {aka 'long long int'} [-Wformat=]
 src/main.cpp: In function 'void calculate_forecast_variables()':
-src/main.cpp:1064:38: warning: format '%lu' expects argument of type 'long unsigned int', but argument 3 has type 'time_t' {aka 'long long int'} [-Wformat=]
+src/main.cpp:1066:38: warning: format '%lu' expects argument of type 'long unsigned int', but argument 3 has type 'time_t' {aka 'long long int'} [-Wformat=]
 src/main.cpp: In function 'void calculate_price_rank_variables()':
-src/main.cpp:1099:58: warning: format '%ld' expects argument of type 'long int', but argument 3 has type 'time_t' {aka 'long long int'} [-Wformat=]
-src/main.cpp:1099:68: warning: format '%ld' expects argument of type 'long int', but argument 4 has type 'time_t' {aka 'long long int'} [-Wformat=]
-src/main.cpp:1099:98: warning: format '%lu' expects argument of type 'long unsigned int', but argument 5 has type 'time_t' {aka 'long long int'} [-Wformat=]
-src/main.cpp:1104:89: warning: format '%lu' expects argument of type 'long unsigned int', but argument 3 has type 'time_t' {aka 'long long int'} [-Wformat=]
-src/main.cpp:1104:113: warning: format '%lu' expects argument of type 'long unsigned int', but argument 4 has type 'time_t' {aka 'long long int'} [-Wformat=]
-src/main.cpp:1104:129: warning: format '%lu' expects argument of type 'long unsigned int', but argument 5 has type 'time_t' {aka 'long long int'} [-Wformat=]
-src/main.cpp:1134:41: warning: format '%lu' expects argument of type 'long unsigned int', but argument 3 has type 'time_t' {aka 'long long int'} [-Wformat=]
-src/main.cpp: In function 'void onWebApplicationGet(AsyncWebServerRequest*)':
-src/main.cpp:1491:19: warning: variable 'json_ch_profiles' set but not used [-Wunused-but-set-variable]
-src/main.cpp: In function 'void set_timezone_ntp_settings(bool)':
-src/main.cpp:1767:24: warning: format '%ld' expects argument of type 'long int', but argument 3 has type 'time_t' {aka 'long long int'} [-Wformat=]
-src/main.cpp: In function 'bool connect_wifi()':
-src/main.cpp:1911:26: warning: format '%s' expects argument of type 'char*', but argument 4 has type 'String' [-Wformat=]
-src/main.cpp:1829:8: warning: variable 'create_wifi_ap' set but not used [-Wunused-but-set-variable]
-src/main.cpp: In function 'void setup()':
-src/main.cpp:2127:33: warning: format '%d' expects argument of type 'int', but argument 3 has type 'uint32_t' {aka 'long unsigned int'} [-Wformat=]
-src/main.cpp:2127:33: warning: format '%X' expects argument of type 'unsigned int', but argument 4 has type 'uint32_t' {aka 'long unsigned int'} [-Wformat=]
-src/main.cpp:2129:58: warning: format '%d' expects argument of type 'int', but argument 3 has type 'uint32_t' {aka 'long unsigned int'} [-Wformat=]
-src/main.cpp:2129:70: warning: format '%X' expects argument of type 'unsigned int', but argument 4 has type 'uint32_t' {aka 'long unsigned int'} [-Wformat=]
-src/main.cpp: In function 'void loop()':
-src/main.cpp:2723:28: warning: format '%lu' expects argument of type 'long unsigned int', but argument 3 has type 'time_t' {aka 'long long int'} [-Wformat=]
-src/main.cpp:2771:48: warning: format '%ld' expects argument of type 'long int', but argument 3 has type 'time_t' {aka 'long long int'} [-Wformat=]
-src/main.cpp:2807:64: warning: format '%ld' expects argument of type 'long int', but argument 3 has type 'time_t' {aka 'long long int'} [-Wformat=]
-src/main.cpp:2828:39: warning: format '%ld' expects argument of type 'long int', but argument 3 has type 'time_t' {aka 'long long int'} [-Wformat=]
-src/main.cpp:2828:46: warning: format '%ld' expects argument of type 'long int', but argument 4 has type 'time_t' {aka 'long long int'} [-Wformat=]
-src/main.cpp:2893:72: warning: format '%ld' expects argument of type 'long int', but argument 3 has type 'time_t' {aka 'long long int'} [-Wformat=]
-src/main.cpp:2893:101: warning: format '%ld' expects argument of type 'long int', but argument 4 has type 'time_t' {aka 'long long int'} [-Wformat=]
-src/main.cpp:2907:74: warning: format '%ld' expects argument of type 'long int', but argument 3 has type 'time_t' {aka 'long long int'} [-Wformat=]
-src/main.cpp:2907:103: warning: format '%ld' expects argument of type 'long int', but argument 4 has type 'time_t' {aka 'long long int'} [-Wformat=]
+src/main.cpp:1101:58: warning: format '%ld' expects argument of type 'long int', but argument 3 has type 'time_t' {aka 'long long int'} [-Wformat=]
+src/main.cpp:1101:68: warning: format '%ld' expects argument of type 'long int', but argument 4 has type 'time_t' {aka 'long long int'} [-Wformat=]
+src/main.cpp:1101:98: warning: format '%lu' expects argument of type 'long unsigned int', but argument 5 has type 'time_t' {aka 'long long int'} [-Wformat=]
+src/main.cpp:1106:89: warning: format '%lu' expects argument of type 'long unsigned int', but argument 3 has type 'time_t' {aka 'long long int'} [-Wformat=]
+src/main.cpp:1106:113: warning: format '%lu' expects argument of type 'long unsigned int', but argument 4 has type 'time_t' {aka 'long long int'} [-Wformat=]
+src/main.cpp:1106:129: warning: format '%lu' expects argument of type 'long unsigned int', but argument 5 has type 'time_t' {aka 'long long int'} [-Wformat=]
+src/main.cpp:1136:41: warning: format '%lu' expects argument of type 'long unsigned int', but argument 3 has type 'time_t' {aka 'long long int'} [-Wformat=]
 src/modbus_inverters.cpp: In function 'bool set_mbus_register_value(IPAddress, uint8_t, int, long int)':
 src/modbus_inverters.cpp:304:46: warning: format '%d' expects argument of type 'int', but argument 4 has type 'long int' [-Wformat=]
 src/modbus_inverters.cpp: In function 'bool read_inverter_sma_data(long int&, long int&)':
 src/modbus_inverters.cpp:362:30: warning: suggest parentheses around '&&' within '||' [-Wparentheses]
+src/main.cpp: In function 'void onWebApplicationGet(AsyncWebServerRequest*)':
+src/main.cpp:1493:19: warning: variable 'json_ch_profiles' set but not used [-Wunused-but-set-variable]
+src/main.cpp: In function 'void set_timezone_ntp_settings(bool)':
+src/main.cpp:1769:24: warning: format '%ld' expects argument of type 'long int', but argument 3 has type 'time_t' {aka 'long long int'} [-Wformat=]
+src/main.cpp: In function 'bool connect_wifi()':
+src/main.cpp:1831:8: warning: variable 'create_wifi_ap' set but not used [-Wunused-but-set-variable]
+src/main.cpp: In function 'void setup()':
+src/main.cpp:2131:33: warning: format '%d' expects argument of type 'int', but argument 3 has type 'uint32_t' {aka 'long unsigned int'} [-Wformat=]
+src/main.cpp:2131:33: warning: format '%X' expects argument of type 'unsigned int', but argument 4 has type 'uint32_t' {aka 'long unsigned int'} [-Wformat=]
+src/main.cpp:2133:58: warning: format '%d' expects argument of type 'int', but argument 3 has type 'uint32_t' {aka 'long unsigned int'} [-Wformat=]
+src/main.cpp:2133:70: warning: format '%X' expects argument of type 'unsigned int', but argument 4 has type 'uint32_t' {aka 'long unsigned int'} [-Wformat=]
+src/modbus_inverters.cpp:213:12:   required from here
+src/main.cpp: In function 'void loop()':
+src/main.cpp:2727:28: warning: format '%lu' expects argument of type 'long unsigned int', but argument 3 has type 'time_t' {aka 'long long int'} [-Wformat=]
+src/main.cpp:2775:48: warning: format '%ld' expects argument of type 'long int', but argument 3 has type 'time_t' {aka 'long long int'} [-Wformat=]
+src/main.cpp:2811:64: warning: format '%ld' expects argument of type 'long int', but argument 3 has type 'time_t' {aka 'long long int'} [-Wformat=]
+src/main.cpp:2832:39: warning: format '%ld' expects argument of type 'long int', but argument 3 has type 'time_t' {aka 'long long int'} [-Wformat=]
+src/main.cpp:2832:46: warning: format '%ld' expects argument of type 'long int', but argument 4 has type 'time_t' {aka 'long long int'} [-Wformat=]
+src/main.cpp:2897:72: warning: format '%ld' expects argument of type 'long int', but argument 3 has type 'time_t' {aka 'long long int'} [-Wformat=]
+src/main.cpp:2897:101: warning: format '%ld' expects argument of type 'long int', but argument 4 has type 'time_t' {aka 'long long int'} [-Wformat=]
+src/main.cpp:2911:74: warning: format '%ld' expects argument of type 'long int', but argument 3 has type 'time_t' {aka 'long long int'} [-Wformat=]
+src/main.cpp:2911:103: warning: format '%ld' expects argument of type 'long int', but argument 4 has type 'time_t' {aka 'long long int'} [-Wformat=]
+src/main.cpp:2926:10:   required from here
 src/network_vpn.cpp: In function 'void process_settings_serial()':
 src/network_vpn.cpp:28:28: warning: suggest parentheses around comparison in operand of '&' [-Wparentheses]
 src/network_vpn.cpp: In function 'void scan_and_store_wifis(bool, bool)':
 src/network_vpn.cpp:111:25: warning: suggest parentheses around comparison in operand of '&' [-Wparentheses]
-src/main.cpp: In function 'void log_msg(uint8_t, const char*, bool, bool)':
-src/main.cpp:342:53: warning: 'Z (' directive writing 3 bytes into a region of size between 0 and 16 [-Wformat-overflow=]
-src/main.cpp:342:12: note: 'sprintf' output between 25 and 86 bytes into a destination of size 35
 src/ota_elering.cpp: In function 'bool get_price_data_elering(char*)':
 src/ota_elering.cpp:200:107: warning: statement has no effect [-Wunused-value]
 src/ota_elering.cpp:231:38: warning: format '%lu' expects argument of type 'long unsigned int', but argument 3 has type 'time_t' {aka 'long long int'} [-Wformat=]
 src/ota_elering.cpp: In function 'void handleFirmwareUpdate(AsyncWebServerRequest*, const String&, size_t, uint8_t*, size_t, bool)':
 src/ota_elering.cpp:522:10: warning: variable 'content_len' set but not used [-Wunused-but-set-variable]
+src/main.cpp: In function 'void log_msg(uint8_t, const char*, bool, bool)':
+src/main.cpp:344:53: warning: 'Z (' directive writing 3 bytes into a region of size between 0 and 16 [-Wformat-overflow=]
+src/main.cpp:344:12: note: 'sprintf' output between 25 and 86 bytes into a destination of size 35
 src/ota_elering.cpp: In function 'bool get_price_data_elering(char*)':
 src/ota_elering.cpp:80:90: warning: '3A' directive output may be truncated writing 2 bytes into a region of size between 0 and 16 [-Wformat-truncation=]
 src/ota_elering.cpp:80:11: note: 'snprintf' output between 25 and 68 bytes into a destination of size 30
@@ -134,6 +116,8 @@ src/timeseries.cpp:325:54: warning: format '%ld' expects argument of type 'long 
 src/timeseries.cpp:325:112: warning: format '%d' expects argument of type 'int', but argument 8 has type 'time_t' {aka 'long long int'} [-Wformat=]
 src/timeseries.cpp:325:129: warning: format '%d' expects argument of type 'int', but argument 9 has type 'time_t' {aka 'long long int'} [-Wformat=]
 src/timeseries.cpp:325:142: warning: format '%ld' expects argument of type 'long int', but argument 10 has type 'time_t' {aka 'long long int'} [-Wformat=]
+src/variables.cpp: In function 'long int channel_history_cumulative_minutes(int, int)':
+src/variables.cpp:307:10: warning: variable 'period_start' set but not used [-Wunused-but-set-variable]
 src/timeseries.cpp: In member function 'int timeSeries::get_period_rank_hour(int, time_t, time_t, time_t, bool)':
 src/timeseries.cpp:365:63: warning: format '%d' expects argument of type 'int', but argument 4 has type 'time_t' {aka 'long long int'} [-Wformat=]
 src/timeseries.cpp:365:81: warning: format '%d' expects argument of type 'int', but argument 5 has type 'time_t' {aka 'long long int'} [-Wformat=]
@@ -144,15 +128,6 @@ src/timeseries.cpp:423:28: warning: format '%lu' expects argument of type 'long 
 src/timeseries.cpp: In function 'void swap_price_timeseries()':
 src/timeseries.cpp:443:22: warning: format '%x' expects argument of type 'unsigned int', but argument 3 has type 'timeSeries*' [-Wformat=]
 src/timeseries.cpp:443:22: warning: format '%x' expects argument of type 'unsigned int', but argument 4 has type 'timeSeries*' [-Wformat=]
-src/variables.cpp: In function 'long int channel_history_cumulative_minutes(int, int)':
-src/variables.cpp:307:10: warning: variable 'period_start' set but not used [-Wunused-but-set-variable]
-src/web_handlers.cpp: In function 'void onScheduleUpdatePost(AsyncWebServerRequest*, uint8_t*, size_t, size_t, size_t)':
-src/web_handlers.cpp:114:31: warning: format '%d' expects argument of type 'int', but argument 5 has type 'time_t' {aka 'long long int'} [-Wformat=]
-src/web_handlers.cpp:127:109: warning: format '%ld' expects argument of type 'long int', but argument 5 has type 'time_t' {aka 'long long int'} [-Wformat=]
-src/web_handlers.cpp:77:8: warning: variable 'channel_already_forced' set but not used [-Wunused-but-set-variable]
-src/web_handlers.cpp: In function 'void onWebPricesGet(AsyncWebServerRequest*)':
-src/web_handlers.cpp:309:41: warning: format '%lu' expects argument of type 'long unsigned int', but argument 3 has type 'time_t' {aka 'long long int'} [-Wformat=]
-src/web_handlers.cpp:309:47: warning: format '%lu' expects argument of type 'long unsigned int', but argument 4 has type 'time_t' {aka 'long long int'} [-Wformat=]
 src/timeseries.cpp: In member function 'bool timeSeries::save_to_cache(time_t)':
 src/timeseries.cpp:63:22: warning: 'sprintf' may write a terminating nul past the end of the destination [-Wformat-overflow=]
 src/timeseries.cpp:63:10: note: 'sprintf' output between 5 and 7 bytes into a destination of size 6
@@ -172,3 +147,10 @@ src/variables.cpp:489:12: warning: '*(unsigned char*)((char*)&oper + offsetof(op
 src/variables.cpp:452:11: note: '*(unsigned char*)((char*)&oper + offsetof(oper_st, oper_st::has_value))' was declared here
 src/variables.cpp:462:12: warning: '*(unsigned char*)((char*)&oper + offsetof(oper_st, oper_st::multiselect))' may be used uninitialized [-Wmaybe-uninitialized]
 src/variables.cpp:452:11: note: '*(unsigned char*)((char*)&oper + offsetof(oper_st, oper_st::multiselect))' was declared here
+src/web_handlers.cpp: In function 'void onScheduleUpdatePost(AsyncWebServerRequest*, uint8_t*, size_t, size_t, size_t)':
+src/web_handlers.cpp:114:31: warning: format '%d' expects argument of type 'int', but argument 5 has type 'time_t' {aka 'long long int'} [-Wformat=]
+src/web_handlers.cpp:127:109: warning: format '%ld' expects argument of type 'long int', but argument 5 has type 'time_t' {aka 'long long int'} [-Wformat=]
+src/web_handlers.cpp:77:8: warning: variable 'channel_already_forced' set but not used [-Wunused-but-set-variable]
+src/web_handlers.cpp: In function 'void onWebPricesGet(AsyncWebServerRequest*)':
+src/web_handlers.cpp:309:41: warning: format '%lu' expects argument of type 'long unsigned int', but argument 3 has type 'time_t' {aka 'long long int'} [-Wformat=]
+src/web_handlers.cpp:309:47: warning: format '%lu' expects argument of type 'long unsigned int', but argument 4 has type 'time_t' {aka 'long long int'} [-Wformat=]

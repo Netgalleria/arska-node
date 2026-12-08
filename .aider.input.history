@@ -612,3 +612,45 @@
 
 # 2026-12-07 09:00:53.853087
 +In src/forecast_prices.cpp inside get_renewable_forecast() (around line 346-371), initialize actual_data explicitly at declaration so -Wmaybe-uninitialized is resolved.
+
+# 2026-12-07 21:51:07.394039
++Fix ALL compiler warnings in src/forecast_prices.cpp:
++1. Fix all -Wformat warnings where 64-bit time_t (long long int) is passed to printf/snprintf with %d, %ld, or %lu (including Query period in get_price_data_entsoe which causes a crash when followed by %s): cast every time_t argument to (long long) and use %lld.
++2. In get_renewable_forecast(), initialize actual_data explicitly at declaration (-Wmaybe-uninitialized).
++3. Remove or cleanly use the unused save_on variable (-Wunused-but-set-variable).
++Do not change any HTTPS, XML, or JSON parsing logic.
+
+# 2026-12-07 21:51:07.394279
++Fix ALL compiler warnings in src/forecast_prices.cpp:
++1. Fix all -Wformat warnings where 64-bit time_t (long long int) is passed to printf/snprintf with %d, %ld, or %lu (including Query period in get_price_data_entsoe which causes a crash when followed by %s): cast every time_t argument to (long long) and use %lld.
++2. In get_renewable_forecast(), initialize actual_data explicitly at declaration (-Wmaybe-uninitialized).
++3. Remove or cleanly use the unused save_on variable (-Wunused-but-set-variable).
++Do not change any HTTPS, XML, or JSON parsing logic.
+
+# 2026-12-07 21:58:03.824995
++Fix all remaining -Wformat warnings in src/han_p1.cpp (in parse_han_message and anywhere else) where 64-bit time_t is passed to printf/snprintf with %lu or %ld: cast time_t arguments to (long long) and use %lld. Preserve all ISR attributes and UART logic.
+
+# 2026-12-07 21:58:03.825143
++Fix all remaining -Wformat warnings in src/han_p1.cpp (in parse_han_message and anywhere else) where 64-bit time_t is passed to printf/snprintf with %lu or %ld: cast time_t arguments to (long long) and use %lld. Preserve all ISR attributes and UART logic.
+
+# 2026-12-07 22:01:47.257628
++Fix all compiler warnings in src/channel_stats.cpp:
++1. In add_period_variables_to_influx_buffer(), cast 64-bit time_t to (long long) and use %lld instead of %lu.
++2. In write_buffer_to_influx(), widen the destination char buffer for snprintf so -Wformat-truncation cannot occur.
+
+# 2026-12-07 22:01:47.257809
++Fix all compiler warnings in src/channel_stats.cpp:
++1. In add_period_variables_to_influx_buffer(), cast 64-bit time_t to (long long) and use %lld instead of %lu.
++2. In write_buffer_to_influx(), widen the destination char buffer for snprintf so -Wformat-truncation cannot occur.
+
+# 2026-12-07 22:06:59.232505
++Fix any remaining -Wformat or -Wformat-truncation warnings in src/channels.cpp:
++1. Cast any 64-bit time_t arguments (e.g. in calculate_channel_states) to (long long) with %lld.
++2. Widen the snprintf destination buffer in switch_http_relay() to prevent -Wformat-truncation.
++Preserve all #ifdef blocks and relay logic.
+
+# 2026-12-07 22:06:59.232648
++Fix any remaining -Wformat or -Wformat-truncation warnings in src/channels.cpp:
++1. Cast any 64-bit time_t arguments (e.g. in calculate_channel_states) to (long long) with %lld.
++2. Widen the snprintf destination buffer in switch_http_relay() to prevent -Wformat-truncation.
++Preserve all #ifdef blocks and relay logic.

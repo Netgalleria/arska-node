@@ -2772,7 +2772,7 @@ void loop()
 #endif
     }
     next_query_price_data_ts = (got_price_ok ? (max(prices_expires_ts, time(nullptr)) + 900 + random(0, 900)) : (time(nullptr) + 600 + random(0, 60))); // random, to prevent query peak
-    Serial.printf("next_query_price_data_ts: %ld %s\n", next_query_price_data_ts, got_price_ok ? "ok" : "failed");
+    Serial.printf("next_query_price_data_ts: %lld %s\n", (long long)next_query_price_data_ts, got_price_ok ? "ok" : "failed");
   }
 
   if (next_query_fcst_data_ts <= time(nullptr) && wifi_sta_connected) // got solar & wind fcsts
@@ -2808,7 +2808,7 @@ void loop()
   // estimated time for (optional) meter polling + variable processing
   if (get_netting_period_start_time(time(nullptr)) < get_netting_period_start_time(time(nullptr) + ESTIMATED_LOOP_PROCESSING_TIME_A_SEC) && (millis() - energy_meter_last_read_started_ms > (ESTIMATED_LOOP_PROCESSING_TIME_A_SEC * 1000)) && next_process_ts < time(nullptr) + ESTIMATED_LOOP_PROCESSING_TIME_A_SEC) // second last cond could be removed?
   {
-    Serial.printf("\nForcing processing before period change %ld\n", time(nullptr));
+    Serial.printf("\nForcing processing before period change %lld\n", (long long)time(nullptr));
     next_energy_meter_read_ts = time(nullptr);
     next_process_ts = time(nullptr);
   }
@@ -2829,7 +2829,7 @@ void loop()
     calculate_time_based_variables();
     calculate_price_rank_variables();
     calculate_forecast_variables();
-    Serial.printf("\nPeriod changed %ld -> %ld, grid protection delay %d secs\n", previous_period_start_ts, current_period_start_ts, grid_protection_delay_interval);
+    Serial.printf("\nPeriod changed %lld -> %lld, grid protection delay %d secs\n", (long long)previous_period_start_ts, (long long)current_period_start_ts, grid_protection_delay_interval);
   }
 
 #ifdef BATTERY_ENABLED
@@ -2894,7 +2894,7 @@ void loop()
   if (period_changed)
   {
     last_state_update_rtcmem = time(nullptr);
-    Serial.printf("Finishing period_changed previous_period_start_ts %ld, current_period_start_ts %ld \n", previous_period_start_ts, current_period_start_ts);
+    Serial.printf("Finishing period_changed previous_period_start_ts %lld, current_period_start_ts %lld \n", (long long)previous_period_start_ts, (long long)current_period_start_ts);
 #ifdef INFLUX_REPORT_ENABLED
     if (previous_period_start_ts != 0)
     {
@@ -2908,7 +2908,7 @@ void loop()
 #endif
 
     previous_period_start_ts = current_period_start_ts;
-    Serial.printf("Finishing period_changed B previous_period_start_ts %ld, current_period_start_ts %ld \n", previous_period_start_ts, current_period_start_ts);
+    Serial.printf("Finishing period_changed B previous_period_start_ts %lld, current_period_start_ts %lld \n", (long long)previous_period_start_ts, (long long)current_period_start_ts);
 
     period_changed = false;
   }
