@@ -41,7 +41,7 @@ void led_set_color_rgb(byte r, byte g, byte b)
   led_write_color();
 }
 
-void IRAM_ATTR on_led_timer()
+void on_led_timer()
 {
   // Serial.printf("on_led_timer  %d, %lu\n",led_tick_count_cyclic,millis());
   int pattern_length = (int)log2(led_pattern) + 1;
