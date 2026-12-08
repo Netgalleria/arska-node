@@ -180,6 +180,7 @@ bool read_ds18b20_sensors()
   {
     vars.set(VARIABLE_SENSOR_DIFF_1, vars.get_l(VARIABLE_SENSOR_1) - vars.get_l(VARIABLE_SENSOR_1 + 1));
   }
+  }
   else
   {
     vars.set_NA(VARIABLE_SENSOR_DIFF_1);
