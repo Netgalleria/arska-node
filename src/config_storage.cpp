@@ -184,7 +184,7 @@ bool ajson_str_to_mem(JsonVariant parent_node, char *doc_key, char *tostr, size_
 void create_settings_doc(DynamicJsonDocument &doc, bool include_password)
 {
   int active_rule_idx;
-  char char_buffer[20];
+  char char_buffer[30];  // Increase buffer size to avoid format truncation warning
 
   char export_time[30];
   time_t current_time_ts = time(nullptr);
