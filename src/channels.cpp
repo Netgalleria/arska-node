@@ -810,7 +810,7 @@ void set_relays(bool grid_protection_delay_used)
   // check if random delay is used (optional way:we could also limit rise_count?)
   if (grid_protection_delay_used && (time(nullptr) < (current_period_start_ts + grid_protection_delay_interval)))
   {
-    Serial.printf(PSTR("Grid protection delay %d of %d secs, %d left\n"), grid_protection_delay_interval, (current_period_start_ts + grid_protection_delay_interval - time(nullptr)), (current_period_start_ts + grid_protection_delay_interval - time(nullptr)));
+    Serial.printf(PSTR("Grid protection delay %lld of %lld secs, %lld left\n"), (long long)grid_protection_delay_interval, (long long)(current_period_start_ts + grid_protection_delay_interval - time(nullptr)), (long long)(current_period_start_ts + grid_protection_delay_interval - time(nullptr)));
     return;
   }
 
