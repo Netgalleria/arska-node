@@ -212,7 +212,7 @@ bool write_buffer_to_influx()
 
 // add sensor values to influx update
 #ifdef SENSOR_DS18B20_ENABLED
-  char field_name[15];
+  char field_name[24];
   for (int j = 0; j < sensor_count; j++)
   {
     if (vars.is_set(VARIABLE_SENSOR_1 + j))
