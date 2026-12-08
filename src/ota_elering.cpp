@@ -460,46 +460,46 @@ void update_firmware_partition(uint8_t partition_type)
 //  no double quotes, no onload etc with strinb params, no double slash // comments
 
 // only manual update, automatic is integrated
-const char update_page_html[] PROGMEM = "<html><head><!-- Copyright Netgalleria Oy 2023, Olli Rinne, Unminimized version: /data/update.html --><title>Arska update</title>"
-"<script src='https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js'></script>"
-"<style>body {background-color: #fff;margin: 1.8em;font-size: 20px;font-family: lato, sans-serif;color: #485156;}"
-".indent {margin-left: 2em;clear: left;}a {cursor: pointer;border-bottom: 3px dotted #485156;color: black;text-decoration: none;}</style>"
-"</head><body>"
-"<script>window.addEventListener('load', (event) => {update_status();});"
-"function update_status() {if (window.jQuery) {$.ajax({url: '/application',dataType: 'json',async: false,"
-"success: function (data, textStatus, jqXHR) {var now_updating = 255;   $('#ver_sw').text(data.VERSION); "
-"if (data.now_updating == 0) {$('#ver_sw').append(', <b>now updating!</b>');} $('#ver_fs').text(data.version_fs); "
-"console.log('now_updating',data.now_updating); if (data.now_updating == 100) {$('#ver_fs').append(', <b>now updating!</b>');}"
-"if (data.now_updating==255) { $('#frm1').show(1000); } else { $('#frm1').hide(1000); "
-"setTimeout(function () { update_status(); }, 5000); }},error: function (jqXHR, textStatus, errorThrown) "
-"{console.log('Cannot get /application', textStatus, jqXHR.status);},});} else {console.log('Cannot load jQuery library');}}"
-"function _(el) {return document.getElementById(el);}"
-"function upload() {var file = _('firmware').files[0];"
-"var formdata = new FormData();formdata.append('firmware', file);"
-"var ajax = new XMLHttpRequest();ajax.upload.addEventListener('progress', progressHandler, false);"
-"ajax.addEventListener('load', completeHandler, false);ajax.addEventListener('error', errorHandler, false);"
-"ajax.addEventListener('abort', abortHandler, false);ajax.open('POST', 'doUpdate');ajax.send(formdata);}"
-"function progressHandler(event) {_('loadedtotal').innerHTML = 'Uploaded ' + event.loaded + ' bytes of ' + event.total;"
-"var percent = (event.loaded / event.total) * 100;_('progressBar').value = Math.round(percent);"
-"_('status').innerHTML = Math.round(percent) + '&percnt; uploaded... please wait';}"
-"function reloadAdmin() {window.location.href = '/update';}"
-"function completeHandler(event) {_('status').innerHTML = event.target.responseText;"
-"_('progressBar').value = 0;setTimeout(reloadAdmin, 20000);}"
-"function errorHandler(event) {_('status').innerHTML = 'Upload Failed';}"
-"function abortHandler(event) {_('status').innerHTML = 'Upload Aborted';}</script>"
-"<h1>Arska firmware and filesystem update</h1><div class='indent'>"
-"<p><a href='/settings?format=file'>Backup configuration</a> before starting upgrade.</p><br />"
-"</div><div id='div_upd1'><h3>Upload firmware files</h3>"
-"<div class='indent'><p>Download files from <a href='https://iot.netgalleria.fi/arska-install/'>the installation page</a> "
-"or build from <a href='https://github.com/Netgalleria/arska-node'>the source code</a>. Update software (firmware.bin) first and filesystem (littlefs.bin) after that if not automatically updated. "
-"After update check version data from the bottom of the page - update could be succeeded even if you get an error message.</p>"
-"<form id='frm1' method='post' enctype='multipart/form-data'>"
-"<input type='file' name='firmware' id='firmware' onchange='upload()' /><br />"
-"<progress id='progressBar' value='0' max='100' style='width: 250px;'></progress>"
-"<h2 id='status'></h2><p id='loadedtotal'></p></form></div></div>"
-"Current versions:<br /><table><tr><td>Firmware:</td><td><span id='ver_sw'>*</span></td></tr>"
-"<tr><td>Filesystem:</td><td><span id='ver_fs'>*</span></td></tr></table><br />"
-"<a href='/'>Return to Arska</a></body></html>";
+const char update_page_html_part1[] PROGMEM = "<html><head><!-- Copyright Netgalleria Oy 2023, Olli Rinne, Unminimized version: /data/update.html --><title>Arska update</title>";
+const char update_page_html_part2[] PROGMEM = "<script src='https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js'></script>";
+const char update_page_html_part3[] PROGMEM = "<style>body {background-color: #fff;margin: 1.8em;font-size: 20px;font-family: lato, sans-serif;color: #485156;}";
+const char update_page_html_part4[] PROGMEM = ".indent {margin-left: 2em;clear: left;}a {cursor: pointer;border-bottom: 3px dotted #485156;color: black;text-decoration: none;}</style>";
+const char update_page_html_part5[] PROGMEM = "</head><body>";
+const char update_page_html_part6[] PROGMEM = "<script>window.addEventListener('load', (event) => {update_status();});";
+const char update_page_html_part7[] PROGMEM = "function update_status() {if (window.jQuery) {$.ajax({url: '/application',dataType: 'json',async: false,";
+const char update_page_html_part8[] PROGMEM = "success: function (data, textStatus, jqXHR) {var now_updating = 255;   $('#ver_sw').text(data.VERSION); ";
+const char update_page_html_part9[] PROGMEM = "if (data.now_updating == 0) {$('#ver_sw').append(', <b>now updating!</b>');} $('#ver_fs').text(data.version_fs); ";
+const char update_page_html_part10[] PROGMEM = "console.log('now_updating',data.now_updating); if (data.now_updating == 100) {$('#ver_fs').append(', <b>now updating!</b>');}";
+const char update_page_html_part11[] PROGMEM = "if (data.now_updating==255) { $('#frm1').show(1000); } else { $('#frm1').hide(1000); ";
+const char update_page_html_part12[] PROGMEM = "setTimeout(function () { update_status(); }, 5000); }},error: function (jqXHR, textStatus, errorThrown) ";
+const char update_page_html_part13[] PROGMEM = "{console.log('Cannot get /application', textStatus, jqXHR.status);},});} else {console.log('Cannot load jQuery library');}}";
+const char update_page_html_part14[] PROGMEM = "function _(el) {return document.getElementById(el);}";
+const char update_page_html_part15[] PROGMEM = "function upload() {var file = _('firmware').files[0];";
+const char update_page_html_part16[] PROGMEM = "var formdata = new FormData();formdata.append('firmware', file);";
+const char update_page_html_part17[] PROGMEM = "var ajax = new XMLHttpRequest();ajax.upload.addEventListener('progress', progressHandler, false);";
+const char update_page_html_part18[] PROGMEM = "ajax.addEventListener('load', completeHandler, false);ajax.addEventListener('error', errorHandler, false);";
+const char update_page_html_part19[] PROGMEM = "ajax.addEventListener('abort', abortHandler, false);ajax.open('POST', 'doUpdate');ajax.send(formdata);}";
+const char update_page_html_part20[] PROGMEM = "function progressHandler(event) {_('loadedtotal').innerHTML = 'Uploaded ' + event.loaded + ' bytes of ' + event.total;";
+const char update_page_html_part21[] PROGMEM = "var percent = (event.loaded / event.total) * 100;_('progressBar').value = Math.round(percent);";
+const char update_page_html_part22[] PROGMEM = "_('status').innerHTML = Math.round(percent) + '&percnt; uploaded... please wait';}";
+const char update_page_html_part23[] PROGMEM = "function reloadAdmin() {window.location.href = '/update';}";
+const char update_page_html_part24[] PROGMEM = "function completeHandler(event) {_('status').innerHTML = event.target.responseText;";
+const char update_page_html_part25[] PROGMEM = "_('progressBar').value = 0;setTimeout(reloadAdmin, 20000);}";
+const char update_page_html_part26[] PROGMEM = "function errorHandler(event) {_('status').innerHTML = 'Upload Failed';}";
+const char update_page_html_part27[] PROGMEM = "function abortHandler(event) {_('status').innerHTML = 'Upload Aborted';}</script>";
+const char update_page_html_part28[] PROGMEM = "<h1>Arska firmware and filesystem update</h1><div class='indent'>";
+const char update_page_html_part29[] PROGMEM = "<p><a href='/settings?format=file'>Backup configuration</a> before starting upgrade.</p><br />";
+const char update_page_html_part30[] PROGMEM = "</div><div id='div_upd1'><h3>Upload firmware files</h3>";
+const char update_page_html_part31[] PROGMEM = "<div class='indent'><p>Download files from <a href='https://iot.netgalleria.fi/arska-install/'>the installation page</a> ";
+const char update_page_html_part32[] PROGMEM = "or build from <a href='https://github.com/Netgalleria/arska-node'>the source code</a>. Update software (firmware.bin) first and filesystem (littlefs.bin) after that if not automatically updated. ";
+const char update_page_html_part33[] PROGMEM = "After update check version data from the bottom of the page - update could be succeeded even if you get an error message.</p>";
+const char update_page_html_part34[] PROGMEM = "<form id='frm1' method='post' enctype='multipart/form-data'>";
+const char update_page_html_part35[] PROGMEM = "<input type='file' name='firmware' id='firmware' onchange='upload()' /><br />";
+const char update_page_html_part36[] PROGMEM = "<progress id='progressBar' value='0' max='100' style='width: 250px;'></progress>";
+const char update_page_html_part37[] PROGMEM = "<h2 id='status'></h2><p id='loadedtotal'></p></form></div></div>";
+const char update_page_html_part38[] PROGMEM = "Current versions:<br /><table><tr><td>Firmware:</td><td><span id='ver_sw'>*</span></td></tr>";
+const char update_page_html_part39[] PROGMEM = "<tr><td>Filesystem:</td><td><span id='ver_fs'>*</span></td></tr></table><br />";
+const char update_page_html_part40[] PROGMEM = "<a href='/'>Return to Arska</a></body></html>";
 
 #define U_PART U_SPIFFS
 /**
@@ -541,8 +541,51 @@ void onWebUpdateGet(AsyncWebServerRequest *request)
   if (!request->authenticate(s.http_username, s.http_password))
     return request->requestAuthentication();
   todo_in_loop_get_releases = true;
-  // request->send_P(200, "text/html", update_page_html);
-  request->send(200, "text/html", update_page_html);
+  
+  // Combine the HTML parts into a single string
+  String full_html = 
+    update_page_html_part1 + 
+    update_page_html_part2 + 
+    update_page_html_part3 + 
+    update_page_html_part4 + 
+    update_page_html_part5 + 
+    update_page_html_part6 + 
+    update_page_html_part7 + 
+    update_page_html_part8 + 
+    update_page_html_part9 + 
+    update_page_html_part10 + 
+    update_page_html_part11 + 
+    update_page_html_part12 + 
+    update_page_html_part13 + 
+    update_page_html_part14 + 
+    update_page_html_part15 + 
+    update_page_html_part16 + 
+    update_page_html_part17 + 
+    update_page_html_part18 + 
+    update_page_html_part19 + 
+    update_page_html_part20 + 
+    update_page_html_part21 + 
+    update_page_html_part22 + 
+    update_page_html_part23 + 
+    update_page_html_part24 + 
+    update_page_html_part25 + 
+    update_page_html_part26 + 
+    update_page_html_part27 + 
+    update_page_html_part28 + 
+    update_page_html_part29 + 
+    update_page_html_part30 + 
+    update_page_html_part31 + 
+    update_page_html_part32 + 
+    update_page_html_part33 + 
+    update_page_html_part34 + 
+    update_page_html_part35 + 
+    update_page_html_part36 + 
+    update_page_html_part37 + 
+    update_page_html_part38 + 
+    update_page_html_part39 + 
+    update_page_html_part40;
+    
+  request->send(200, "text/html", full_html);
 }
 
 /**
