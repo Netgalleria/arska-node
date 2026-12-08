@@ -362,12 +362,14 @@ int timeSeries::get_period_rank_hour(const int id, time_t period_ts, time_t star
   time_t end_hour_ts_incl = int(end_ts_incl / SECONDS_IN_HOUR) * SECONDS_IN_HOUR;
   int hours_in_range = (end_hour_ts_incl - start_hour_ts) / SECONDS_IN_HOUR + 1;
 
-  Serial.printf("get_period_rank_hour (id:%d) period_hour_ts %d, start_hour_ts %d, end_hour_ts_incl %d, hours_in_range %d\n", id, period_hour_ts, start_hour_ts, end_hour_ts_incl, hours_in_range);
+  Serial.printf("get_period_rank_hour (id:%d) period_hour_ts %lld, start_hour_ts %lld, end_hour_ts_incl %lld, hours_in_range %d\n", id, (long long)period_hour_ts, (long long)start_hour_ts, (long long)end_hour_ts_incl, hours_in_range);
 
   int rank = 1;
-  T period_avg;
 
-  period_avg = avg(start_hour_ts, start_hour_ts + SECONDS_IN_HOUR - 1);
+  // Remove unused variable period_avg
+  // T period_avg;
+  //
+  // period_avg = avg(start_hour_ts, start_hour_ts + SECONDS_IN_HOUR - 1);
 
   // Serial.printf("get_period_rank period_ts %ld, start_idx %d, this_period_idx %d, end_idx %d\n", period_ts, start_idx, this_period_idx, end_idx);
 
