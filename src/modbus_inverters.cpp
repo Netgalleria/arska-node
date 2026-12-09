@@ -301,7 +301,7 @@ bool set_mbus_register_value(IPAddress remote, uint8_t modbusip_unit, const int 
 {
   uint16_t trans = mb.writeHreg(remote, reg_offset, value, modbus_callback, modbusip_unit);
 
-  Serial.printf("set_mbus_register_value %ld %ld (trans %u)\n", reg_offset, value, trans);
+  Serial.printf("set_mbus_register_value %d %ld (trans %u)\n", reg_offset, value, trans);
 
   while (mb.isTransaction(trans))
   { // Check if transaction is active
