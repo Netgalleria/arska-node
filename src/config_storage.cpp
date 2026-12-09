@@ -158,6 +158,63 @@ void reset_config()
   Serial.println(F("Finishing reset_config"));
 }
 
+bool save_config_to_nvs()
+{
+  DynamicJsonDocument doc(16384);
+  
+  // Create settings document with password included and for NVS format (no runtime status fields)
+  create_settings_doc(doc, true, true);
+  
+  // Serialize to buffer
+  size_t len = measureJson(doc);
+  char* buf = (char*)malloc(len + 1);
+  if (!buf) {
+    return false;
+  }
+  
+  serializeJson(doc, buf, len + 1);
+  
+  Preferences prefs;
+  prefs.begin("arska", false); // readOnly=false
+  bool result = prefs.putBytes("cfg_json", (uint8_t*)buf, len) == len;
+  prefs.end();
+  
+  free(buf);
+  return result;
+}
+
+bool load_config_from_nvs()
+{
+  Preferences prefs;
+  prefs.begin("arska", true); // readOnly=true
+  
+  size_t len = prefs.getBytesLength("cfg_json");
+  if (len == 0) {
+    prefs.end();
+    return false;
+  }
+  
+  uint8_t* buf = new uint8_t[len];
+  if (!buf) {
+    prefs.end();
+    return false;
+  }
+  
+  prefs.getBytes("cfg_json", buf, len);
+  prefs.end();
+  
+  DynamicJsonDocument doc(16384);
+  DeserializationError error = deserializeJson(doc, (const char*)buf, len);
+  delete[] buf;
+  
+  if (error) {
+    return false;
+  }
+  
+  bool result = store_settings_from_json_doc_dyn(doc);
+  return result;
+}
+
 /**
  * @brief Copies string value from a json node to a char buffer.
  *
@@ -563,12 +620,6 @@ bool load_config_from_nvs()
   bool result = store_settings_from_json_doc_dyn(doc);
   return result;
 }
-  char http_password[MAX_ID_STR_LENGTH];
-  char http_password2[MAX_ID_STR_LENGTH];
-  int channel_idx_loop = 0;
-
-  ajson_str_to_mem(doc, (char *)"wifi_ssid", s.wifi_ssid, sizeof(s.wifi_ssid));
-  ajson_str_to_mem(doc, (char *)"wifi_password", s.wifi_password, sizeof(s.wifi_password));
   ajson_str_to_mem(doc, (char *)"entsoe_api_key", s.entsoe_api_key, sizeof(s.entsoe_api_key));
   ajson_str_to_mem(doc, (char *)"entsoe_area_code", s.entsoe_area_code, sizeof(s.entsoe_area_code));
 
