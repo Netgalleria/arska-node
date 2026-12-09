@@ -41,6 +41,10 @@ DEVEL BRANCH
 // #define LOAD_MGMT_DISCHARGE_IN_OVERLOAD // replace with s.load_manager_discharge_in_overload when stable
 extern bool load_manager_discharge_in_overload;
 #define PING_ENABLED          // for testing if internet connection etc ok
+
+// NVS storage functions
+bool save_config_to_nvs();
+bool load_config_from_nvs();
 #define PRICE_ELERING_ENABLED // price query from Elering
 #define OTA_UPDATE_ENABLED    // OTA general
 #define DEBUG_FILE_ENABLED
@@ -68,7 +72,7 @@ extern bool load_manager_discharge_in_overload;
 
 #include <Arduino.h>
 #include <math.h> //round
-#include <EEPROM.h>
+#include <Preferences.h>
 
 #include "WebAuthentication.h"
 

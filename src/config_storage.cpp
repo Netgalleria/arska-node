@@ -181,7 +181,7 @@ bool ajson_str_to_mem(JsonVariant parent_node, char *doc_key, char *tostr, size_
   return false;
 }
 // new settings doc creation
-void create_settings_doc(DynamicJsonDocument &doc, bool include_password)
+void create_settings_doc(DynamicJsonDocument &doc, bool include_password, bool for_nvs = false)
 {
   int active_rule_idx;
   char char_buffer[128];  // Increase buffer size to avoid format truncation warning
@@ -199,13 +199,18 @@ void create_settings_doc(DynamicJsonDocument &doc, bool include_password)
   { // no wifi parameters
     doc["wifi_ssid"] = s.wifi_ssid;
     doc["wifi_password"] = s.wifi_password;
+    doc["http_password"] = s.http_password;
+    doc["http_password2"] = s.http_password; 
   }
   doc["http_username"] = s.http_username;
 
-  // current status, do not import
-  doc["wifi_in_standalone_mode"] = !wifi_sta_connected;
-  doc["using_default_password"] = String(s.http_password).equals(default_http_password);
-  //  (strcmp(s.http_password, default_http_password) == 0) ? true : false;
+  if (!for_nvs)
+  {
+    // current status, do not import
+    doc["wifi_in_standalone_mode"] = !wifi_sta_connected;
+    doc["using_default_password"] = String(s.http_password).equals(default_http_password);
+    //  (strcmp(s.http_password, default_http_password) == 0) ? true : false;
+  }
 
   doc["entsoe_api_key"] = s.entsoe_api_key;
   doc["entsoe_area_code"] = s.entsoe_area_code;
@@ -350,14 +355,14 @@ void create_settings_doc(DynamicJsonDocument &doc, bool include_password)
         doc["ch"][channel_idx]["rules"][rule_idx_output]["profile"] = s.ch[channel_idx].rules[rule_idx].profile;
 #endif
 
+        // Only include active_rule_idx for non-NVS exports (runtime status)
+        if (!for_nvs && active_rule_count > 0) {
+          doc["ch"][channel_idx]["active_rule_idx"] = active_rule_idx;
+        }
+
         rule_idx_output++;
         active_rule_count++;
       }
-    }
-    // Serial.printf("Channel: %d,active_rule_count %d \n", channel_idx, active_rule_count);
-    if (active_rule_count > 0)
-    {
-      doc["ch"][channel_idx]["active_rule_idx"] = active_rule_idx;
     }
   }
 }
@@ -502,8 +507,62 @@ bool ajson_bool_get(JsonVariant parent_node, char *doc_key, bool default_val)
  * @return true
  * @return false
  */
-bool store_settings_from_json_doc_dyn(DynamicJsonDocument doc)
+bool save_config_to_nvs()
 {
+  DynamicJsonDocument doc(16384);
+  
+  // Create settings document with password included and for NVS format (no runtime status fields)
+  create_settings_doc(doc, true, true);
+  
+  // Serialize to buffer
+  size_t len = measureJson(doc);
+  char* buf = (char*)malloc(len + 1);
+  if (!buf) {
+    return false;
+  }
+  
+  serializeJson(doc, buf, len + 1);
+  
+  Preferences prefs;
+  prefs.begin("arska", false); // readOnly=false
+  bool result = prefs.putBytes("cfg_json", (uint8_t*)buf, len) == len;
+  prefs.end();
+  
+  free(buf);
+  return result;
+}
+
+bool load_config_from_nvs()
+{
+  Preferences prefs;
+  prefs.begin("arska", true); // readOnly=true
+  
+  size_t len = prefs.getBytesLength("cfg_json");
+  if (len == 0) {
+    prefs.end();
+    return false;
+  }
+  
+  uint8_t* buf = new uint8_t[len];
+  if (!buf) {
+    prefs.end();
+    return false;
+  }
+  
+  prefs.getBytes("cfg_json", buf, len);
+  prefs.end();
+  
+  DynamicJsonDocument doc(16384);
+  DeserializationError error = deserializeJson(doc, (const char*)buf, len);
+  delete[] buf;
+  
+  if (error) {
+    return false;
+  }
+  
+  bool result = store_settings_from_json_doc_dyn(doc);
+  return result;
+}
   char http_password[MAX_ID_STR_LENGTH];
   char http_password2[MAX_ID_STR_LENGTH];
   int channel_idx_loop = 0;
