@@ -111,12 +111,11 @@ void onScheduleUpdatePost(AsyncWebServerRequest *request, uint8_t *data, size_t 
       time_t from = schedule["from"];
       uint8_t profile = ajson_int_get(schedule, (char *)"profile", -1);
 
-      Serial.printf("%d %d-> %d, profile %d\n", channel_idx, duration, from, profile);
+      Serial.printf("%d %d-> %lld, profile %d\n", channel_idx, duration, (long long)from, profile);
 
       if (duration == -1)
         continue; // no selection
 
-      channel_already_forced = is_force_state_valid(channel_idx);
       force_state_minutes = duration;
 
       if (from == 0)
@@ -124,7 +123,7 @@ void onScheduleUpdatePost(AsyncWebServerRequest *request, uint8_t *data, size_t 
       else
         force_state_from_ts = max(time(nullptr), from); // absolute unix ts is waited
 
-      Serial.printf("onScheduleUpdatePost channel_idx: %d, force_state_minutes: %ld , force_state_from_ts %ld , profile %d \n", channel_idx, force_state_minutes, force_state_from_ts, (int)profile);
+      Serial.printf("onScheduleUpdatePost channel_idx: %d, force_state_minutes: %lld , force_state_from_ts %lld , profile %d \n", channel_idx, (long long)force_state_minutes, (long long)force_state_from_ts, (int)profile);
 
       if (force_state_minutes > 0)
       {
@@ -525,8 +524,8 @@ void onWebStatusGet(AsyncWebServerRequest *request)
 #endif
 
     doc["ch"][channel_idx]["active_rule"] = get_channel_active_rule_idx(channel_idx);
-    doc["ch"][channel_idx]["force_state_from"] = s.ch[channel_idx].force_state_from_ts;
-    doc["ch"][channel_idx]["force_state_until"] = s.ch[channel_idx].force_state_until_ts;
+    doc["ch"][channel_idx]["force_state_from"] = (long long)s.ch[channel_idx].force_state_from_ts;
+    doc["ch"][channel_idx]["force_state_until"] = (long long)s.ch[channel_idx].force_state_until_ts;
     doc["ch"][channel_idx]["up_last"] = s.ch[channel_idx].up_last_ts;
 
     doc["ch"][channel_idx]["transit"] = chstate_transit[channel_idx];
