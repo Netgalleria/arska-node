@@ -501,13 +501,7 @@ bool ajson_bool_get(JsonVariant parent_node, char *doc_key, bool default_val)
   return default_val;
 }
 
-/**
- * @brief Stores settings from a json document (from UI or restore upload)
- *
- * @param doc
- * @return true
- * @return false
- */
+
 bool save_config_to_nvs()
 {
   DynamicJsonDocument doc(16384);
@@ -561,9 +555,22 @@ bool load_config_from_nvs()
     return false;
   }
   
-  bool result = store_settings_from_json_doc_dyn(doc);
+    bool result = store_settings_from_json_doc_dyn(doc);
   return result;
-}
+  }
+  /**
+ * @brief Stores settings from a json document (from UI or restore upload)
+ *
+ * @param doc
+ * @return true
+ * @return false
+ */
+
+bool store_settings_from_json_doc_dyn(DynamicJsonDocument doc)
+{
+  char http_password[MAX_ID_STR_LENGTH];
+  char http_password2[MAX_ID_STR_LENGTH];
+  int channel_idx_loop = 0;
   ajson_str_to_mem(doc, (char *)"entsoe_api_key", s.entsoe_api_key, sizeof(s.entsoe_api_key));
   ajson_str_to_mem(doc, (char *)"entsoe_area_code", s.entsoe_area_code, sizeof(s.entsoe_area_code));
 
