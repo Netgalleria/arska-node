@@ -165,11 +165,15 @@ bool set_netting_source()
  */
 void readFromEEPROM()
 {
-  int eeprom_used_size = sizeof(s);
-  EEPROM.begin(eeprom_used_size); // TODO:
-  EEPROM.get(eepromaddr, s);
-  Serial.printf(PSTR("readFromEEPROM: Reading settings from eeprom, Size: %d\n"), eeprom_used_size);
-  EEPROM.end();
+  reset_config(); // Initialize defaults and check_value
+  s.check_value = EEPROM_CHECK_VALUE;
+
+  if (!load_config_from_nvs())
+  {
+    // NVS is empty (first boot), save default config
+    writeToEEPROM();
+    return;
+  }
 
   hw_template_idx = get_hw_template_idx(s.hw_template_id); // update cached variable
 
@@ -206,19 +210,9 @@ void readFromEEPROM()
 void writeToEEPROM()
 {
   set_netting_source();
-  // is directly called for critical update
-  int eeprom_used_size = sizeof(s);
-  // sizeof(channel_struct);
-  // sizeof(rule_struct);
-  // sizeof(statement_st);
-  EEPROM.begin(eeprom_used_size);
-  EEPROM.put(eepromaddr, s); // write data to array in ram
-  bool commit_ok = EEPROM.commit();
-  Serial.printf(PSTR("writeToEEPROM: Writing %d bytes to eeprom. Result %s, check_value %d\n"), eeprom_used_size, commit_ok ? "OK" : "FAILED", s.check_value);
-  if (eeprom_used_size > 4096)
-    Serial.println(PSTR("DATA STRUCTURE WRITTEN TO EEPROM IS TOO BIG"));
-
-  EEPROM.end();
+  
+  bool save_ok = save_config_to_nvs();
+  Serial.printf(PSTR("writeToEEPROM: Writing config to NVS. Result %s\n"), save_ok ? "OK" : "FAILED");
 
   ch_prio_sort(); // experimental, keep sorted channel array up to date
 }
