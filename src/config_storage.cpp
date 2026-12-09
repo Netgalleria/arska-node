@@ -393,7 +393,7 @@ void onWebSettingsGet(AsyncWebServerRequest *request)
   else
   {
     char Content_Disposition[70];
-    char export_time[30];
+    char export_time[64];
 
     ajson_str_to_mem(doc, (char *)"export_time", export_time, sizeof(export_time));
 
