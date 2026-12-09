@@ -449,7 +449,7 @@ bool Variables::is_statement_true(statement_st *statement, bool default_value, i
   if ((variable_idx == -1))
     return default_value;
 
-  oper_st oper;
+  oper_st oper = {};
   for (int oper_idx = 0; oper_idx < OPER_COUNT; oper_idx++)
   {
     if (opers[oper_idx].id == statement->oper_id)
