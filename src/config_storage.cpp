@@ -21,7 +21,7 @@ void reset_config()
 
   bool reset_wifi_settings = false;
 
-  if ((strlen(s.wifi_ssid) > sizeof(s.wifi_ssid) - 1) || (strlen(s.wifi_password) > sizeof(s.wifi_password) - 1))
+  if ((strlen(s.wifi_ssid) >= sizeof(s.wifi_ssid)) || (strlen(s.wifi_password) >= sizeof(s.wifi_password)))
     reset_wifi_settings = true;
 
   if (s.wifi_ssid[0] == 255 || s.wifi_password[0] == 255) // indication that flash is erased?
@@ -186,7 +186,7 @@ void create_settings_doc(DynamicJsonDocument &doc, bool include_password)
   int active_rule_idx;
   char char_buffer[128];  // Increase buffer size to avoid format truncation warning
 
-  char export_time[35];
+  char export_time[64];
   time_t current_time_ts = time(nullptr);
   localtime_r(&current_time_ts, &tm_struct);
   snprintf(export_time, sizeof(export_time), "%04d-%02d-%02dT%02d:%02d:%02d", tm_struct.tm_year + 1900, tm_struct.tm_mon + 1, tm_struct.tm_mday, tm_struct.tm_hour, tm_struct.tm_min, tm_struct.tm_sec);
