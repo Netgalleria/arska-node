@@ -319,7 +319,7 @@ long channel_history_cumulative_minutes(int channel_idx, int periods)
     periods_from_current = MAX_HISTORY_PERIODS - 1 - h_idx;
     period_end = (current_period_start_ts - (periods_from_current - 1) * NETTING_PERIOD_SEC);
 
-    period_start = max(processing_started_ts, (period_end - 3600));
+    // period_start = max(processing_started_ts, (period_end - 3600));
 
     if (period_end < processing_started_ts) // not yet history from that
       continue;
