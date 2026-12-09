@@ -426,7 +426,7 @@ void timeSeries::apply_pricemodifier(bool debug)
       Serial.println(store.arr[store_idx]);
     }
   }
-};
+}
 
 // Time series globals
 timeSeries solar_forecast(1, 0, 72, SOLAR_FORECAST_RESOLUTION_SEC, 0);
