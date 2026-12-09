@@ -304,7 +304,7 @@ void onWebPricesGet(AsyncWebServerRequest *request)
 
   JsonArray prices_a = doc.createNestedArray("prices");
 
-  Serial.printf("DEBUG onWebPricesGet %lu - %lu (%d)\n", prices->start(), prices->end(), prices->n());
+  Serial.printf("DEBUG onWebPricesGet %lld - %lld (%d)\n", prices->start(), prices->end(), prices->n());
 
   if (prices->start() > 0)
   {

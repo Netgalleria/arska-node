@@ -108,7 +108,7 @@ void scan_and_store_wifis(bool print_out, bool store)
       continue;
     if (print_out)
       Serial.printf("WIFI%d - %s (%ld)\n", i + WIFI_OPTION_NOWIFI_SERIAL, WiFi.SSID(i).c_str(), WiFi.RSSI(i));
-    if (store & array_i < WIFI_LIST_COUNT)
+    if (store & (array_i < WIFI_LIST_COUNT))
     {
       wifis[array_i].rssi = WiFi.RSSI(i);
       strncpy(wifis[array_i].ssid, WiFi.SSID(i).c_str(), MAX_ID_STR_LENGTH - 1);

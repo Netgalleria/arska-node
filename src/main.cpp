@@ -331,7 +331,7 @@ void log_msg(uint8_t type, const char *msg, bool write_to_file, bool update_last
   }
 
 #ifdef DEBUG_FILE_ENABLED
-  char datebuff[35];
+  char datebuff[48];
   if (write_to_file && fs_mounted)
   {
     File log_file = FILESYSTEM.open(debug_filename, "a");
@@ -341,7 +341,7 @@ void log_msg(uint8_t type, const char *msg, bool write_to_file, bool update_last
       return;
     }
     gmtime_r(&now, &tm_struct_g);
-    sprintf(datebuff, "%04d-%02d-%02dT%02d:%02d:%02dZ (%lu)", tm_struct_g.tm_year + 1900, tm_struct_g.tm_mon + 1, tm_struct_g.tm_mday, tm_struct_g.tm_hour, tm_struct_g.tm_min, tm_struct_g.tm_sec, millis());
+    snprintf(datebuff, sizeof(datebuff),"%04d-%02d-%02dT%02d:%02d:%02dZ (%lu)", tm_struct_g.tm_year + 1900, tm_struct_g.tm_mon + 1, tm_struct_g.tm_mday, tm_struct_g.tm_hour, tm_struct_g.tm_min, tm_struct_g.tm_sec, millis());
     log_file.printf("%s %d %s\n", datebuff, (int)type, msg);
     log_file.close();
     // debug debug
@@ -811,7 +811,7 @@ void process_energy_meter_readings()
   // first succesfull measurement since boot, record only initial values
   if (energy_meter_read_previous_ts == 0)
   {
-    Serial.printf("DEBUG %lu first succesful measurement since boot, record only initial values", time(nullptr));
+    Serial.printf("DEBUG %lld first succesful measurement since boot, record only initial values",(long long) time(nullptr));
     Serial.println(energy_meter_cumulative_latest_in_vol);
 
     energy_meter_period_first_read_ts = time(nullptr);
@@ -839,7 +839,7 @@ void process_energy_meter_readings()
   // debug anomalies
   if (abs(energy_meter_period_netin) > 100000)
   {
-    Serial.printf("DEBUG  %lu: Anomaly in energy_meter_period_netin: latest in, latest out, period start in,  period start out: ", time(nullptr));
+    Serial.printf("DEBUG  %lld: Anomaly in energy_meter_period_netin: latest in, latest out, period start in,  period start out: ", (long long)time(nullptr));
     Serial.print(energy_meter_cumulative_latest_in_vol);
     Serial.print(", ");
     Serial.print(energy_meter_cumulative_latest_out_vol);
@@ -1063,7 +1063,7 @@ void calculate_forecast_variables()
   // FORECAST_TYPE_FI_WIND
   if (wind_forecast.start() != 0)
   {
-    Serial.printf("day_start_local %lu \n", day_start_local);
+    Serial.printf("day_start_local %lld \n", (long long)day_start_local);
     Serial.print("Finnish wind tomorrow avg, mWh:");
     Serial.println(wind_forecast.avg(day_start_local + SECONDS_IN_DAY, day_start_local + 47 * SECONDS_IN_HOUR));
     vars.set(VARIABLE_WIND_AVG_DAY1_FI, (long)wind_forecast.avg(day_start_local + SECONDS_IN_DAY, day_start_local + 47 * SECONDS_IN_HOUR));
@@ -1098,12 +1098,12 @@ void calculate_price_rank_variables()
   bool use_prices = (strncmp(s.entsoe_area_code, "#", 1) != 0);
   time_t first_ts_in_window, last_ts_in_window;
 
-  Serial.printf("calculate_price_rank_variables start: %ld, end: %ld, current_period_start_ts: %lu\n", prices_record_start, prices->end() + PRICE_RESOLUTION_SEC, current_period_start_ts);
+  Serial.printf("calculate_price_rank_variables start: %lld, end: %lld, current_period_start_ts: %lld\n", (long long)prices_record_start, (long long)prices->end() + PRICE_RESOLUTION_SEC, (long long)current_period_start_ts);
   if (prices->get(time(nullptr), VARIABLE_LONG_UNKNOWN) == VARIABLE_LONG_UNKNOWN)
   {
     if (use_prices)
     {
-      Serial.printf("Cannot get price info for current period current_period_start_ts %lu , prices_expires_ts %lu, now_infunc %lu \n", current_period_start_ts, prices_expires_ts, now_infunc);
+      Serial.printf("Cannot get price info for current period current_period_start_ts %lld , prices_expires_ts %lld, now_infunc %lld \n", (long long)current_period_start_ts, (long long)prices_expires_ts, (long long)now_infunc);
       log_msg(MSG_TYPE_ERROR, "Cannot get price info for current period.");
     }
     vars.set_NA(VARIABLE_PRICE);
@@ -1133,7 +1133,7 @@ void calculate_price_rank_variables()
   }
   else if (prices_expires_ts + SECONDS_IN_HOUR * 1 < time(nullptr))
   {
-    Serial.printf("prices_expires_ts: %lu\n", prices_expires_ts);
+    Serial.printf("prices_expires_ts: %lld\n", (long long)prices_expires_ts);
     log_msg(MSG_TYPE_ERROR, "Cannot get prices from Entso-E or Elering. Check https://transparency.entsoe.eu/.");
   }
 
@@ -1489,10 +1489,10 @@ void onWebApplicationGet(AsyncWebServerRequest *request)
     ADD_JSON_TEXT(json_hs_template, "name", hw_templates[hw_template_idx].name);
   }
 
-#ifdef BATTERY_ENABLED
-  JSON_ARRAY_NODE json_ch_profiles = ADD_JSON_ARRAY(doc, "channel_profiles", json_ch_profiles);
 
-#endif
+
+
+
 
   JSON_SERIALIZE(doc, output);
   JSON_SEND(request, output);
@@ -1766,7 +1766,7 @@ void set_timezone_ntp_settings(bool set_ntp)
   }
   else
   {
-    Serial.printf(PSTR("Setup waiting for clock time, current ts: %ld\n"), time(nullptr));
+    Serial.printf(PSTR("Setup waiting for clock time, current ts: %lld\n"), (long long)time(nullptr));
   }
 }
 
@@ -1828,7 +1828,7 @@ uint16_t wifi_connect_count = 0;
 
 bool connect_wifi()
 {
-  bool create_wifi_ap = false;
+
   uint32_t connect_started;
   wifi_connect_count++;
   wifi_sta_connection_required = strlen(s.wifi_ssid) > 0; // empty SSID -> stay standalone
@@ -1898,7 +1898,7 @@ bool connect_wifi()
   }
 
   wifi_sta_connected = false;
-  create_wifi_ap = true;
+
 
   // TODO: check also https://github.com/me-no-dev/ESPAsyncWebServer/blob/master/examples/CaptivePortal/CaptivePortal.ino
   // create ap-mode ssid for config wifi
@@ -2128,9 +2128,9 @@ void setup()
 #ifdef CRASH_REPORTING_ENABLED
   if (rtc_crash_flag)
   {
-    sprintf(error_msg_buf, PSTR("Crashed before previous boot, cause: %d, PC: 0x%08X\n"), rtc_crash_reason, rtc_crash_pc);
+    sprintf(error_msg_buf, PSTR("Crashed before previous boot, cause: %lu, PC: 0x%08X\n"), rtc_crash_reason, (unsigned int)rtc_crash_pc);
     log_msg(MSG_TYPE_ERROR, error_msg_buf, true, false);
-    Serial.printf("Crashed before previous boot, cause: %d, PC: 0x%08X\n", rtc_crash_reason, rtc_crash_pc);
+    Serial.printf("Crashed before previous boot, cause: %lu, PC: 0x%08X\n", rtc_crash_reason, (unsigned int)rtc_crash_pc);
     rtc_crash_flag = false;
   }
   Serial.println("Registering handler for Guru Meditation causes...");
@@ -2724,7 +2724,7 @@ void loop()
       got_data_from_cache = prices_in->read_from_cache(time(nullptr));
       if (got_data_from_cache)
       {
-        Serial.printf(PSTR("Got from prices from cache, expires %lu \n"), prices_in->expires());
+        Serial.printf(PSTR("Got from prices from cache, expires %lld \n"), (long long)prices_in->expires());
         prices_expires_ts = prices_in->expires();
         got_price_ok = true;
       }

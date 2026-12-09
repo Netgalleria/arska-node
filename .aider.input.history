@@ -654,3 +654,285 @@
 +1. Cast any 64-bit time_t arguments (e.g. in calculate_channel_states) to (long long) with %lld.
 +2. Widen the snprintf destination buffer in switch_http_relay() to prevent -Wformat-truncation.
 +Preserve all #ifdef blocks and relay logic.
+
+# 2026-12-08 05:32:30.935846
++Poista päällekkäinen IRAM_ATTR-attribuutti rivin 44 kohdalta. Älä muuta muuta koodia.
+
+# 2026-12-08 05:32:30.936282
++Poista päällekkäinen IRAM_ATTR-attribuutti rivin 44 kohdalta. Älä muuta muuta koodia.
+
+# 2026-12-08 05:40:43.024250
++Poista päällekkäinen IRAM_ATTR-attribuutti rivin 44 kohdalta. Älä muuta muuta koodia.
+
+# 2026-12-08 05:40:43.024671
++Poista päällekkäinen IRAM_ATTR-attribuutti rivin 44 kohdalta. Älä muuta muuta koodia.
+
+# 2026-12-08 05:40:52.209055
++Poista päällekkäinen IRAM_ATTR-attribuutti rivin 44 kohdalta. Älä muuta muuta koodia.
+
+# 2026-12-08 05:40:52.209210
++Poista päällekkäinen IRAM_ATTR-attribuutti rivin 44 kohdalta. Älä muuta muuta koodia.
+
+# 2026-12-08 06:08:20.005745
++Korjaa rivin 28 -Wparentheses-varoitus lisäämällä selkeät sulkeet bittitason & ja vertailuoperaattorin ympärille. Älä muuta logiikkaa.
+
+# 2026-12-08 06:08:20.005901
++Korjaa rivin 28 -Wparentheses-varoitus lisäämällä selkeät sulkeet bittitason & ja vertailuoperaattorin ympärille. Älä muuta logiikkaa.
+
+# 2026-12-08 06:10:27.449748
++Korjaa rivin 219 -Wformat-truncation-varoitus kasvattamalla snprintf-kohdepuskurin kokoa riittävästi, jotta kääntäjä ei varoita mahdollisesta katkeamisesta.
+
+# 2026-12-08 06:10:27.449883
++Korjaa rivin 219 -Wformat-truncation-varoitus kasvattamalla snprintf-kohdepuskurin kokoa riittävästi, jotta kääntäjä ei varoita mahdollisesta katkeamisesta.
+
+# 2026-12-08 06:11:45.880809
++Korjaa rivin 192 -Wformat-truncation-varoitus kasvattamalla snprintf-kohdepuskurin kokoa riittävästi, jotta varoitus poistuu.
+
+# 2026-12-08 06:11:45.880925
++Korjaa rivin 192 -Wformat-truncation-varoitus kasvattamalla snprintf-kohdepuskurin kokoa riittävästi, jotta varoitus poistuu.
+
+# 2026-12-08 06:14:06.604780
++Korjaa kaksi käännösvaroitusta: 1) Rivin 119 get_han_ts: lisää sulkeet bittitason & ja vertailuoperaattorin ympärille (-Wparentheses). 2) Rivin 422 kohdalla muuta 64-bittisen time_t-muuttujan tulostusformaatti muotoon %lld ja tee eksplisiittinen tyyppimuunnos (long long).
+
+# 2026-12-08 06:14:06.605086
++Korjaa kaksi käännösvaroitusta: 1) Rivin 119 get_han_ts: lisää sulkeet bittitason & ja vertailuoperaattorin ympärille (-Wparentheses). 2) Rivin 422 kohdalla muuta 64-bittisen time_t-muuttujan tulostusformaatti muotoon %lld ja tee eksplisiittinen tyyppimuunnos (long long).
+
+# 2026-12-08 06:20:02.614079
++Korjaa kaksi käännösvaroitusta: 1) Rivin 304 formaattimääre %d -> %ld vastaamaan muuttujan tyyppiä. 2) Rivin 362 -Wparentheses-varoitus lisäämällä selkeät sulkeet loogisten &&- ja ||-operaattoreiden ympärille.
+
+# 2026-12-08 06:20:02.614404
++Korjaa kaksi käännösvaroitusta: 1) Rivin 304 formaattimääre %d -> %ld vastaamaan muuttujan tyyppiä. 2) Rivin 362 -Wparentheses-varoitus lisäämällä selkeät sulkeet loogisten &&- ja ||-operaattoreiden ympärille.
+
+# 2026-12-08 06:24:54.541705
++Korjaa kaksi käännösvaroitusta: 1) Rivin 112 'too many arguments for format' -varoitus tarkistamalla formaattimerkkijono ja argumenttien määrä. 2) Rivin 813 set_relays-funktiossa muuta time_t-muuttujan formaatti %d -> %lld ja tee tyyppimuunnos (long long).
+
+# 2026-12-08 06:24:54.541917
++Korjaa kaksi käännösvaroitusta: 1) Rivin 112 'too many arguments for format' -varoitus tarkistamalla formaattimerkkijono ja argumenttien määrä. 2) Rivin 813 set_relays-funktiossa muuta time_t-muuttujan formaatti %d -> %lld ja tee tyyppimuunnos (long long).
+
+# 2026-12-08 16:53:11.867505
++Fix macro redefinition warnings: wrap DYNAMIC_JSON_DOCUMENT_SIZE (line 93) and STR (line 321) in '#ifndef ... #endif' guards.
+
+# 2026-12-08 16:53:11.870581
++Fix macro redefinition warnings: wrap DYNAMIC_JSON_DOCUMENT_SIZE (line 93) and STR (line 321) in '#ifndef ... #endif' guards.
+
+# 2026-12-08 17:19:00.101014
++Fix line 44 warning: remove the duplicate/conflicting IRAM_ATTR attribute.
+
+# 2026-12-08 17:19:00.103997
++Fix line 44 warning: remove the duplicate/conflicting IRAM_ATTR attribute.
+
+# 2026-12-08 17:26:07.300400
++Fix line 111 -Wparentheses warning: add parentheses around the comparison in operand of '&'.
+
+# 2026-12-08 17:26:07.300671
++Fix line 111 -Wparentheses warning: add parentheses around the comparison in operand of '&'.
+
+# 2026-12-08 17:32:26.189754
++Fix two warnings: 1) Line 119 -Wparentheses: add parentheses around comparison in operand of '&'. 2) Line 422 -Wformat: cast time_t argument to (long long) and use %lld instead of %lu.
+
+# 2026-12-08 17:32:26.189994
++Fix two warnings: 1) Line 119 -Wparentheses: add parentheses around comparison in operand of '&'. 2) Line 422 -Wformat: cast time_t argument to (long long) and use %lld instead of %lu.
+
+# 2026-12-08 17:44:17.119901
++Fix two warnings: 1) Line 304 -Wformat: change %d to %ld for long int argument. 2) Line 362 -Wparentheses: add parentheses around '&&' within '||'.
+
+# 2026-12-08 17:44:17.120050
++Fix two warnings: 1) Line 304 -Wformat: change %d to %ld for long int argument. 2) Line 362 -Wparentheses: add parentheses around '&&' within '||'.
+
+# 2026-12-08 17:55:41.207130
++Fix line 219 -Wformat-truncation warning by enlarging the target buffer for snprintf.
+
+# 2026-12-08 17:55:41.207347
++Fix line 219 -Wformat-truncation warning by enlarging the target buffer for snprintf.
+
+# 2026-12-08 18:03:25.559335
++Fix line 192 -Wformat-truncation warning: change snprintf(export_time, 20, ...) to snprintf(export_time, sizeof(export_time), ...).
+
+# 2026-12-08 18:03:25.559774
++Fix line 192 -Wformat-truncation warning: change snprintf(export_time, 20, ...) to snprintf(export_time, sizeof(export_time), ...).
+
+# 2026-12-08 18:18:51.446215
++Fix two warnings: 1) Line 112 -Wformat-extra-args ('too many arguments for format'): remove the extra argument or add the missing format specifier so format string and arguments match. 2) Line 813 -Wformat: cast both time_t arguments (4 and 5) to (long long) and use %lld instead of %d.
+
+# 2026-12-08 18:18:51.446454
++Fix two warnings: 1) Line 112 -Wformat-extra-args ('too many arguments for format'): remove the extra argument or add the missing format specifier so format string and arguments match. 2) Line 813 -Wformat: cast both time_t arguments (4 and 5) to (long long) and use %lld instead of %d.
+
+# 2026-12-08 18:39:42.302548
++Fix three warnings: 1) Line 88: fix invalid format specifier ('\n' or '%' typo causing unknown conversion type and extra args). 2) Line 151 -Waddress: remove redundant NULL check on array member 'sensor_struct::address' (e.g. check address[0] != 0 instead if checking if empty).
+
+# 2026-12-08 18:39:42.302852
++Fix three warnings: 1) Line 88: fix invalid format specifier ('\n' or '%' typo causing unknown conversion type and extra args). 2) Line 151 -Waddress: remove redundant NULL check on array member 'sensor_struct::address' (e.g. check address[0] != 0 instead if checking if empty).
+
+# 2026-12-08 18:50:11.262730
++Fix warnings: 1) Lines 80 and 82 -Wformat-truncation: increase target buffer size so '3A' will not truncate. 2) Line 200 -Wunused-value: fix or remove statement with no effect. 3) Line 231 -Wformat: cast time_t to (long long) and use %lld instead of %lu. 4) Line 522 -Wunused-but-set-variable: remove unused variable 'content_len' or cast to (void)content_len.
+
+# 2026-12-08 18:50:11.262876
++Fix warnings: 1) Lines 80 and 82 -Wformat-truncation: increase target buffer size so '3A' will not truncate. 2) Line 200 -Wunused-value: fix or remove statement with no effect. 3) Line 231 -Wformat: cast time_t to (long long) and use %lld instead of %lu. 4) Line 522 -Wunused-but-set-variable: remove unused variable 'content_len' or cast to (void)content_len.
+
+# 2026-12-08 19:38:13.017240
++Fix warnings: 1) Lines 80 and 82 -Wformat-truncation: increase target buffer size so '3A' will not truncate. 2) Line 200 -Wunused-value: fix or remove statement with no effect. 3) Line 231 -Wformat: cast time_t to (long long) and use %lld instead of %lu. 4) Line 522 -Wunused-but-set-variable: remove unused variable 'content_len' or cast to (void)content_len.
+
+# 2026-12-08 19:38:13.017439
++Fix warnings: 1) Lines 80 and 82 -Wformat-truncation: increase target buffer size so '3A' will not truncate. 2) Line 200 -Wunused-value: fix or remove statement with no effect. 3) Line 231 -Wformat: cast time_t to (long long) and use %lld instead of %lu. 4) Line 522 -Wunused-but-set-variable: remove unused variable 'content_len' or cast to (void)content_len.
+
+# 2026-12-08 20:04:24.846129
++Fix warnings: 1) Lines 80 and 82 -Wformat-truncation: increase target buffer size so '3A' will not truncate. 2) Line 200 -Wunused-value: fix or remove statement with no effect. 3) Line 231 -Wformat: cast time_t to (long long) and use %lld instead of %lu. 4) Line 522 -Wunused-but-set-variable: remove unused variable 'content_len' or cast to (void)content_len.
+
+# 2026-12-08 20:04:24.846332
++Fix warnings: 1) Lines 80 and 82 -Wformat-truncation: increase target buffer size so '3A' will not truncate. 2) Line 200 -Wunused-value: fix or remove statement with no effect. 3) Line 231 -Wformat: cast time_t to (long long) and use %lld instead of %lu. 4) Line 522 -Wunused-but-set-variable: remove unused variable 'content_len' or cast to (void)content_len.
+
+# 2026-12-08 20:05:23.587471
++Fix warnings: 1) Lines 80 and 82 -Wformat-truncation: increase target buffer size so '3A' will not truncate. 2) Line 200 -Wunused-value: fix or remove statement with no effect. 3) Line 231 -Wformat: cast time_t to (long long) and use %lld instead of %lu. 4) Line 522 -Wunused-but-set-variable: remove unused variable 'content_len' or cast to (void)content_len.
+
+# 2026-12-08 20:05:23.587815
++Fix warnings: 1) Lines 80 and 82 -Wformat-truncation: increase target buffer size so '3A' will not truncate. 2) Line 200 -Wunused-value: fix or remove statement with no effect. 3) Line 231 -Wformat: cast time_t to (long long) and use %lld instead of %lu. 4) Line 522 -Wunused-but-set-variable: remove unused variable 'content_len' or cast to (void)content_len.
+
+# 2026-12-08 20:16:52.965511
++Fix warnings: 1) Line 706: remove or (void)cast unused variable 'save_on'. 2) Lines 801, 813, 906, 921: cast all time_t format arguments to (long long) and use %lld instead of %lu, %ld, or %d.
+
+# 2026-12-08 20:16:52.965667
++Fix warnings: 1) Line 706: remove or (void)cast unused variable 'save_on'. 2) Lines 801, 813, 906, 921: cast all time_t format arguments to (long long) and use %lld instead of %lu, %ld, or %d.
+
+# 2026-12-08 20:25:16.083155
++Fix warnings: 1) Lines 80 and 82 -Wformat-truncation: increase target buffer size so '3A' will not truncate. 2) Line 200 -Wunused-value: fix or remove statement with no effect. 3) Line 231 -Wformat: cast time_t to (long long) and use %lld instead of %lu. 4) Line 522 -Wunused-but-set-variable: remove unused variable 'content_len' or cast to (void)content_len.
+
+# 2026-12-08 20:25:16.083217
++Fix warnings: 1) Lines 80 and 82 -Wformat-truncation: increase target buffer size so '3A' will not truncate. 2) Line 200 -Wunused-value: fix or remove statement with no effect. 3) Line 231 -Wformat: cast time_t to (long long) and use %lld instead of %lu. 4) Line 522 -Wunused-but-set-variable: remove unused variable 'content_len' or cast to (void)content_len.
+
+# 2026-12-08 20:34:50.882997
++Fix warnings: 1) Line 706: remove or (void)cast unused variable 'save_on'. 2) Lines 801, 813, 906, 921: cast all time_t format arguments to (long long) and use %lld instead of %lu, %ld, or %d.
+
+# 2026-12-08 20:34:50.883446
++Fix warnings: 1) Line 706: remove or (void)cast unused variable 'save_on'. 2) Lines 801, 813, 906, 921: cast all time_t format arguments to (long long) and use %lld instead of %lu, %ld, or %d.
+
+# 2026-12-08 21:05:01.095954
++Fix line 111 -Wparentheses warning: add parentheses around the comparison in operand of '&'.
+
+# 2026-12-08 21:05:01.096133
++Fix line 111 -Wparentheses warning: add parentheses around the comparison in operand of '&'.
+
+# 2026-12-08 21:11:32.411147
++Fix two warnings: 1) Line 304: change format specifier %d to %ld for long int argument. 2) Line 362: add parentheses around '&&' within '||'.
+
+# 2026-12-08 21:11:32.411342
++Fix two warnings: 1) Line 304: change format specifier %d to %ld for long int argument. 2) Line 362: add parentheses around '&&' within '||'.
+
+# 2026-12-08 21:18:54.188392
++Fix line 219 -Wformat-truncation warning by enlarging the target char buffer for snprintf (e.g. from 9 to 24 bytes).
+
+# 2026-12-08 21:18:54.188599
++Fix line 219 -Wformat-truncation warning by enlarging the target char buffer for snprintf (e.g. from 9 to 24 bytes).
+
+# 2026-12-08 21:25:40.248613
++Fix two -Wformat-truncation warnings: 1) Line 192: enlarge export_time buffer to 32 bytes and pass sizeof(export_time) to snprintf. 2) Line 400: enlarge the target buffer passed to snprintf so it cannot truncate.
+
+# 2026-12-08 21:25:40.248753
++Fix two -Wformat-truncation warnings: 1) Line 192: enlarge export_time buffer to 32 bytes and pass sizeof(export_time) to snprintf. 2) Line 400: enlarge the target buffer passed to snprintf so it cannot truncate.
+
+# 2026-12-08 21:35:58.746071
++Fix line 112 -Wformat-extra-args ('too many arguments for format'): remove the extra argument or add the missing format specifier so format string and arguments match.
+
+# 2026-12-08 21:35:58.746372
++Fix line 112 -Wformat-extra-args ('too many arguments for format'): remove the extra argument or add the missing format specifier so format string and arguments match.
+
+# 2026-12-08 21:41:44.200621
++Fix line 88 format warning: there is a lone '%' followed by newline or invalid specifier causing 'unknown conversion type character' and 'too many arguments for format'. Fix the format string.
+
+# 2026-12-08 21:41:44.200982
++Fix line 88 format warning: there is a lone '%' followed by newline or invalid specifier causing 'unknown conversion type character' and 'too many arguments for format'. Fix the format string.
+
+# 2026-12-08 21:46:56.387221
++CRITICAL: Do NOT modify, split, or touch 'update_page_html' or any PROGMEM HTML strings! Fix ONLY these 3 small warnings: 1) Lines 80 and 82 -Wformat-truncation: enlarge the target char buffers used in snprintf to 32 bytes. 2) Line 201 -Wunused-value: remove or fix the statement with no effect. 3) Line 232 -Wformat: cast the time_t argument to (long long) and use %lld instead of %lu.
+
+# 2026-12-08 21:46:56.387580
++CRITICAL: Do NOT modify, split, or touch 'update_page_html' or any PROGMEM HTML strings! Fix ONLY these 3 small warnings: 1) Lines 80 and 82 -Wformat-truncation: enlarge the target char buffers used in snprintf to 32 bytes. 2) Line 201 -Wunused-value: remove or fix the statement with no effect. 3) Line 232 -Wformat: cast the time_t argument to (long long) and use %lld instead of %lu.
+
+# 2026-12-08 22:15:05.584496
++Fix all -Wformat warnings in src/timeseries.cpp (lines 127, 159, 209, 244, 251, 325, 365, 423, etc.): cast all time_t arguments to (long long) and use %lld; use %zu for size_t; use %ld for long int. Also on line 368 remove or (void)cast unused variable 'period_avg'.
+
+# 2026-12-08 22:15:05.587630
++Fix all -Wformat warnings in src/timeseries.cpp (lines 127, 159, 209, 244, 251, 325, 365, 423, etc.): cast all time_t arguments to (long long) and use %lld; use %zu for size_t; use %ld for long int. Also on line 368 remove or (void)cast unused variable 'period_avg'.
+
+# 2026-12-08 22:32:48.454489
++CRITICAL: Do NOT modify or split any PROGMEM HTML/JS strings! Fix ONLY these warnings: 1) Line 344 -Wformat-overflow: enlarge the target char buffer for snprintf so 'Z (' cannot overflow. 2) Lines 814, 842, 1066, 1101, 1106, 1136, 1769, 2727: cast time_t arguments to (long long) and use %lld instead of %lu/%ld. 3) Lines 2131 and 2133: cast uint32_t arguments to (unsigned int) for %d/%X. 4) Lines 1493 and 1831: remove or (void)cast unused variables 'json_ch_profiles' and 'create_wifi_ap'.
+
+# 2026-12-08 22:32:48.454808
++CRITICAL: Do NOT modify or split any PROGMEM HTML/JS strings! Fix ONLY these warnings: 1) Line 344 -Wformat-overflow: enlarge the target char buffer for snprintf so 'Z (' cannot overflow. 2) Lines 814, 842, 1066, 1101, 1106, 1136, 1769, 2727: cast time_t arguments to (long long) and use %lld instead of %lu/%ld. 3) Lines 2131 and 2133: cast uint32_t arguments to (unsigned int) for %d/%X. 4) Lines 1493 and 1831: remove or (void)cast unused variables 'json_ch_profiles' and 'create_wifi_ap'.
+
+# 2026-12-09 02:00:55.117925
++Fix line 55 -Wunused-variable warning: remove unused variable 'field_name' or cast '(void)field_name;'.
+
+# 2026-12-09 02:00:55.118180
++Fix line 55 -Wunused-variable warning: remove unused variable 'field_name' or cast '(void)field_name;'.
+
+# 2026-12-09 02:03:42.195071
++Fix line 111 -Wparentheses warning: wrap the comparison inside the '&' bitwise expression in parentheses.
+
+# 2026-12-09 02:03:42.195442
++Fix line 111 -Wparentheses warning: wrap the comparison inside the '&' bitwise expression in parentheses.
+
+# 2026-12-09 02:09:11.995613
++Fix line 304 -Wformat warning: the first format argument (argument 3) is 'int' (use %d) and the second format argument (argument 4) is 'long int' (use %ld).
+
+# 2026-12-09 02:09:11.995806
++Fix line 304 -Wformat warning: the first format argument (argument 3) is 'int' (use %d) and the second format argument (argument 4) is 'long int' (use %ld).
+
+# 2026-12-09 02:21:15.029656
++Fix two -Wformat-truncation warnings: 1) Line 192: increase 'export_time' char array size to 32 bytes and pass 'sizeof(export_time)' to snprintf. 2) Line 400: increase the target char buffer size passed to snprintf (e.g. to 128 bytes) and pass sizeof(buf) so it never truncates.
+
+# 2026-12-09 02:21:15.030003
++Fix two -Wformat-truncation warnings: 1) Line 192: increase 'export_time' char array size to 32 bytes and pass 'sizeof(export_time)' to snprintf. 2) Line 400: increase the target char buffer size passed to snprintf (e.g. to 128 bytes) and pass sizeof(buf) so it never truncates.
+
+# 2026-12-09 02:38:40.819937
++CRITICAL: Do NOT modify or split any PROGMEM HTML strings! Fix ONLY two small warnings: 1) Line 90 -Wformat-truncation: increase the destination char buffer size used in snprintf (e.g. from 90 to 160 bytes) and pass sizeof(buf). 2) Line 201 -Wunused-variable: remove unused variable 'temp_var' or cast '(void)temp_var;'.
+
+# 2026-12-09 02:38:40.820491
++CRITICAL: Do NOT modify or split any PROGMEM HTML strings! Fix ONLY two small warnings: 1) Line 90 -Wformat-truncation: increase the destination char buffer size used in snprintf (e.g. from 90 to 160 bytes) and pass sizeof(buf). 2) Line 201 -Wunused-variable: remove unused variable 'temp_var' or cast '(void)temp_var;'.
+
+# 2026-12-09 03:07:41.700919
++Fix remaining -Wformat and -Wformat-overflow warnings in src/timeseries.cpp:
++1) Lines 63 and 99: replace 'sprintf' with 'snprintf' using sizeof(dest_buf) and enlarge the destination char buffers to 64 bytes.
++2) Lines 82, 127, 209, 325: cast all time_t / long long arguments to (long long) and use %lld instead of %ld.
++3) Line 244: cast argument 9 to (long) and use %ld instead of %d.
++4) Line 445: cast pointer arguments 3 and 4 to (void*) and use %p instead of %x.
+
+# 2026-12-09 03:07:41.701105
++Fix remaining -Wformat and -Wformat-overflow warnings in src/timeseries.cpp:
++1) Lines 63 and 99: replace 'sprintf' with 'snprintf' using sizeof(dest_buf) and enlarge the destination char buffers to 64 bytes.
++2) Lines 82, 127, 209, 325: cast all time_t / long long arguments to (long long) and use %lld instead of %ld.
++3) Line 244: cast argument 9 to (long) and use %ld instead of %d.
++4) Line 445: cast pointer arguments 3 and 4 to (void*) and use %p instead of %x.
+
+# 2026-12-09 03:22:41.405427
++Fix warnings in src/variables.cpp:
++1) Line 307: remove or '(void)period_start;' unused variable 'period_start'.
++2) Around lines 462-514 (-Wmaybe-uninitialized on struct 'oper_st oper'): zero-initialize 'oper_st oper = {};' (or memset(&oper, 0, sizeof(oper))) when declared.
+
+# 2026-12-09 03:22:41.405832
++Fix warnings in src/variables.cpp:
++1) Line 307: remove or '(void)period_start;' unused variable 'period_start'.
++2) Around lines 462-514 (-Wmaybe-uninitialized on struct 'oper_st oper'): zero-initialize 'oper_st oper = {};' (or memset(&oper, 0, sizeof(oper))) when declared.
+
+# 2026-12-09 03:34:15.509912
++Fix warnings in src/web_handlers.cpp:
++1) Line 77: remove or '(void)channel_already_forced;' unused variable 'channel_already_forced'.
++2) Lines 114, 127, 309: cast all time_t format arguments to (long long) and use %lld instead of %d, %ld, or %lu.
+
+# 2026-12-09 03:34:15.510250
++Fix warnings in src/web_handlers.cpp:
++1) Line 77: remove or '(void)channel_already_forced;' unused variable 'channel_already_forced'.
++2) Lines 114, 127, 309: cast all time_t format arguments to (long long) and use %lld instead of %d, %ld, or %lu.
+
+# 2026-12-09 03:44:43.418325
++CRITICAL: Do NOT modify or split any PROGMEM HTML/JS strings! Fix ONLY these warnings in src/main.cpp:
++1) Line 344 -Wformat-overflow: enlarge the destination char buffer for snprintf (e.g. to 64 bytes) and pass sizeof(buf) so 'Z (' cannot overflow.
++2) Lines 814, 842, 1066, 1101, 1106, 1136, 1769, 2727: cast all time_t format arguments to (long long) and use %lld instead of %lu or %ld.
++3) Lines 2131 and 2133: cast uint32_t arguments (rtc_crash_reason, rtc_crash_pc) to (unsigned int) for %d and %X.
++4) Lines 1493 and 1831: remove or '(void)var;' unused variables 'json_ch_profiles' and 'create_wifi_ap'.
+
+# 2026-12-09 03:44:43.418582
++CRITICAL: Do NOT modify or split any PROGMEM HTML/JS strings! Fix ONLY these warnings in src/main.cpp:
++1) Line 344 -Wformat-overflow: enlarge the destination char buffer for snprintf (e.g. to 64 bytes) and pass sizeof(buf) so 'Z (' cannot overflow.
++2) Lines 814, 842, 1066, 1101, 1106, 1136, 1769, 2727: cast all time_t format arguments to (long long) and use %lld instead of %lu or %ld.
++3) Lines 2131 and 2133: cast uint32_t arguments (rtc_crash_reason, rtc_crash_pc) to (unsigned int) for %d and %X.
++4) Lines 1493 and 1831: remove or '(void)var;' unused variables 'json_ch_profiles' and 'create_wifi_ap'.

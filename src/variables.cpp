@@ -304,7 +304,7 @@ long channel_history_cumulative_minutes(int channel_idx, int periods)
   // u32_t util_history_pros_cum;
   u32_t history_cum_secs;
   // u32_t period_time_ts;
-  time_t period_start = 0, period_end;
+  time_t period_end;
   u32_t periods_from_current;
 
   // ch_counters.update_utilization(channel_idx);

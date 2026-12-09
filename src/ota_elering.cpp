@@ -41,7 +41,7 @@ bool get_price_data_elering(char *country_code)
   Serial.printf("get_price_data_elering \n");
 
   WiFiClientSecure client_https;
-  char url[120];
+  char url[160];
   Serial.printf("Elering country code: %s\n", country_code);
   time_t history_wanted_min_ts, future_wanted_max_ts; // we do not need prices out of this range
 
@@ -51,8 +51,8 @@ bool get_price_data_elering(char *country_code)
   String ts_string, val_string;
   time_t ts;
   float price;
-  char query_period_start_str[160];
-  char query_period_end_str[160];
+  char query_period_start_str[60];
+  char query_period_end_str[60];
   int price_rows = 0;
   time_t ts_min = 4102444800;
   time_t ts_max = 0; // in the future

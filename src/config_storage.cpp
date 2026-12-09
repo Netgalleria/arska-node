@@ -392,12 +392,12 @@ void onWebSettingsGet(AsyncWebServerRequest *request)
   }
   else
   {
-    char Content_Disposition[70];
+    char Content_Disposition[128];
     char export_time[64];
 
     ajson_str_to_mem(doc, (char *)"export_time", export_time, sizeof(export_time));
 
-    snprintf(Content_Disposition, 70, "attachment; filename=\"arska-config-%s.json\"", export_time);
+    snprintf(Content_Disposition,sizeof(Content_Disposition), "attachment; filename=\"arska-config-%s.json\"", export_time);
     // AsyncWebServerResponse *response = request->beginResponse(200, "application/json", output); //text
     AsyncWebServerResponse *response = request->beginResponse(200, "application/octet-stream", output); // file
     response->addHeader("Content-Disposition", Content_Disposition);

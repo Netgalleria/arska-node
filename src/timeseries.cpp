@@ -59,7 +59,7 @@ bool timeSeries::save_to_cache(time_t expires) // save to nvs,true if successful
   store.expires = expires;
   nvs_handle_t my_handle;
   esp_err_t err;
-  char key[64];
+  char key[10];
   snprintf(key, sizeof(key), "TS%du", (int)id_);
 
   // Open
@@ -95,7 +95,7 @@ bool timeSeries::save_to_cache(time_t expires) // save to nvs,true if successful
 bool timeSeries::read_from_cache(time_t expire_not_before) //  https://github.com/espressif/esp-idf/blob/b4268c874a4cf8fcf7c0c4153cffb76ad2ddda4e/examples/storage/nvs_rw_blob/main/nvs_blob_example_main.c
 {
   nvs_handle_t my_handle;
-  char key[64];
+  char key[10];
   snprintf(key, sizeof(key), "TS%du", (int)id_);
   esp_err_t err;
   // Open
@@ -241,7 +241,7 @@ int32_t timeSeries::sum()
 
 void timeSeries::debug_print(time_t start_ts, time_t end_ts_incl, bool print_rows = true)
 {
-  Serial.printf("Debug print store.start %lld -> %lld, store.resolution_sec %ld, store.n: %d ,idx: %d - %d , init_value %d\n", (long long)start_ts, (long long)end_ts_incl, (long long)store.resolution_sec, (int)((end_ts_incl - start_ts) / store.resolution_sec + 1), store.min_value_idx, store.max_value_idx, init_value_);
+  Serial.printf("Debug print store.start %lld -> %lld, store.resolution_sec %lld, store.n: %d ,idx: %d - %d , init_value %ld\n", (long long)start_ts, (long long)end_ts_incl, (long long)store.resolution_sec, (int)((end_ts_incl - start_ts) / store.resolution_sec + 1), store.min_value_idx, store.max_value_idx, init_value_);
 
   yield();
   if (print_rows)
@@ -322,7 +322,7 @@ int timeSeries::get_period_rank(const int id, time_t period_ts, time_t start_ts,
   int start_idx = max(0, get_idx(start_ts));
   int end_idx = min(get_idx(end_ts_incl), store.n - 1); // 12.4.25 -1 added
   int this_period_idx = get_idx(period_ts);
-  Serial.printf("get_period_rank (id:%d) period_ts %lld, start_idx %d, this_period_idx %d, end_idx %d,start_ts %lld,  end_ts_incl %lld, 15-mins %ld\n", id, (long long)period_ts, start_idx, this_period_idx, end_idx, (long long)start_ts, (long long)end_ts_incl, (get_netting_period_start_time(end_ts_incl) - get_netting_period_start_time(start_ts)) / 900 + 1);
+  Serial.printf("get_period_rank (id:%d) period_ts %lld, start_idx %d, this_period_idx %d, end_idx %d,start_ts %lld,  end_ts_incl %lld, 15-mins %lld\n", id, (long long)period_ts, start_idx, this_period_idx, end_idx, (long long)start_ts, (long long)end_ts_incl, (get_netting_period_start_time(end_ts_incl) - get_netting_period_start_time(start_ts)) / 900 + 1);
 
   if (start_idx <= this_period_idx && this_period_idx <= end_idx)
   {
