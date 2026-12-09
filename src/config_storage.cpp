@@ -158,62 +158,6 @@ void reset_config()
   Serial.println(F("Finishing reset_config"));
 }
 
-bool save_config_to_nvs()
-{
-  DynamicJsonDocument doc(16384);
-  
-  // Create settings document with password included and for NVS format (no runtime status fields)
-  create_settings_doc(doc, true, true);
-  
-  // Serialize to buffer
-  size_t len = measureJson(doc);
-  char* buf = (char*)malloc(len + 1);
-  if (!buf) {
-    return false;
-  }
-  
-  serializeJson(doc, buf, len + 1);
-  
-  Preferences prefs;
-  prefs.begin("arska", false); // readOnly=false
-  bool result = prefs.putBytes("cfg_json", (uint8_t*)buf, len) == len;
-  prefs.end();
-  
-  free(buf);
-  return result;
-}
-
-bool load_config_from_nvs()
-{
-  Preferences prefs;
-  prefs.begin("arska", true); // readOnly=true
-  
-  size_t len = prefs.getBytesLength("cfg_json");
-  if (len == 0) {
-    prefs.end();
-    return false;
-  }
-  
-  uint8_t* buf = new uint8_t[len];
-  if (!buf) {
-    prefs.end();
-    return false;
-  }
-  
-  prefs.getBytes("cfg_json", buf, len);
-  prefs.end();
-  
-  DynamicJsonDocument doc(16384);
-  DeserializationError error = deserializeJson(doc, (const char*)buf, len);
-  delete[] buf;
-  
-  if (error) {
-    return false;
-  }
-  
-  bool result = store_settings_from_json_doc_dyn(doc);
-  return result;
-}
 
 /**
  * @brief Copies string value from a json node to a char buffer.
