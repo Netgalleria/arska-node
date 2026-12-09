@@ -443,7 +443,6 @@ timeSeries *prices_tmp;
 void swap_price_timeseries()
 {
   Serial.printf(PSTR("DEBUG Swapping price series %p with incoming series %p\n"), (void*)prices, (void*)prices_in);
-}
   prices_tmp = prices_in;
   prices_in = prices;
   prices = prices_tmp;
