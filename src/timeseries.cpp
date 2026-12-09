@@ -59,8 +59,8 @@ bool timeSeries::save_to_cache(time_t expires) // save to nvs,true if successful
   store.expires = expires;
   nvs_handle_t my_handle;
   esp_err_t err;
-  char key[6];
-  sprintf(key, "TS%du", (int)id_);
+  char key[64];
+  snprintf(key, sizeof(key), "TS%du", (int)id_);
 
   // Open
   err = nvs_open(STORAGE_NAMESPACE, NVS_READWRITE, &my_handle);
@@ -79,7 +79,7 @@ bool timeSeries::save_to_cache(time_t expires) // save to nvs,true if successful
   // Close
 
   nvs_close(my_handle);
-  Serial.printf("save_to_cache, wrote time series %d, %ld - %ld,  expiration %lld, size %zu\n", (int)id_, (long long)start(), (long long)end(), (long long)expires, sizeof(store));
+  Serial.printf("save_to_cache, wrote time series %d, %lld - %lld,  expiration %lld, size %zu\n", (int)id_, (long long)start(), (long long)end(), (long long)expires, sizeof(store));
   //  if (id_==0) Serial.printf("save_to_cache, got time series %d, expiration %lu,  store.min_value_idx %d, store.max_value_idx %d\n", (int)id_, store.expires, store.min_value_idx, store.max_value_idx);
 
   return true;
@@ -95,8 +95,8 @@ bool timeSeries::save_to_cache(time_t expires) // save to nvs,true if successful
 bool timeSeries::read_from_cache(time_t expire_not_before) //  https://github.com/espressif/esp-idf/blob/b4268c874a4cf8fcf7c0c4153cffb76ad2ddda4e/examples/storage/nvs_rw_blob/main/nvs_blob_example_main.c
 {
   nvs_handle_t my_handle;
-  char key[6];
-  sprintf(key, "TS%du", (int)id_);
+  char key[64];
+  snprintf(key, sizeof(key), "TS%du", (int)id_);
   esp_err_t err;
   // Open
   err = nvs_open(STORAGE_NAMESPACE, NVS_READWRITE, &my_handle);
@@ -124,7 +124,7 @@ bool timeSeries::read_from_cache(time_t expire_not_before) //  https://github.co
   }
   // Close
   nvs_close(my_handle);
-  Serial.printf("read_from_cache, read time series %d, %ld - %ld,  expiration %lld, size: %zu\n", (int)id_, (long long)start(), (long long)end(), (long long)store.expires, required_size);
+  Serial.printf("read_from_cache, read time series %d, %lld - %lld,  expiration %lld, size: %zu\n", (int)id_, (long long)start(), (long long)end(), (long long)store.expires, required_size);
   return (store.expires > expire_not_before); // check expiration
 };
 
@@ -206,7 +206,7 @@ T timeSeries::avg(time_t start_ts, time_t end_ts_incl)
 void timeSeries::stats(time_t ts, time_t start_ts, time_t end_ts_incl, T *avg_, T *differs_avg, long *ratio_avg)
 {
   yield();
-  Serial.printf("stats ts %lld, start_ts %lld, end_ts_incl %lld, 15-mins %ld \n", (long long)ts, (long long)start_ts, (long long)end_ts_incl, (get_netting_period_start_time(end_ts_incl) - get_netting_period_start_time(start_ts)) / 900 + 1);
+  Serial.printf("stats ts %lld, start_ts %lld, end_ts_incl %lld, 15-mins %ld \n", (long long)ts, (long long)start_ts, (long long)end_ts_incl, (long)(get_netting_period_start_time(end_ts_incl) - get_netting_period_start_time(start_ts)) / 900 + 1);
   *avg_ = avg(start_ts, end_ts_incl);
   *differs_avg = get(ts) - *avg_;
   T suma = sum(start_ts, end_ts_incl);
@@ -241,7 +241,7 @@ int32_t timeSeries::sum()
 
 void timeSeries::debug_print(time_t start_ts, time_t end_ts_incl, bool print_rows = true)
 {
-  Serial.printf("Debug print store.start %lld -> %lld, store.resolution_sec %d, store.n: %d ,idx: %d - %d , init_value %d\n", (long long)start_ts, (long long)end_ts_incl, store.resolution_sec, (int)((end_ts_incl - start_ts) / store.resolution_sec + 1), store.min_value_idx, store.max_value_idx, init_value_);
+  Serial.printf("Debug print store.start %lld -> %lld, store.resolution_sec %ld, store.n: %d ,idx: %d - %d , init_value %d\n", (long long)start_ts, (long long)end_ts_incl, (long long)store.resolution_sec, (int)((end_ts_incl - start_ts) / store.resolution_sec + 1), store.min_value_idx, store.max_value_idx, init_value_);
 
   yield();
   if (print_rows)
@@ -442,7 +442,8 @@ timeSeries *prices_tmp;
 // Swap when new price info succesfully received
 void swap_price_timeseries()
 {
-  Serial.printf(PSTR("DEBUG Swapping price series 0x%08x with incoming series 0x%08x\n"), prices, prices_in);
+  Serial.printf(PSTR("DEBUG Swapping price series %p with incoming series %p\n"), (void*)prices, (void*)prices_in);
+}
   prices_tmp = prices_in;
   prices_in = prices;
   prices = prices_tmp;
