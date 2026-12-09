@@ -456,6 +456,6 @@ void swap_price_timeseries()
  */
 time_t get_netting_period_start_time(time_t ts)
 {
-  return (long)(ts / (NETTING_PERIOD_SEC)) * (NETTING_PERIOD_SEC);
+  return (long)((ts / NETTING_PERIOD_SEC) * NETTING_PERIOD_SEC);
 }
 
