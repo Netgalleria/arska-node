@@ -74,7 +74,6 @@ void onScheduleUpdatePost(AsyncWebServerRequest *request, uint8_t *data, size_t 
 {
   int channel_idx;
   bool force_state_changes = false;
-  bool channel_already_forced;
   long force_state_minutes;
   time_t force_state_from_ts = 0;
   time_t force_state_until_ts;
