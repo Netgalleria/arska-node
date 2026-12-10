@@ -526,6 +526,7 @@ bool save_config_to_nvs()
   Preferences prefs;
   prefs.begin("arska", false); // readOnly=false
   bool result = prefs.putBytes("cfg_json", (uint8_t*)buf, len) == len;
+  Serial.printf("NVS WRITE: %u / %u\n", (unsigned)written, (unsigned)len);
   prefs.end();
   
   free(buf);
@@ -538,6 +539,7 @@ bool load_config_from_nvs()
   prefs.begin("arska", true); // readOnly=true
   
   size_t len = prefs.getBytesLength("cfg_json");
+  Serial.printf("NVS READ len: %u\n", (unsigned)len);
   if (len == 0) {
     prefs.end();
     return false;
