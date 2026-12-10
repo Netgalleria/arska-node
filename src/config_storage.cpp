@@ -563,10 +563,12 @@ bool load_config_from_nvs()
   delete[] buf;
   
   if (error) {
+    Serial.print(F("Config deserializeJson() failed: "));
+    Serial.println(error.f_str());
     return false;
   }
   
-    bool result = store_settings_from_json_doc_dyn(doc);
+  bool result = store_settings_from_json_doc_dyn(doc);
   return result;
   }
   /**
