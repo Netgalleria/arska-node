@@ -519,7 +519,9 @@ bool save_config_to_nvs()
   serializeJson(doc, buf, len + 1);
 
   //TEMP DEBUG
-  Serial.println(buf);
+  Serial.write(buf, len);
+  Serial.println();
+
   
   Preferences prefs;
   prefs.begin("arska", false); // readOnly=false
@@ -550,8 +552,8 @@ bool load_config_from_nvs()
   prefs.getBytes("cfg_json", buf, len);
   prefs.end();
 
-    //TEMP DEBUG
-  Serial.println(buf);
+  Serial.write(buf, len);
+  Serial.println();
   
   DynamicJsonDocument doc(16384);
   DeserializationError error = deserializeJson(doc, (const char*)buf, len);
