@@ -314,13 +314,11 @@ void flash_update_ended()
   Serial.println("flash_update_ended:HTTP update process finished");
   // set phase to enable fs version check after next boot
   s.ota_update_phase = OTA_PHASE_FWUPDATED_CHECKFS;
-  writeToEEPROM();
+  save_config();
   delay(1000);
   todo_in_loop_restart = true;
 }
 
-// declare
-bool create_shadow_settings();
 
 /**
  * @brief Download and update flash(program), restarts the device if successful
@@ -336,8 +334,7 @@ t_httpUpdate_return update_program()
     Serial.println(F("No need for firmware update."));
     return HTTP_UPDATE_NO_UPDATES;
   }
-  // create shadow settings file
-  create_shadow_settings();
+ 
 
   WiFiClientSecure client_https;
   Serial.println("update_program");
@@ -371,7 +368,7 @@ void fs_update_ended()
   Serial.println("CALLBACK:  FS HTTP update process finished");
   // set phase to none/finished
   s.ota_update_phase = OTA_PHASE_NONE;
-  writeToEEPROM();
+  save_config();
 }
 
 /**
@@ -555,7 +552,6 @@ void handleFirmwareUpdate(AsyncWebServerRequest *request, const String &filename
 
       WiFi.disconnect();
       log_msg(MSG_TYPE_FATAL, "Restarting after firmware update.", true);
-      create_shadow_settings();
       prices->clear_store(true);
       delay(2000);
       ESP.restart();

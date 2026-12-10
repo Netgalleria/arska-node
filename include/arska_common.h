@@ -206,7 +206,6 @@ uint8_t wg_status = REMOTE_STATUS_UNDEFINED;
 #include <Update.h>
 #include "esp_idf_version.h"
 
-#define EEPROM_CHECK_VALUE 10114 //!< increment this is data structure changes
 #define eepromaddr 0
 #define MAX_DS18B20_SENSORS 3         //!< max number of sensors
 #define SENSOR_VALUE_EXPIRE_TIME 1200 //!< if new value cannot read in this time (seconds), sensor value is set to 0
@@ -357,7 +356,6 @@ extern const char *timezone_info_cet;
 extern const char *default_http_password;
 extern const char *filename_config_in;
 extern const char *template_filename;
-extern const char *shadow_settings_filename;
 
 extern const char *ntp_server_1;
 extern const char *ntp_server_2;
@@ -740,7 +738,6 @@ typedef struct
 // Setting stucture, stored in non-volatile memory
 typedef struct
 {
-  int check_value;                       //!< version number of memory struct, if equals one in the eeprom, stored data can be directly used
   char wifi_ssid[MAX_ID_STR_LENGTH];     //!< WiFi SSID
   char wifi_password[MAX_ID_STR_LENGTH]; //!< WiFi password
   char http_username[MAX_ID_STR_LENGTH];
@@ -1163,7 +1160,7 @@ extern bool todo_in_loop_restart;
 extern bool todo_in_loop_update_firmware_partition;
 extern bool todo_in_loop_get_releases;
 
-void writeToEEPROM();
+void save_config();
 void io_tasks(uint8_t state = STATE_NA);
 bool get_backup_country_code(const char *entsoe_country_code, char *backup_country_code);
 bool get_entsoe_country_code(const char *backup_country_code, char *entsoe_country_code);
@@ -1182,6 +1179,7 @@ extern bool todo_in_loop_reapply_relay_states;
 int get_hw_template_idx(int id);
 #ifdef SENSOR_DS18B20_ENABLED
 bool scan_sensors();
+#endif
 
 // Added for variables.cpp & hw_io.cpp split
 extern struct tm tm_struct_l;
@@ -1219,7 +1217,6 @@ extern wifi_st wifis[WIFI_LIST_COUNT];
 void ch_prio_sort();
 
 
-#endif
 
 // --- Shared globals & declarations (batch 10: Web Handlers) ---
 extern AsyncCallbackJsonWebHandler *ActionsPostHandler;
@@ -1240,7 +1237,7 @@ extern time_t production_meter_read_last_ts;
 extern time_t next_process_ts;
 
 void reset_config();
-bool store_settings_from_json_doc_dyn(DynamicJsonDocument doc);
+bool store_settings_from_json_doc_dyn(DynamicJsonDocument &doc, bool is_nvs_load = false);
 int32_t ajson_int_get(JsonVariant parent_node, char *doc_key, int32_t default_val = INT32_MIN);
 bool ajson_bool_get(JsonVariant parent_node, char *doc_key, bool default_val);
 int get_channel_active_rule_idx(int channel_idx);

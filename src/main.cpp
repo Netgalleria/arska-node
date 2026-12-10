@@ -13,7 +13,6 @@ const char *timezone_info_cet PROGMEM = "CET-1CEST,M3.5.0/02,M10.5.0/03";
 const char *default_http_password PROGMEM = "arska";
 const char *filename_config_in = "/cache/config_in.json";
 const char *template_filename PROGMEM = "/data/templates.json";
-const char *shadow_settings_filename PROGMEM = "/shadow_settings.json";
 const char *ntp_server_1 PROGMEM = "europe.pool.ntp.org";
 const char *ntp_server_2 PROGMEM = "time.google.com";
 const char *ntp_server_3 PROGMEM = "time.windows.com";
@@ -84,6 +83,7 @@ int64_t getTimestamp(int year, int mon, int mday, int hour, int min, int sec)
   return sec + 60 * (min + 60 * (hour + 24 * days_since_1970));
 }
 
+/*
 // *** Application Logic Core Functions
 // * Variables calculations
 void calculate_forecast_variables();
@@ -133,11 +133,7 @@ bool read_inverter_fronius_data(long int &total_energy, long int &current_power)
 bool read_inverter_sma_data(long int &total_energy, long int &current_power);
 #endif
 
-#ifdef SENSOR_DS18B20_ENABLED
-void print_onewire_address(DeviceAddress deviceAddress);
-bool read_ds18b20_sensors();
-bool scan_sensors();
-#endif
+
 
 #ifdef METER_HAN_ENABLED
 bool parse_han_message();
@@ -166,27 +162,16 @@ IPAddress ajson_ip_get(JsonVariant parent_node, char *doc_key, IPAddress default
 time_t ElementToUTCts(String elem);
 String getElementValue(String outerXML);
 
-#ifdef INFLUX_REPORT_ENABLED
-// * Write to external destinations, Influx
-bool update_prices_to_influx();
-void add_period_variables_to_influx_buffer(time_t ts_report);
-bool write_buffer_to_influx();
-bool write_point_buffer_influx(InfluxDBClient *ifclient, Point *point_buffer);
-#endif
 
-#ifdef BATTERY_ENABLED
-bool ch_is_profile_based(int channel_idx);
-int8_t ch_consuming_profile(uint8_t profile);
-#endif
+
 
 // * Config store/read, Backup, restore
-void readFromEEPROM();
-void writeToEEPROM();
+void load_config();
+void save_config();
 void reset_config();
 void create_settings_doc(DynamicJsonDocument &doc, bool include_password);
-bool create_shadow_settings();
 bool read_shadow_settings();
-bool store_settings_from_json_doc_dyn(DynamicJsonDocument doc);
+bool store_settings_from_json_doc_dyn(DynamicJsonDocument &doc, bool is_nvs_load = false);
 
 // * Update Firmware, filesystem
 void flash_update_ended();
@@ -213,20 +198,6 @@ void io_tasks(uint8_t state);
 // void log_msg(uint8_t type, const char *msg, bool write_to_file);
 void log_msg(uint8_t type, const char *msg, bool write_to_file, bool update_last_msg);
 
-// * Web interface, get
-void onWebApplicationGet(AsyncWebServerRequest *request);
-void onWebPricesGet(AsyncWebServerRequest *request);
-void onWebSeriesGet(AsyncWebServerRequest *request);
-void onWebSettingsGet(AsyncWebServerRequest *request);
-void onWebStatusGet(AsyncWebServerRequest *request);
-void onWebUpdateGet(AsyncWebServerRequest *request);
-void onWebUploadConfigPost(AsyncWebServerRequest *request, uint8_t *data, size_t len, size_t index, size_t total);
-void onWebWifisGet(AsyncWebServerRequest *request);
-
-// * Web interface, post
-void onWebSettingsPost(AsyncWebServerRequest *request, uint8_t *data, size_t len, size_t index, size_t total);
-void onWebUpdatePost(AsyncWebServerRequest *request);
-void onScheduleUpdatePost(AsyncWebServerRequest *request, uint8_t *data, size_t len, size_t index, size_t total);
 
 // * Utility
 long round_divide(long lval, long divider);
@@ -242,8 +213,49 @@ bool test_host(IPAddress hostip, uint8_t);
 //* System main functions, naming from Arduino platform
 void setup();
 void loop();
-
+*/
 // String read_chunked_line(WiFiClientSecure &client, String stop_tag);
+
+void load_config();
+void save_config();
+
+
+#ifdef BATTERY_ENABLED
+bool ch_is_profile_based(int channel_idx);
+int8_t ch_consuming_profile(uint8_t profile);
+#endif
+
+#ifdef SENSOR_DS18B20_ENABLED
+void print_onewire_address(DeviceAddress deviceAddress);
+bool read_ds18b20_sensors();
+bool scan_sensors();
+#endif
+
+#ifdef INFLUX_REPORT_ENABLED
+// * Write to external destinations, Influx
+bool update_prices_to_influx();
+void add_period_variables_to_influx_buffer(time_t ts_report);
+bool write_buffer_to_influx();
+bool write_point_buffer_influx(InfluxDBClient *ifclient, Point *point_buffer);
+#endif
+
+
+
+// * Web interface, get
+void onWebApplicationGet(AsyncWebServerRequest *request);
+void onWebPricesGet(AsyncWebServerRequest *request);
+void onWebSeriesGet(AsyncWebServerRequest *request);
+void onWebSettingsGet(AsyncWebServerRequest *request);
+void onWebStatusGet(AsyncWebServerRequest *request);
+void onWebUpdateGet(AsyncWebServerRequest *request);
+void onWebUploadConfigPost(AsyncWebServerRequest *request, uint8_t *data, size_t len, size_t index, size_t total);
+void onWebWifisGet(AsyncWebServerRequest *request);
+
+// * Web interface, post
+void onWebSettingsPost(AsyncWebServerRequest *request, uint8_t *data, size_t len, size_t index, size_t total);
+void onWebUpdatePost(AsyncWebServerRequest *request);
+void onScheduleUpdatePost(AsyncWebServerRequest *request, uint8_t *data, size_t len, size_t index, size_t total);
+
 
 IPAddress IP_UNDEFINED(0, 0, 0, 0);
 
@@ -2019,7 +2031,7 @@ void read_wifisettings(unsigned long timeoutMillis)
               log_msg(MSG_TYPE_ERROR, error_msg_buf, true, false);
               log_msg(MSG_TYPE_ERROR, inputLine.c_str(), true, false);
 
-              writeToEEPROM();
+              save_config();
               delay(2000);
               ESP.restart();
             }
@@ -2160,7 +2172,7 @@ void setup()
 
   todo_in_loop_update_firmware_partition = fs_mounted ? !(check_filesystem_version()) : true;
 
-  readFromEEPROM();
+  load_config();
 
 #ifdef SERIAL_CONSOLE_CONFIG
   Serial.printf(PSTR("/WIFI/%s/%s/\n"), s.wifi_ssid, s.wifi_password);
@@ -2233,15 +2245,6 @@ void setup()
 
   io_tasks();
 
-  if (s.check_value != EEPROM_CHECK_VALUE) // setup not initiated
-  {
-    Serial.printf(PSTR("Memory structure changed. Resetting settings. Current check value %d, new %d\n "), s.check_value, (int)EEPROM_CHECK_VALUE);
-    reset_config(); // assume check value -1 on first run after eeprom init
-    config_resetted = true;
-    read_shadow_settings(); // try to get save settings from shadow settings file
-  }
-  else
-    Serial.printf(PSTR("Current check value %d match with firmware check value.\n "), s.check_value);
 
 #ifdef HW_SHIFTREG_ENABLED
   // shift register setup
@@ -2516,7 +2519,7 @@ void loop()
   if (todo_in_loop_write_to_eeprom)
   {
     todo_in_loop_write_to_eeprom = false;
-    writeToEEPROM();
+    save_config();
   }
 
   if (todo_in_loop_restart)
@@ -2524,7 +2527,7 @@ void loop()
     led_set_color_rgb(0, 0, 0);
     WiFi.disconnect();
     log_msg(MSG_TYPE_FATAL, "Restarting due to user activity (settings/cmd).", true);
-    writeToEEPROM();
+    save_config();
     delay(2000);
     ESP.restart();
   }
@@ -2552,7 +2555,7 @@ void loop()
   {
     todo_in_loop_scan_sensors = false;
     if (scan_sensors())
-      writeToEEPROM();
+      save_config();
   }
 #endif
 

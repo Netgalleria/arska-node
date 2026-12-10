@@ -118,7 +118,7 @@ void check_reset_button()
       led_set_color_rgb(255, 0, 0);
       reset_config();
       log_msg(MSG_TYPE_FATAL, "Resetting config due to user activity (settings/cmd/button).", true);
-      writeToEEPROM();
+      save_config();
       led_set_color_rgb(0, 0, 0);
       ESP.restart();
     }

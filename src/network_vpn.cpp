@@ -49,7 +49,7 @@ void process_settings_serial()
           else if (wifi_idx == -1) // no wifi selected, WIFI_OPTION_NOWIFI_SERIAL must be 1
           {
             s.wifi_ssid[0] = 0;
-            writeToEEPROM();
+            save_config();
             log_msg(MSG_TYPE_FATAL, "Continue with disabled WiFI.", true);
             serial_command_state = SERIAL_COMMAND_STATE_NOPROCESS;
           }
@@ -71,7 +71,7 @@ void process_settings_serial()
         Serial.println();
         if (Serial)
           Serial.flush();
-        writeToEEPROM();
+        save_config();
         log_msg(MSG_TYPE_FATAL, "Restarting with the new WiFI settings.", true);
 
         delay(2000);
@@ -163,15 +163,29 @@ bool set_netting_source()
  * @brief Reads settings from eeprom to s and s_influx data structures
  *
  */
-void readFromEEPROM()
+void load_config()
 {
   reset_config(); // Initialize defaults and check_value
-  s.check_value = EEPROM_CHECK_VALUE;
 
   if (!load_config_from_nvs())
   {
-    // NVS is empty (first boot), save default config
-    writeToEEPROM();
+    Preferences prefs;
+    bool has_key = false;
+    if (prefs.begin("arska", true))
+    {
+      has_key = prefs.isKey("cfg_json");
+      prefs.end();
+    }
+
+    if (!has_key)
+    {
+      Serial.println(F("[NVS] Empty NVS (first boot), saving default config"));
+      save_config();
+    }
+    else
+    {
+      Serial.println(F("[NVS] WARNING: Existing config failed to load, keeping defaults in RAM without overwriting NVS!"));
+    }
     return;
   }
 
@@ -193,7 +207,7 @@ void readFromEEPROM()
     Serial.printf(PSTR("Converting Elering country code %s -> "), &s.entsoe_area_code[8]);
     get_entsoe_country_code(&s.entsoe_area_code[8], s.entsoe_area_code);
     Serial.println(s.entsoe_area_code);
-    writeToEEPROM();
+    save_config();
   }
 
 #endif
@@ -207,12 +221,12 @@ void readFromEEPROM()
  * @brief Writes settings to eeprom
  *
  */
-void writeToEEPROM()
+void save_config()
 {
   set_netting_source();
   
   bool save_ok = save_config_to_nvs();
-  Serial.printf(PSTR("writeToEEPROM: Writing config to NVS. Result %s\n"), save_ok ? "OK" : "FAILED");
+  Serial.printf(PSTR("save_config: Writing config to NVS. Result %s\n"), save_ok ? "OK" : "FAILED");
 
   ch_prio_sort(); // experimental, keep sorted channel array up to date
 }
@@ -330,7 +344,7 @@ bool wg_handshake(bool force_reconnect)
       wg.end();
       s.wg_expires = 0;
       wg_status = REMOTE_STATUS_EXPIRED;
-      writeToEEPROM();
+      save_config();
     }
     return false;
   }

@@ -58,6 +58,7 @@ void onWebUploadConfigPost(AsyncWebServerRequest *request, uint8_t *data, size_t
         Serial.println("Partial setup, no reset.");
 
       store_settings_from_json_doc_dyn(doc);
+      save_config();
       todo_in_loop_restart = true; // restart
       request->send(200, "application/json", "{\"status\":\"ok\", \"refresh\" : 30}");
     }
@@ -151,7 +152,7 @@ void onScheduleUpdatePost(AsyncWebServerRequest *request, uint8_t *data, size_t 
     if (force_state_changes)
     {
       todo_in_loop_set_relays = true;
-      writeToEEPROM();
+      save_config();
     }
     request->send(200, "application/json", "{\"status\":\"ok\"}");
   }
@@ -218,7 +219,7 @@ AsyncCallbackJsonWebHandler *ActionsPostHandler = new AsyncCallbackJsonWebHandle
       reset_config();
       prices->clear_store(true);
       todo_in_loop_restart_local = true;
-      writeToEEPROM();
+      save_config();
     }
     if (doc["action"] == "scan_wifis")
     {
@@ -279,6 +280,7 @@ void onWebSettingsPost(AsyncWebServerRequest *request, uint8_t *data, size_t len
     }
 
     store_settings_from_json_doc_dyn(doc);
+    save_config();
 
     out_doc["rc"] = 0;
     out_doc["msg"] = "ok";

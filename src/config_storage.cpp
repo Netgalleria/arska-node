@@ -53,7 +53,7 @@ void reset_config()
   s.ota_update_phase = ota_update_phase;
 
   // memset(&s_influx, 0, sizeof(s_influx));
-  s.check_value = EEPROM_CHECK_VALUE;
+  
 
   strncpy(s.http_username, "admin", sizeof(s.http_username)); // admin id is fixed
 
@@ -193,8 +193,6 @@ void create_settings_doc(DynamicJsonDocument &doc, bool include_password, bool f
   snprintf(export_time, sizeof(export_time), "%04d-%02d-%02dT%02d:%02d:%02d", tm_struct.tm_year + 1900, tm_struct.tm_mon + 1, tm_struct.tm_mday, tm_struct.tm_hour, tm_struct.tm_min, tm_struct.tm_sec);
 
   doc["export_time"] = export_time;
-
-  doc["check_value"] = s.check_value;
 
   if (include_password)
   { // no wifi parameters
@@ -504,74 +502,100 @@ bool ajson_bool_get(JsonVariant parent_node, char *doc_key, bool default_val)
 
 bool save_config_to_nvs()
 {
-  DynamicJsonDocument doc(16384);
-  
-  // Create settings document with password included and for NVS format (no runtime status fields)
+  DynamicJsonDocument doc(CONFIG_JSON_SIZE_MAX);
   create_settings_doc(doc, true, true);
-  
-  // Serialize to buffer
-  size_t len = measureJson(doc);
-  char* buf = (char*)malloc(len + 1);
-  if (!buf) {
+
+  if (doc.overflowed())
+  {
+    Serial.println(F("[NVS] ERROR: Config JSON document overflowed!"));
     return false;
   }
-  
+
+  size_t len = measureJson(doc);
+  char *buf = (char *)malloc(len + 1);
+  if (!buf)
+  {
+    Serial.println(F("[NVS] ERROR: malloc failed during save"));
+    return false;
+  }
+
   serializeJson(doc, buf, len + 1);
 
-  //TEMP DEBUG
-  Serial.write(buf, len);
-  Serial.println();
-
-  
   Preferences prefs;
-  prefs.begin("arska", false); // readOnly=false
- 
-  size_t written = prefs.putBytes("cfg_json", (uint8_t*)buf, len);
-  Serial.printf("NVS WRITE: %u / %u\n", (unsigned)written, (unsigned)len);
+  if (!prefs.begin("arska", false))
+  {
+    Serial.println(F("[NVS] ERROR: prefs.begin(rw) failed"));
+    free(buf);
+    return false;
+  }
+
+  size_t written = prefs.putBytes("cfg_json", (const uint8_t *)buf, len);
   prefs.end();
-  
   free(buf);
-  return (written==len);
+
+  Serial.printf(PSTR("[NVS] Saved %u / %u bytes\n"), (unsigned)written, (unsigned)len);
+  return (written == len && len > 0);
 }
 
 bool load_config_from_nvs()
 {
   Preferences prefs;
-  prefs.begin("arska", true); // readOnly=true
-  
+  if (!prefs.begin("arska", true))
+  {
+    Serial.println(F("[NVS] ERROR: prefs.begin(ro) failed"));
+    return false;
+  }
+
+  if (!prefs.isKey("cfg_json"))
+  {
+    prefs.end();
+    Serial.println(F("[NVS] Key 'cfg_json' not found (empty NVS)"));
+    return false;
+  }
+
   size_t len = prefs.getBytesLength("cfg_json");
-  Serial.printf("NVS READ len: %u\n", (unsigned)len);
-  if (len == 0) {
+  if (len == 0)
+  {
     prefs.end();
+    Serial.println(F("[NVS] Key 'cfg_json' has 0 length"));
     return false;
   }
-  
-  uint8_t* buf = new uint8_t[len];
-  if (!buf) {
+
+  char *buf = (char *)malloc(len + 1);
+  if (!buf)
+  {
     prefs.end();
+    Serial.println(F("[NVS] ERROR: malloc failed during load"));
     return false;
   }
-  
-  prefs.getBytes("cfg_json", buf, len);
+
+  size_t read_len = prefs.getBytes("cfg_json", (uint8_t *)buf, len);
   prefs.end();
 
-  Serial.write(buf, len);
-  Serial.println();
-  
-  DynamicJsonDocument doc(16384);
-  DeserializationError error = deserializeJson(doc, (const char*)buf, len);
-  delete[] buf;
-  
-  if (error) {
-    Serial.print(F("Config deserializeJson() failed: "));
+  if (read_len != len)
+  {
+    free(buf);
+    Serial.printf(PSTR("[NVS] ERROR: Read mismatch (%u / %u)\n"), (unsigned)read_len, (unsigned)len);
+    return false;
+  }
+  buf[len] = '\0';
+
+  DynamicJsonDocument doc(CONFIG_JSON_SIZE_MAX);
+  DeserializationError error = deserializeJson(doc, (const char *)buf, len);
+  free(buf);
+
+  if (error)
+  {
+    Serial.print(F("[NVS] deserializeJson() failed: "));
     Serial.println(error.f_str());
     return false;
   }
-  
-  bool result = store_settings_from_json_doc_dyn(doc);
-  return result;
-  }
-  /**
+
+  Serial.printf(PSTR("[NVS] Loaded %u bytes OK\n"), (unsigned)len);
+  return store_settings_from_json_doc_dyn(doc, true);
+}
+
+/**
  * @brief Stores settings from a json document (from UI or restore upload)
  *
  * @param doc
@@ -579,7 +603,7 @@ bool load_config_from_nvs()
  * @return false
  */
 
-bool store_settings_from_json_doc_dyn(DynamicJsonDocument doc)
+bool store_settings_from_json_doc_dyn(DynamicJsonDocument &doc, bool is_nvs_load)
 {
   char http_password[MAX_ID_STR_LENGTH];
   char http_password2[MAX_ID_STR_LENGTH];
@@ -609,12 +633,16 @@ bool store_settings_from_json_doc_dyn(DynamicJsonDocument doc)
   s.baseload = ajson_int_get(doc, (char *)"baseload", s.baseload);
   s.pv_power = ajson_int_get(doc, (char *)"pv_power", s.pv_power);
 
-  if (ajson_str_to_mem(doc, (char *)"http_password", http_password, sizeof(http_password)))
+if (is_nvs_load)
+  {
+    ajson_str_to_mem(doc, (char *)"http_password", s.http_password, sizeof(s.http_password));
+  }
+  else if (ajson_str_to_mem(doc, (char *)"http_password", http_password, sizeof(http_password)))
   {
     if (ajson_str_to_mem(doc, (char *)"http_password2", http_password2, sizeof(http_password2)))
     {
       if ((strcmp(http_password, http_password2) == 0) && strlen(http_password) > 0 && strlen(http_password2) > 0)
-      { // equal
+      {
         strncpy(s.http_password, http_password, sizeof(s.http_password));
         Serial.println("Password changed");
       }
@@ -811,47 +839,7 @@ bool store_settings_from_json_doc_dyn(DynamicJsonDocument doc)
     channel_idx++;
     channel_idx_loop++;
   }
- // writeToEEPROM();
   return true;
 }
 
-// Write settings to a local file. Can be read after upgrade.
-bool create_shadow_settings()
-{
-  Serial.printf(PSTR("create_shadow_settings %s\n"), shadow_settings_filename);
-  DynamicJsonDocument doc(CONFIG_JSON_SIZE_MAX);
-  File settings_file = FILESYSTEM.open(shadow_settings_filename, "w"); // Open file for writing
-  create_settings_doc(doc, true);
-  serializeJson(doc, settings_file);
-  settings_file.close();
-  delay(2000);
-  return true;
-}
 
-bool read_shadow_settings()
-{
-  Serial.println("read_shadow_settings ");
-  // StaticJsonDocument<CONFIG_JSON_SIZE_MAX> doc; //
-  DynamicJsonDocument doc(CONFIG_JSON_SIZE_MAX);
-
-  if (!FILESYSTEM.exists(shadow_settings_filename))
-  {
-    Serial.println("Shadow settings file does not exist.");
-    return false;
-  }
-  File config_file = FILESYSTEM.open(shadow_settings_filename, "r");
-  DeserializationError error = deserializeJson(doc, config_file);
-  config_file.close();
-  if (error)
-  {
-    Serial.println("Cannot get settings from shadow file");
-    Serial.println(error.f_str());
-    return false;
-  }
-  else
-  {
-    store_settings_from_json_doc_dyn(doc);
-    Serial.println("Got settings from shadow file - dynamic");
-    return true;
-  }
-}
