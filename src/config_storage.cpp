@@ -807,7 +807,7 @@ bool store_settings_from_json_doc_dyn(DynamicJsonDocument doc)
     channel_idx++;
     channel_idx_loop++;
   }
-  writeToEEPROM();
+ // writeToEEPROM();
   return true;
 }
 
