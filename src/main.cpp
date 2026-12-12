@@ -1,4 +1,3 @@
-#include <esp_wifi.h>
 #include "arska_common.h"
 // --- Globals moved from arska_common.h ---
 const char *host_prices PROGMEM = "web-api.tp.entsoe.eu";
@@ -101,7 +100,6 @@ bool is_force_state_valid(int channel_idx);
 
 // * Relay handling
 void set_relays(bool grid_protection_delay_used);
-bool apply_relay_state(int channel_idx, bool init_relay);
 bool switch_http_relay(int channel_idx, bool up);
 bool is_local_relay(uint8_t type);
 bool is_wifi_relay(uint8_t type);
@@ -205,9 +203,7 @@ int get_hw_template_idx(int id);
 void ts_to_date_str(time_t *tsp, char *out_str);
 
 // wifi connectivity
-bool connect_wifi();
-void scan_and_store_wifis(bool print_out, bool store);
-void wifi_event_handler(WiFiEvent_t event);
+
 bool test_host(IPAddress hostip, uint8_t);
 
 //* System main functions, naming from Arduino platform
@@ -1782,167 +1778,7 @@ void set_timezone_ntp_settings(bool set_ntp)
   }
 }
 
-/**
- * @brief Reports (acts on) changing wifi states
- *
- * @param event
- */
-void wifi_event_handler(WiFiEvent_t event)
-{
-  switch (event)
-  {
-  case ARDUINO_EVENT_WIFI_STA_CONNECTED:
-    //  Serial.println(F("Connected to WiFi Network"));
-    break;
-  case ARDUINO_EVENT_WIFI_STA_GOT_IP:
-    wifi_sta_connected = true;
 
-    if (server_web_running)
-    {
-      Serial.println(F("Restarting web service"));
-      // restart to ensure clean state
-      server_web.end();
-      server_web.begin();
-    }
-
-    set_timezone_ntp_settings(true);
-    // Experimental
-#ifdef MDNS_ENABLED
-    if (s.mdns_active)
-      start_mdns_service();
-#endif
-
-    break;
-  case ARDUINO_EVENT_WIFI_STA_DISCONNECTED:
-    if (wifi_sta_connected)
-    {
-      wifi_sta_connection_ended_ms = millis();
-      wifi_sta_connected = false;
-    }
-
-    Serial.println(F("Disconnected from WiFi Network"));
-    break;
-  case ARDUINO_EVENT_WIFI_AP_START:
-    Serial.println(F("ESP soft AP started"));
-    break;
-  case ARDUINO_EVENT_WIFI_AP_STACONNECTED:
-    Serial.println(F("Station connected to ESP soft AP"));
-    break;
-  case ARDUINO_EVENT_WIFI_AP_STADISCONNECTED:
-    Serial.println(F("Station disconnected from ESP soft AP"));
-    break;
-  default:
-    break;
-  }
-}
-
-uint16_t wifi_connect_count = 0;
-
-bool connect_wifi()
-{
-
-  uint32_t connect_started;
-  wifi_connect_count++;
-  wifi_sta_connection_required = strlen(s.wifi_ssid) > 0; // empty SSID -> stay standalone
-                                                          /*
-                                                            if (wifi_sta_connection_ended_ms == 0)
-                                                            {
-                                                              wifi_sta_connection_ended_ms = millis();
-                                                            }
-                                                            */
-  wifi_connect_tried_last_ms = millis();
-
-  if (wifi_connect_count == 1)
-  { // one handle should be enough
-    WiFi.onEvent(wifi_event_handler);
-  }
-
-  if (wifi_sta_connection_required)
-  {
-    WiFi.mode(WIFI_STA);
-    WiFi.setHostname("arska");
-    Serial.printf(PSTR("Trying to connect wifi [%s] with password [%s]\n"), s.wifi_ssid, s.wifi_password);
-    WiFi.begin(s.wifi_ssid, s.wifi_password);
-    connect_started = millis();
-    while (WiFi.status() != WL_CONNECTED)
-    { // Wait for the Wi-Fi to connect
-      if (millis() - connect_started > 60000 || WiFi.status() == WL_NO_SSID_AVAIL)
-      {
-        Serial.println(F("WiFi Failed!"));
-        if (WiFi.status() == WL_NO_SSID_AVAIL)
-        {
-          Serial.printf(PSTR("Wifi %s does not exist.\n"), s.wifi_ssid);
-        }
-        delay(1000);
-        WiFi.disconnect();
-        delay(3000);
-        break;
-      }
-      io_tasks(STATE_CONNECTING_WIFI); // leds, reset
-      delay(500);
-    }
-  }
-  else
-  {
-    Serial.println(F("WiFi SSID undefined."));
-  }
-
-  if (WiFi.status() == WL_CONNECTED)
-  {
-    Serial.printf(PSTR("Connected to wifi [%s] with IP Address: %s, gateway: %s \n"), s.wifi_ssid, WiFi.localIP().toString().c_str(), WiFi.gatewayIP().toString().c_str());
-    wifi_sta_connected = true;
-    WiFi.setAutoReconnect(true);
-    WiFi.persistent(true);
-    // Now wifi is up, set wifi relays to default state
-    if (wifi_connect_count == 1)
-    {
-      for (int channel_idx = 0; channel_idx < CHANNEL_COUNT; channel_idx++)
-      {
-        if (is_wifi_relay(s.ch[channel_idx].type))
-        {
-          Serial.printf(PSTR("Reapply wifi relay state %d in init\n"), channel_idx);
-          ch_counters.update_times(channel_idx); // added for log init
-          apply_relay_state(channel_idx, true);
-        }
-      }
-    }
-    return true;
-  }
-
-  wifi_sta_connected = false;
-
-
-  // TODO: check also https://github.com/me-no-dev/ESPAsyncWebServer/blob/master/examples/CaptivePortal/CaptivePortal.ino
-  // create ap-mode ssid for config wifi
-  Serial.print("Creating AP");
-
-  String APSSID = String("ARSKA-") + wifi_mac_short;
-  wifi_country_t country_fi = {"FI", 1, 13, 0, WIFI_COUNTRY_POLICY_MANUAL};
-  esp_wifi_set_country(&country_fi);
-  int wifi_channel = (int)random(1, 12);
-  if (WiFi.softAP(APSSID.c_str(), (const char *)__null, wifi_channel, 0, 3) == true)
-  {
-    if (wifi_sta_connection_required)
-    {
-      Serial.printf(PSTR("\nEnter valid WiFi SSID and password:, two methods:\n 1) Connect to WiFi %s and go to url http://%s to update your WiFi info.\n 2) Give WiFi code (see the list above, e.g. WIFI1<enter>) and give WiFi password <enter>.\n\n "), APSSID.c_str(), WiFi.softAPIP().toString().c_str());
-      if (Serial)
-      {
-        clear_serial_input_buffer();
-      }
-    }
-    delay(100);
-    serial_command_state = SERIAL_COMMAND_STATE_WAITWIFICODE; // ready to receive commands from serial
-  }
-  else
-  {
-    Serial.println(F("Cannot create AP, restarting"));
-    log_msg(MSG_TYPE_FATAL, "Cannot create AP, restarting.", true);
-    delay(20000); // cannot create AP, or connect existing wifi , restart
-    ESP.restart();
-  }
-  Serial.println(F("DEBUG connect_wifi ended false"));
-  return false;
-}
 
 #ifdef CRASH_REPORTING_ENABLED
 #include "rom/ets_sys.h"

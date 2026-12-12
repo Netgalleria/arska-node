@@ -81,48 +81,6 @@ void process_settings_serial()
   }
 };
 
-/**
- * @brief Scans wireless networks on the area and stores list to a file.
- * @details description Started from loop-function. Do not run interactively (from a http call).
- *
- */
-void scan_and_store_wifis(bool print_out, bool store)
-{
-  int array_i = 0;
-  network_count = WiFi.scanNetworks();
-  if (store)
-    memset(wifis, 0, sizeof(wifis));
-
-  if (print_out)
-  {
-    Serial.println("Available WiFi networks:\n");
-    if (WIFI_OPTION_NOWIFI_SERIAL == 1)
-    {
-      Serial.println(PSTR("WIFI0 - WiFi disabled"));
-    }
-  }
-
-  for (int i = 0; i < network_count; ++i)
-  {
-    if (WiFi.RSSI(i) < -80) // too weak signals not listed, could be actually -75
-      continue;
-    if (print_out)
-      Serial.printf("WIFI%d - %s (%ld)\n", i + WIFI_OPTION_NOWIFI_SERIAL, WiFi.SSID(i).c_str(), WiFi.RSSI(i));
-    if (store & (array_i < WIFI_LIST_COUNT))
-    {
-      wifis[array_i].rssi = WiFi.RSSI(i);
-      strncpy(wifis[array_i].ssid, WiFi.SSID(i).c_str(), MAX_ID_STR_LENGTH - 1);
-    }
-    array_i++;
-  }
-
-  if (print_out)
-  {
-    Serial.println("-");
-    if (Serial)
-      Serial.flush();
-  }
-}
 
 /**
  * @brief Set the netting source variable based on settings, called after setting change/init

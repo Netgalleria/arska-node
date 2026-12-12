@@ -78,6 +78,8 @@ bool load_config_from_nvs();
 
 #include "version.h"
 
+
+
 extern const char compile_date[];
 extern char version_fs[45];
 extern String version_fs_base;     //;
@@ -85,9 +87,14 @@ extern uint8_t now_updating;
 
 extern char ca_cert_buffer[3000];
 #include <Network.h>
+
 #include <WiFi.h>
 #include <AsyncTCP.h>
+
+#include "net_link.h"
+
 #include <HTTPClient.h>
+
 
 #include <ESPAsyncWebServer.h>
 
@@ -1206,7 +1213,6 @@ extern uint8_t serial_command_state;
 extern int network_count;
 void clear_serial_input_buffer();
 void process_settings_serial();
-void scan_and_store_wifis(bool print_out, bool store);
 bool set_netting_source();
 void readFromServer();
 bool wg_handshake(bool force_reconnect = true);
