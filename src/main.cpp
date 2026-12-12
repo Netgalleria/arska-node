@@ -82,135 +82,6 @@ int64_t getTimestamp(int year, int mon, int mday, int hour, int min, int sec)
   return sec + 60 * (min + 60 * (hour + 24 * days_since_1970));
 }
 
-/*
-// *** Application Logic Core Functions
-// * Variables calculations
-void calculate_forecast_variables();
-void calculate_meter_based_variables();
-void calculate_price_rank_variables();
-void calculate_time_based_variables();
-
-// * Channel handling
-void calculate_channel_states();
-void ch_prio_sort();
-long channel_history_cumulative_minutes(int channel_idx, int periods);
-int get_channel_active_rule_idx(int channel_idx);
-int get_channel_to_switch_prio(bool is_rise);
-bool is_force_state_valid(int channel_idx);
-
-// * Relay handling
-void set_relays(bool grid_protection_delay_used);
-bool switch_http_relay(int channel_idx, bool up);
-bool is_local_relay(uint8_t type);
-bool is_wifi_relay(uint8_t type);
-bool test_set_gpio_pinmode(int channel_idx, bool set_pinmode);
-void updateShiftRegister();
-
-time_t get_block_start_ts(const time_t time);
-int get_variable_history_idx(int id);
-time_t get_netting_period_start_time(time_t ts);
-bool set_netting_source();
-
-// *** Application Interface Functions
-// * Get data from external sources
-bool get_backup_country_code(const char *entsoe_country_code, char *backup_country_code);
-bool get_entsoe_country_code(const char *backup_country_code, char *entsoe_country_code);
-bool get_price_data_elering(char *country_code);
-
-bool get_price_data_entsoe();
-
-void read_energy_meter();
-bool read_energy_meter_han_wifi();
-bool read_energy_meter_shelly3em();
-// bool receive_energy_meter_han_direct_2();
-void process_energy_meter_readings();
-
-void read_production_meter();
-bool read_inverter_fronius_data(long int &total_energy, long int &current_power);
-#ifdef INVERTER_SMA_MODBUS_ENABLED
-bool read_inverter_sma_data(long int &total_energy, long int &current_power);
-#endif
-
-
-
-#ifdef METER_HAN_ENABLED
-bool parse_han_message();
-#endif
-
-// * Read Utilities
-String httpGETRequest(const char *url, int32_t connect_timeout_s);
-// String read_http11_line(WiFiClientSecure *client_https);
-//  bool modbus_callback(Modbus::ResultCode event, uint16_t transactionId, void *data);
-long int get_mbus_value(IPAddress remote, const int reg_offset, uint16_t reg_num, uint8_t modbusip_unit);
-
-// * HAN P1 message parsing
-// bool get_han_dbl(String *strp, const char *obis_code, double *returned);
-bool get_han_dbl(const char *rowp, const char *obis_code, double *returned);
-// bool get_han_ts(String *strp, time_t *returned);
-bool get_han_ts(const char *strp, time_t *returned);
-bool parse_han_row(const char *row_in_p, bool *three_phase_detected);
-
-// * Json node values to memory
-bool ajson_str_to_mem(JsonVariant parent_node, char *doc_key, char *tostr, size_t buffer_length);
-bool ajson_bool_get(JsonVariant parent_node, char *doc_key, bool default_val);
-int32_t ajson_int_get(JsonVariant parent_node, char *doc_key, int32_t default_val);
-float ajson_float_get(JsonVariant parent_node, char *doc_key, float default_val);
-IPAddress ajson_ip_get(JsonVariant parent_node, char *doc_key, IPAddress default_val);
-
-time_t ElementToUTCts(String elem);
-String getElementValue(String outerXML);
-
-
-
-
-// * Config store/read, Backup, restore
-void load_config();
-void save_config();
-void reset_config();
-void create_settings_doc(DynamicJsonDocument &doc, bool include_password);
-bool read_shadow_settings();
-bool store_settings_from_json_doc_dyn(DynamicJsonDocument &doc, bool is_nvs_load = false);
-
-// * Update Firmware, filesystem
-void flash_update_ended();
-void fs_update_ended();
-bool get_releases();
-void update_firmware_partition(uint8_t partition_type);
-t_httpUpdate_return update_fs();
-void handleFirmwareUpdate(AsyncWebServerRequest *request, const String &filename, size_t index, uint8_t *data, size_t len, bool final);
-t_httpUpdate_return update_program();
-
-// * System time
-// void set_timezone_ntp_settings(bool set_tz, bool set_ntp);
-void set_timezone_ntp_settings(bool set_ntp);
-
-// * Real-time-clock, currently deprecated,
-void getRTC();
-void setRTC();
-void ntp_time_is_set(bool from_sntp);
-
-// * System management
-void loop_watchdog(void *pvParameters);
-void cooling(uint8_t cool_down_to_f, uint32_t max_wait_ms);
-void io_tasks(uint8_t state);
-// void log_msg(uint8_t type, const char *msg, bool write_to_file);
-void log_msg(uint8_t type, const char *msg, bool write_to_file, bool update_last_msg);
-
-
-// * Utility
-long round_divide(long lval, long divider);
-int get_hw_template_idx(int id);
-void ts_to_date_str(time_t *tsp, char *out_str);
-
-// wifi connectivity
-
-bool test_host(IPAddress hostip, uint8_t);
-
-//* System main functions, naming from Arduino platform
-void setup();
-void loop();
-*/
-// String read_chunked_line(WiFiClientSecure &client, String stop_tag);
 
 void load_config();
 void save_config();
@@ -1371,7 +1242,7 @@ void onWebApplicationGet(AsyncWebServerRequest *request)
   ADD_JSON_TEXT(doc, "VERSION_SHORT", VERSION_SHORT);
   ADD_JSON_TEXT(doc, "version_fs", version_fs);
 
-  ADD_JSON_TEXT(doc, "wifi_ip", WiFi.localIP());
+  ADD_JSON_TEXT(doc, "wifi_ip", net_link_local_ip());
   ADD_JSON_TEXT(doc, "wifi_mac", WiFi.macAddress());
 
   ADD_JSON_NUMBER(doc, "RULE_STATEMENTS_MAX", RULE_STATEMENTS_MAX);
@@ -2157,7 +2028,15 @@ void setup()
   }
 
   Serial.println("Starting wifi");
-  scan_and_store_wifis(true, false); // testing this in the beginning
+
+ifdef ARSKA_ENABLE_ETH
+if (!ethernet_active)
+#endif
+{
+  scan_and_store_wifis(true, false);
+}
+  
+
   connect_wifi();
   /*
   #ifdef RTC_DS3231_ENABLED
@@ -2308,16 +2187,16 @@ void setup()
 
   if (wifi_sta_connected)
   {
-    Serial.printf("\nArska dashboard url: http://%s/ in WiFi: %s\n", WiFi.localIP().toString().c_str(), WiFi.SSID().c_str());
+    Serial.printf("\nArska dashboard url: http://%s/ in WiFi: %s\n", net_link_local_ip().toString().c_str(), WiFi.SSID().c_str());
 #ifdef SERIAL_CONSOLE_CONFIG
-    Serial.printf(PSTR("/WIFISTATUS/%s/%s/\n\n"), WiFi.SSID().c_str(), WiFi.localIP().toString().c_str());
+    Serial.printf(PSTR("/WIFISTATUS/%s/%s/\n\n"), WiFi.SSID().c_str(), net_link_local_ip().toString().c_str());
 #endif
   }
   else
   {
-    Serial.printf("\nArska dashboard url: http://%s/ in Arska private WiFi: %s\n", WiFi.softAPIP().toString().c_str(), WiFi.softAPSSID().c_str());
+    Serial.printf("\nArska dashboard url: http://%s/ in Arska private WiFi: %s\n", net_link_local_ip().toString().c_str(), WiFi.softAPSSID().c_str());
 #ifdef SERIAL_CONSOLE_CONFIG
-    Serial.printf(PSTR("/WIFISTATUS/%s/%s/\n\n"), WiFi.softAPSSID().c_str(), WiFi.softAPIP().toString().c_str());
+    Serial.printf(PSTR("/WIFISTATUS/%s/%s/\n\n"), WiFi.softAPSSID().c_str(), net_link_local_ip().toString().c_str());
 #endif
   }
   Serial.printf(PSTR("Web admin: [%s], password: [%s]\n\n"), s.http_username, s.http_password);
@@ -2417,13 +2296,13 @@ void loop()
   }
 #endif
 
-  if (!wifi_sta_connected && wifi_sta_connection_required && (millis() - wifi_connect_tried_last_ms > WIFI_FAILED_RECONNECT_INTERVAL_SEC * 1000))
+  if (!net_link_connected() && wifi_sta_connection_required && (millis() - wifi_connect_tried_last_ms > WIFI_FAILED_RECONNECT_INTERVAL_SEC * 1000))
   {
     Serial.println(PSTR("Trying to reconnect wifi"));
     connect_wifi();
   }
 
-  if (!wifi_sta_connected && wifi_sta_connection_required && ((millis() - wifi_sta_connection_ended_ms) > (WIFI_FAILED_RESTART_RECONNECT_INTERVAL_SEC * 1000)))
+  if (!net_link_connected() && wifi_sta_connection_required && ((millis() - wifi_sta_connection_ended_ms) > (WIFI_FAILED_RESTART_RECONNECT_INTERVAL_SEC * 1000)))
   {
     WiFi.disconnect();
     log_msg(MSG_TYPE_FATAL, "Restarting due to missing wifi connection.", true);
