@@ -2028,7 +2028,9 @@ void setup()
   }
 
   Serial.println("Starting network");
+   Network.onEvent(wifi_event_handler);
 bool skip_wifi_scan = false;
+
 #ifdef ARSKA_ENABLE_ETH
 if (net_link_try_ethernet_early())
 {
