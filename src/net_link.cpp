@@ -121,7 +121,9 @@ void wifi_event_handler(WiFiEvent_t event)
     
 #ifdef ARSKA_ENABLE_ETH
   case ARDUINO_EVENT_ETH_GOT_IP:
-    ethernet_active = true;
+    Serial.print(F("ETH.dnsIP") );
+    Serial.println( ETH.dnsIP(0));
+
     if (server_web_running)
     {
       Serial.println(F("Restarting web service"));

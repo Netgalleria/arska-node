@@ -63,7 +63,7 @@ bool net_link_try_ethernet_early();
 #endif
 
 #ifndef ARSKA_ETH_IP_TIMEOUT_MS
-#define ARSKA_ETH_IP_TIMEOUT_MS 6000
+#define ARSKA_ETH_IP_TIMEOUT_MS 10000
 #endif
 
 extern bool ethernet_active;
