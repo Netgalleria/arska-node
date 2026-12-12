@@ -662,7 +662,9 @@ bool get_price_data_entsoe()
   time_t record_start = 0, record_end_excl = 0;
   char query_period_start_cet_str[13];
   char query_period_end_cet_str[13];
+   Serial.printf("get_price_data_entsoe A\n");
   WiFiClientSecure client_https;
+  Serial.printf("get_price_data_entsoe A2\n");
 
   bool end_reached = false;
   int price_rows = 0;
@@ -672,7 +674,7 @@ bool get_price_data_entsoe()
   time_t now_ts = time(nullptr);
   // #pragma message("Testing with special date setting, REMOVE IN PRODUCTION")
   // now_ts += 2 * SECONDS_IN_HOUR;
-
+ Serial.printf("get_price_data_entsoe B\n");
   get_price_query_range(now_ts, &history_wanted_min_ts, &future_wanted_max_ts, query_period_start_cet_str, query_period_end_cet_str);
 
   int pos = -1; //, last_pos = -1;
