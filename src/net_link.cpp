@@ -2,6 +2,7 @@
 #include <esp_wifi.h>
 #include "arska_common.h"
 
+
 #define WIFI_LIST_COUNT 6
 #define WIFI_OPTION_NOWIFI_SERIAL 1 // 1 if no wifi option in serial console input, else 0
 
@@ -28,6 +29,76 @@ extern void clear_serial_input_buffer();
 
 // Note: keep ch_counters extern declaration matching its actual type in your codebase
 // extern ChannelCounters ch_counters;
+#ifdef ARSKA_ENABLE_ETH
+bool ethernet_active = false;
+static bool eth_boot_attempted = false;
+
+static bool connect_ethernet_boot()
+{
+  if (eth_boot_attempted)
+  {
+    return ethernet_active;
+  }
+  eth_boot_attempted = true;
+
+  Serial.println(F("Trying Ethernet pilot (ESP32-EVB Rev K defaults)..."));
+  if (!ETH.begin(ARSKA_ETH_PHY_TYPE,
+                 ARSKA_ETH_PHY_ADDR,
+                 ARSKA_ETH_MDC_PIN,
+                 ARSKA_ETH_MDIO_PIN,
+                 ARSKA_ETH_POWER_PIN,
+                 ARSKA_ETH_CLK_MODE))
+  {
+    Serial.println(F("ETH.begin() failed, falling back to WiFi."));
+    return false;
+  }
+
+#ifdef ARSKA_ETH_STATIC_IP
+  ETH.config(ARSKA_ETH_STATIC_IP, ARSKA_ETH_GATEWAY, ARSKA_ETH_SUBNET, ARSKA_ETH_DNS1, ARSKA_ETH_DNS2);
+#endif
+
+  const uint32_t link_start = millis();
+  while (!ETH.linkUp() && (millis() - link_start < ARSKA_ETH_LINK_TIMEOUT_MS))
+  {
+    delay(50);
+  }
+
+  if (!ETH.linkUp())
+  {
+    Serial.println(F("No Ethernet link within timeout, falling back to WiFi."));
+    ETH.end();
+    return false;
+  }
+
+  const uint32_t ip_start = millis();
+  while ((ETH.localIP() == INADDR_NONE || ETH.localIP() == IPAddress(0, 0, 0, 0)) &&
+         (millis() - ip_start < ARSKA_ETH_IP_TIMEOUT_MS))
+  {
+    delay(50);
+  }
+
+  if (ETH.localIP() == INADDR_NONE || ETH.localIP() == IPAddress(0, 0, 0, 0))
+  {
+    Serial.println(F("Ethernet link up but no IPv4 within timeout, falling back to WiFi."));
+    ETH.end();
+    return false;
+  }
+
+  ethernet_active = true;
+  Serial.printf(PSTR("Ethernet locked for boot. IP: %s, GW: %s\n"),
+                ETH.localIP().toString().c_str(),
+                ETH.gatewayIP().toString().c_str());
+
+#ifdef MDNS_ENABLED
+  if (s.mdns_active)
+  {
+    start_mdns_service();
+  }
+#endif
+
+  return true;
+}
+#endif // ARSKA_ENABLE_ETH
 
 uint16_t wifi_connect_count = 0;
 
@@ -82,6 +153,12 @@ void wifi_event_handler(WiFiEvent_t event)
 bool connect_wifi()
 {
   uint32_t connect_started;
+#ifdef ARSKA_ENABLE_ETH
+  if (connect_ethernet_boot())
+  {
+    return true;
+  }
+#endif
   wifi_connect_count++;
   wifi_sta_connection_required = strlen(s.wifi_ssid) > 0; // empty SSID -> stay standalone
   wifi_connect_tried_last_ms = millis();
