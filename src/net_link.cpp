@@ -33,11 +33,7 @@ extern void clear_serial_input_buffer();
 bool ethernet_active = false;
 static bool eth_boot_attempted = false;
 
-bool net_link_try_ethernet_early()
-{
-  return connect_ethernet_boot();
-}
-#
+
 
 static bool connect_ethernet_boot()
 {
@@ -104,6 +100,13 @@ static bool connect_ethernet_boot()
 
   return true;
 }
+
+bool net_link_try_ethernet_early()
+{
+  return connect_ethernet_boot();
+}
+
+
 #endif // ARSKA_ENABLE_ETH
 
 uint16_t wifi_connect_count = 0;
