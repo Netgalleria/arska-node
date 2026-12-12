@@ -2192,7 +2192,7 @@ if (!skip_wifi_scan)
   server_web.begin();
   server_web_running = true;
 
-  if (wifi_sta_connected)
+  if (net_link_connected)
   {
     Serial.printf("\nArska dashboard url: http://%s/ in WiFi: %s\n", net_link_local_ip().toString().c_str(), WiFi.SSID().c_str());
 #ifdef SERIAL_CONSOLE_CONFIG
@@ -2354,17 +2354,17 @@ void loop()
 
     if (config_resetted)
       log_msg(MSG_TYPE_WARN, "Version upgrade caused configuration reset. Started processing.", true);
-    else if (wifi_sta_connected)
+    else if (net_link_connected)
       log_msg(MSG_TYPE_INFO, "Started processing.", true);
     else if (wifi_sta_connection_required)
       log_msg(MSG_TYPE_WARN, "Started processing in configuration only mode.", true);
-    else if (!wifi_sta_connected)
+    else if (!net_link_connected)
       log_msg(MSG_TYPE_INFO, "Started processing in standalone mode.", true);
 
     bool give_wifi_relay_warning = false;
     for (int channel_idx = 0; channel_idx < CHANNEL_COUNT; channel_idx++)
     {
-      if (is_wifi_relay(s.ch[channel_idx].type) && !wifi_sta_connected && !wifi_sta_connection_required)
+      if (is_wifi_relay(s.ch[channel_idx].type) && !net_link_connected && !wifi_sta_connection_required)
         give_wifi_relay_warning = true;
     }
     if (give_wifi_relay_warning)
@@ -2438,7 +2438,7 @@ void loop()
     set_relays(false);
   }
 
-  if ((next_query_price_data_ts <= time(nullptr)) && (prices_expires_ts <= time(nullptr)) && wifi_sta_connected)
+  if ((next_query_price_data_ts <= time(nullptr)) && (prices_expires_ts <= time(nullptr)) && net_link_connected)
   {
     io_tasks(STATE_PROCESSING);
     got_price_ok = false;
@@ -2500,7 +2500,7 @@ void loop()
     Serial.printf("next_query_price_data_ts: %lld %s\n", (long long)next_query_price_data_ts, got_price_ok ? "ok" : "failed");
   }
 
-  if (next_query_fcst_data_ts <= time(nullptr) && wifi_sta_connected) // got solar & wind fcsts
+  if (next_query_fcst_data_ts <= time(nullptr) && net_link_connected) // got solar & wind fcsts
   {
     io_tasks(STATE_PROCESSING);
     if ((s.solar_forecast_source == SOLAR_FORECAST_TYPE_FMI) && (strlen(s.forecast_loc) > 1))
@@ -2565,7 +2565,7 @@ void loop()
 #endif
 
 #ifdef INFLUX_REPORT_ENABLED
-  if (todo_in_loop_influx_write && wifi_sta_connected) // TODO: maybe we could combine this with buffer update
+  if (todo_in_loop_influx_write && net_link_connected) // TODO: maybe we could combine this with buffer update
   {
     todo_in_loop_influx_write = false;
     write_buffer_to_influx();
@@ -2586,7 +2586,7 @@ void loop()
   // Scheduled tasks -->
   // Meter polling could be shorter than normal processing frequency
 #define ESTIMATED_METER_READ_TIME_MAX_SEC (CONNECT_TIMEOUT_INTERNAL + 1)
-  if (next_energy_meter_read_ts <= time(nullptr) && wifi_sta_connected)
+  if (next_energy_meter_read_ts <= time(nullptr) && net_link_connected)
   {
     if (s.energy_meter_type == ENERGYM_SHELLY3EM || s.energy_meter_type == ENERGYM_SHELLY_GEN2 || s.energy_meter_type == ENERGYM_HAN_WIFI)
     {
@@ -2599,7 +2599,7 @@ void loop()
   // TODO: all sensor /meter reads could be here?, do we need different frequencies?
   if (next_process_ts <= time(nullptr)) // time to process
   {
-    if (s.production_meter_type != PRODUCTIONM_NONE && wifi_sta_connected)
+    if (s.production_meter_type != PRODUCTIONM_NONE && net_link_connected)
     {
       io_tasks(STATE_PROCESSING);
       read_production_meter();
