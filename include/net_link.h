@@ -58,11 +58,11 @@
 #endif
 
 #ifndef ARSKA_ETH_LINK_TIMEOUT_MS
-#define ARSKA_ETH_LINK_TIMEOUT_MS 4000
+#define ARSKA_ETH_LINK_TIMEOUT_MS 6000
 #endif
 
 #ifndef ARSKA_ETH_IP_TIMEOUT_MS
-#define ARSKA_ETH_IP_TIMEOUT_MS 4000
+#define ARSKA_ETH_IP_TIMEOUT_MS 6000
 #endif
 
 extern bool ethernet_active;
