@@ -936,3 +936,139 @@
 +2) Lines 814, 842, 1066, 1101, 1106, 1136, 1769, 2727: cast all time_t format arguments to (long long) and use %lld instead of %lu or %ld.
 +3) Lines 2131 and 2133: cast uint32_t arguments (rtc_crash_reason, rtc_crash_pc) to (unsigned int) for %d and %X.
 +4) Lines 1493 and 1831: remove or '(void)var;' unused variables 'json_ch_profiles' and 'create_wifi_ap'.
+
+# 2026-12-11 05:45:49.033153
++Create a lightweight Python mock server in `tests/ui/mock_server.py` using FastAPI and Uvicorn.
++
++Requirements:
++1. Serve static files and routes matching the ESP32 web server:
++   - `GET /` and `GET /ui3.html` serve `data/ui3.html` (`text/html`).
++   - Mount subdirectories under `data/` (`js`, `css`, `data`, `cache`) and serve `.gz` files (such as `data/js/*.gz`) with `Content-Encoding: gzip` and proper `Content-Type` (`application/javascript`, `text/css`, etc.) so browsers decompress them automatically.
++   - Serve `/favicon.ico`, `/favicon-32x32.png`, and `/favicon-16x16.png` from `data/data/`.
++2. Implement HTTP endpoints matching `src/web_handlers.cpp` and the UI routes:
++   - `GET /status` (`onWebStatusGet`)
++   - `GET /variable-history` (`onWebVariableHistoryGet`)
++   - `GET /channel-history` (`onWebChannelHistoryGet`)
++   - `GET /prices` (`onWebPricesGet`)
++   - `GET /series` (`onWebSeriesGet`)
++   - `GET /application` (`onWebApplicationGet`)
++   - `GET /settings` (`onWebSettingsGet`)
++   - `GET /wifis` (`onWebWifisGet`)
++   - `POST /settings` (`onWebSettingsPost`)
++   - `POST /actions` (`ActionsPostHandler`)
++   - `POST /settings-restore` (`onWebUploadConfigPost`)
++   - `POST /update.schedule` (`onScheduleUpdatePost`)
++   - Also expose `/data/templates.json`, `/data/variable-info.json`, and `/data/version.txt` from `data/data/` when present.
++3. Maintain an in-memory Python dictionary holding realistic default device state and configuration matching the fields parsed in `src/web_handlers.cpp` and used by the frontend.
++4. POST endpoints must parse incoming JSON or raw/multipart/form data, update the in-memory state so subsequent GET requests reflect changes, and return HTTP 200 OK with valid JSON.
++5. Add `POST /__test/reset` to reset the in-memory state back to initial defaults between test runs.
++6. Support running standalone (`python tests/ui/mock_server.py --port 8000`) and importing `app` for pytest fixtures.
++7. Write all code, docstrings, type hints, and comments in English.
+
+# 2026-12-11 06:39:49.563446
++/exit
+
+# 2026-12-11 07:26:52.422970
++Create `tests/ui/conftest.py` for pytest and Playwright.
++
++Requirements:
++1. Register CLI options:
++   - `--base-url` (default `None`)
++   - `--basic-auth-user` (default `None`)
++   - `--basic-auth-password` (default `None`)
++2. Provide a session-scoped `live_server_url` fixture:
++   - If `--base-url` is set, strip any trailing slash and yield it without starting a local server.
++   - Otherwise, run `tests/ui/mock_server.py` (`app`) on an ephemeral free localhost port in a background thread, wait until HTTP responds, and yield `http://127.0.0.1:<port>`.
++3. Provide a session-scoped `http_credentials` fixture returning `{"username": user, "password": password}` if both `--basic-auth-user` and `--basic-auth-password` are provided (or extracted from `--base-url` if embedded), otherwise `None`.
++4. Provide a `browser_context_args` fixture that includes `http_credentials` when `http_credentials` is not `None`.
++5. Provide an `autouse=True` function-scoped `reset_mock_state` fixture that sends `POST {live_server_url}/__test/reset` before each test ONLY when `--base-url` is not set.
++
++Use clean Python type annotations, clear English comments/docstrings, and avoid fixed sleeps where a quick readiness check works.
+
+# 2026-12-11 07:52:14.429674
++exit
+
+# 2026-12-11 07:52:29.693702
++/exit
+
+# 2026-12-11 07:53:19.665614
++Create `tests/ui/test_ui_basic.py` directly on disk using Playwright and pytest.
++
++Use `tests/ui/conftest.py` for fixtures (`live_server_url`, `reset_mock_state`, and Basic Auth context setup), `tests/ui/mock_server.py` for backend endpoints, and `/tmp/esp32_dom.json` for actual rendered selectors, IDs, names, tabs, and button labels.
++
++Write these four English-language tests targeting the English UI state:
++1. `test_page_loads_without_errors`: Open `live_server_url`, assert HTTP 200 on the main document response, wait for dynamic UI elements from `/tmp/esp32_dom.json` to render, and assert zero console `error` events and zero uncaught `pageerror` exceptions.
++2. `test_save_and_reload_general_settings`: Locate a general setting control from `/tmp/esp32_dom.json`, update its value, trigger save, reload the page, and assert the updated value persists.
++3. `test_save_channel_rule`: Open the channel/rule/schedule tab or section if needed, modify a control from `/tmp/esp32_dom.json`, save, reload the page, and assert the change persists.
++4. `test_manual_relay_control`: Trigger a manual relay control/action from `/tmp/esp32_dom.json`, verify the request succeeds (200 OK), and assert the UI updates its state.
++
++Guidelines:
++- Write `tests/ui/test_ui_basic.py` directly to disk.
++- Use clean Python typing, English comments and docstrings.
++- Use Playwright `expect(...)` auto-waiting assertions rather than fixed sleeps.
++- Only use selectors, IDs, names, tabs, or button labels present in `/tmp/esp32_dom.json` or `tests/ui/mock_server.py`.
+
+# 2026-12-11 07:55:03.091301
++/clear
+
+# 2026-12-11 07:55:08.821351
++Create `tests/ui/test_ui_basic.py` directly on disk using Playwright and pytest.
++
++Use `tests/ui/conftest.py` for fixtures (`live_server_url`, `reset_mock_state`, and Basic Auth context setup), `tests/ui/mock_server.py` for backend endpoints, and `/tmp/esp32_dom.json` for actual rendered selectors, IDs, names, tabs, and button labels.
++
++Write these four English-language tests targeting the English UI state:
++1. `test_page_loads_without_errors`: Open `live_server_url`, assert HTTP 200 on the main document response, wait for dynamic UI elements from `/tmp/esp32_dom.json` to render, and assert zero console `error` events and zero uncaught `pageerror` exceptions.
++2. `test_save_and_reload_general_settings`: Locate a general setting control from `/tmp/esp32_dom.json`, update its value, trigger save, reload the page, and assert the updated value persists.
++3. `test_save_channel_rule`: Open the channel/rule/schedule tab or section if needed, modify a control from `/tmp/esp32_dom.json`, save, reload the page, and assert the change persists.
++4. `test_manual_relay_control`: Trigger a manual relay control/action from `/tmp/esp32_dom.json`, verify the request succeeds (200 OK), and assert the UI updates its state.
++
++Guidelines:
++- Write `tests/ui/test_ui_basic.py` directly to disk.
++- Use clean Python typing, English comments and docstrings.
++- Use Playwright `expect(...)` auto-waiting assertions rather than fixed sleeps.
++- Only use selectors, IDs, names, tabs, or button labels present in `/tmp/esp32_dom.json` or `tests/ui/mock_server.py`.
+
+# 2026-12-11 08:00:11.870335
++exit
+
+# 2026-12-11 08:00:19.990373
++/exit
+
+# 2026-12-11 08:01:37.470733
++Create `tests/ui/test_ui_basic.py` directly on disk using Playwright and pytest.
++
++Use `tests/ui/conftest.py` for fixtures (`live_server_url`, `reset_mock_state`, and Basic Auth context setup), `tests/ui/mock_server.py` for backend endpoints, and `/tmp/esp32_dom.json` for actual rendered selectors, IDs, names, tabs, and button labels.
++
++Write these four English-language tests targeting the English UI state:
++1. `test_page_loads_without_errors`: Open `live_server_url`, assert HTTP 200 on the main document response, wait for dynamic UI elements from `/tmp/esp32_dom.json` to render, and assert zero console `error` events and zero uncaught `pageerror` exceptions.
++2. `test_save_and_reload_general_settings`: Locate a general setting control from `/tmp/esp32_dom.json`, update its value, trigger save, reload the page, and assert the updated value persists.
++3. `test_save_channel_rule`: Open the channel/rule/schedule tab or section if needed, modify a control from `/tmp/esp32_dom.json`, save, reload the page, and assert the change persists.
++4. `test_manual_relay_control`: Trigger a manual relay control/action from `/tmp/esp32_dom.json`, verify the request succeeds (200 OK), and assert the UI updates its state.
++
++Guidelines:
++- Write `tests/ui/test_ui_basic.py` directly to disk.
++- Use clean Python typing, English comments and docstrings.
++- Use Playwright `expect(...)` auto-waiting assertions rather than fixed sleeps.
++- Only use selectors, IDs, names, tabs, or button labels present in `/tmp/esp32_dom.json` or `tests/ui/mock_server.py`.
+
+# 2026-12-11 08:02:22.496452
++/exit
+
+# 2026-12-11 08:16:21.795101
++exit
+
+# 2026-12-11 08:16:43.517768
++Write `tests/ui/test_ui_basic.py` directly on disk using Playwright and pytest.
++
++Use `tests/ui/conftest.py` for fixtures (`live_server_url`, `reset_mock_state`, Basic Auth), `tests/ui/mock_server.py` for endpoints, and `/tmp/esp32_dom_compact.json` for controls, IDs, names, tabs, and button texts.
++
++Write these four English UI tests for the English UI state:
++1. `test_page_loads_without_errors`: Open `live_server_url`, assert HTTP 200 on the main response, wait for dynamic controls from `/tmp/esp32_dom_compact.json` to render, and assert zero console `error` events and zero uncaught `pageerror` exceptions.
++2. `test_save_and_reload_general_settings`: Locate a general setting control from `/tmp/esp32_dom_compact.json`, update it, save, reload the page, and assert persistence.
++3. `test_save_channel_rule`: Open the relevant tab/section if needed, update a channel rule/schedule control from `/tmp/esp32_dom_compact.json`, save, reload the page, and assert persistence.
++4. `test_manual_relay_control`: Trigger a manual relay control from `/tmp/esp32_dom_compact.json`, verify HTTP 200 on the request, and assert the UI state updates.
++
++Use clean Python type hints, English comments/docstrings, and Playwright `expect(...)` auto-waiting instead of fixed sleeps. Use only selectors, IDs, names, tabs, or texts present in `/tmp/esp32_dom_compact.json` or `tests/ui/mock_server.py`.
+
+# 2026-12-11 08:29:58.919732
++/exit
