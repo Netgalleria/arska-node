@@ -2029,7 +2029,7 @@ void setup()
 
   Serial.println("Starting wifi");
 
-ifdef ARSKA_ENABLE_ETH
+#ifdef ARSKA_ENABLE_ETH
 if (!ethernet_active)
 #endif
 {
