@@ -5,6 +5,7 @@
 
 #ifdef ARSKA_ENABLE_ETH
 #include <ETH.h>
+bool net_link_try_ethernet_early();
 
 // Olimex ESP32-EVB Rev K defaults (overridable via build flags / macros)
 #ifndef ARSKA_ETH_PHY_TYPE
@@ -66,11 +67,14 @@
 #endif
 
 extern bool ethernet_active;
+
+
 #endif // ARSKA_ENABLE_ETH
 
 // Network link and WiFi management (declared for main.cpp / other modules)
 void wifi_event_handler(WiFiEvent_t event);
-bool connect_wifi();
+bool connect_network();
 void scan_and_store_wifis(bool print_out, bool store);
 bool net_link_connected();
+
 IPAddress net_link_local_ip();

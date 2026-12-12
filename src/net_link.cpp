@@ -33,6 +33,12 @@ extern void clear_serial_input_buffer();
 bool ethernet_active = false;
 static bool eth_boot_attempted = false;
 
+bool net_link_try_ethernet_early()
+{
+  return connect_ethernet_boot();
+}
+#
+
 static bool connect_ethernet_boot()
 {
   if (eth_boot_attempted)
@@ -195,7 +201,7 @@ IPAddress net_link_local_ip()
   return WiFi.softAPIP();
 }
 
-bool connect_wifi()
+bool connect_network()
 {
   uint32_t connect_started;
 #ifdef ARSKA_ENABLE_ETH
@@ -292,7 +298,7 @@ bool connect_wifi()
     delay(20000);
     ESP.restart();
   }
-  Serial.println(F("DEBUG connect_wifi ended false"));
+  Serial.println(F("DEBUG connect_network ended false"));
   return false;
 }
 

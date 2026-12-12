@@ -2027,17 +2027,22 @@ void setup()
     timerAlarm(led_timer, LED_TIMER_INTERVAL_US, true, 0);
   }
 
-  Serial.println("Starting wifi");
-
+  Serial.println("Starting network");
+bool skip_wifi_scan = false;
 #ifdef ARSKA_ENABLE_ETH
-if (!ethernet_active)
+if (net_link_try_ethernet_early())
+{
+  skip_wifi_scan = true;
+}
 #endif
+
+if (!skip_wifi_scan)
 {
   scan_and_store_wifis(true, false);
 }
-  
 
-  connect_wifi();
+
+  connect_network();
   /*
   #ifdef RTC_DS3231_ENABLED
     Serial.println(F("Starting RTC!"));
@@ -2299,7 +2304,7 @@ void loop()
   if (!net_link_connected() && wifi_sta_connection_required && (millis() - wifi_connect_tried_last_ms > WIFI_FAILED_RECONNECT_INTERVAL_SEC * 1000))
   {
     Serial.println(PSTR("Trying to reconnect wifi"));
-    connect_wifi();
+    connect_network();
   }
 
   if (!net_link_connected() && wifi_sta_connection_required && ((millis() - wifi_sta_connection_ended_ms) > (WIFI_FAILED_RESTART_RECONNECT_INTERVAL_SEC * 1000)))
