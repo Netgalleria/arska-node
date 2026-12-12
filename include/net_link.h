@@ -72,3 +72,5 @@ extern bool ethernet_active;
 void wifi_event_handler(WiFiEvent_t event);
 bool connect_wifi();
 void scan_and_store_wifis(bool print_out, bool store);
+bool net_link_connected();
+IPAddress net_link_local_ip();

@@ -109,6 +109,25 @@ void wifi_event_handler(WiFiEvent_t event)
 {
   switch (event)
   {
+    
+#ifdef ARSKA_ENABLE_ETH
+  case ARDUINO_EVENT_ETH_GOT_IP:
+    ethernet_active = true;
+    if (server_web_running)
+    {
+      Serial.println(F("Restarting web service"));
+      server_web.end();
+      server_web.begin();
+    }
+    set_timezone_ntp_settings(true);
+    break;
+
+  case ARDUINO_EVENT_ETH_DISCONNECTED:
+  case ARDUINO_EVENT_ETH_STOP:
+    ethernet_active = false;
+    break;
+#endif
+
   case ARDUINO_EVENT_WIFI_STA_CONNECTED:
     break;
   case ARDUINO_EVENT_WIFI_STA_GOT_IP:
@@ -120,7 +139,6 @@ void wifi_event_handler(WiFiEvent_t event)
       server_web.end();
       server_web.begin();
     }
-
     set_timezone_ntp_settings(true);
 #ifdef MDNS_ENABLED
     if (s.mdns_active)
@@ -148,6 +166,33 @@ void wifi_event_handler(WiFiEvent_t event)
   default:
     break;
   }
+}
+
+bool net_link_connected()
+{
+#ifdef ARSKA_ENABLE_ETH
+  if (ethernet_active && ETH.linkUp() &&
+      ETH.localIP() != INADDR_NONE && ETH.localIP() != IPAddress(0, 0, 0, 0))
+  {
+    return true;
+  }
+#endif
+  return (WiFi.status() == WL_CONNECTED);
+}
+
+IPAddress net_link_local_ip()
+{
+#ifdef ARSKA_ENABLE_ETH
+  if (ethernet_active)
+  {
+    return ETH.localIP();
+  }
+#endif
+  if (WiFi.status() == WL_CONNECTED)
+  {
+    return WiFi.localIP();
+  }
+  return WiFi.softAPIP();
 }
 
 bool connect_wifi()
