@@ -714,9 +714,6 @@ typedef struct
   uint8_t relay_unit_id;       //!<  unit id, eg. port id in a relay device
                                // uint8_t relay_iface_id;      // RFU, interface, eg eth, wifi
   IPAddress relay_ip;          //!< relay ip address
-  bool is_up;                  //!< is channel currently up
-  bool wannabe_up;             //!< should channel be switched up (when the time is right)
-  bool default_state;          //!< channel up/down value if no rule matches
   uint8_t type;                //!< channel type, for values see constants CH_TYPE_...
   time_t uptime_minimum;       //!< minimum time channel should be up
   time_t up_last_ts;           //!< last time up time
@@ -820,7 +817,8 @@ typedef struct
 
 typedef struct
 {
-  bool state;
+  bool active;
+  uint8_t profile;
   time_t this_state_started_period_ts; //!< current state start time within period (minimum period start)
   time_t this_state_started_epoch_ts;
   int on_time;  // secs
@@ -939,7 +937,7 @@ public:
   void init();
   void new_log_period(time_t ts_report);
   void update_times(int channel_idx);
-  void set_state(int channel_idx, bool new_state);
+  void set_activity(int channel_idx, uint8_t new_profile);
   time_t get_duration_in_this_state(int channel_idx);
   uint16_t get_period_uptime(int channel_idx);
   void update_utilization(int channel_idx);

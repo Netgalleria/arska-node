@@ -308,12 +308,9 @@ void create_settings_doc(DynamicJsonDocument &doc, bool include_password, bool f
     doc["ch"][channel_idx]["up_last"] = s.ch[channel_idx].up_last_ts;
     doc["ch"][channel_idx]["force_state_from"] = s.ch[channel_idx].force_state_from_ts;
     doc["ch"][channel_idx]["force_state_until"] = s.ch[channel_idx].force_state_until_ts;
-    doc["ch"][channel_idx]["is_up"] = s.ch[channel_idx].is_up;
-    doc["ch"][channel_idx]["wannabe_up"] = s.ch[channel_idx].wannabe_up;
     doc["ch"][channel_idx]["r_id"] = s.ch[channel_idx].relay_id;
     doc["ch"][channel_idx]["r_ip"] = s.ch[channel_idx].relay_ip.toString();
     doc["ch"][channel_idx]["r_uid"] = s.ch[channel_idx].relay_unit_id;
-    doc["ch"][channel_idx]["default_state"] = s.ch[channel_idx].default_state;
 
 #ifdef BATTERY_ENABLED
     doc["ch"][channel_idx]["profile"] = s.ch[channel_idx].profile;
@@ -767,7 +764,6 @@ if (is_nvs_load)
     s.ch[channel_idx].relay_ip = ajson_ip_get(ch, (char *)"r_ip", s.ch[channel_idx].relay_ip);
     s.ch[channel_idx].relay_unit_id = ajson_int_get(ch, (char *)"r_uid", s.ch[channel_idx].relay_unit_id);
 
-    s.ch[channel_idx].default_state = ajson_bool_get(ch, (char *)"default_state", s.ch[channel_idx].default_state);
 #ifdef BATTERY_ENABLED
     s.ch[channel_idx].default_profile = ajson_int_get(ch, (char *)"default_profile", s.ch[channel_idx].default_profile);
 #endif

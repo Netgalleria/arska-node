@@ -1,9 +1,14 @@
 #include "arska_common.h"
 
+  
+
 ChannelCounters::ChannelCounters()
 {
   init();
 }
+
+extern bool ch_profile_is_active(uint8_t profile);
+
 /**
  * @brief Initiate channle updatime counters
  *
@@ -14,7 +19,8 @@ void ChannelCounters::init()
   {
     channel_logs[channel_idx].off_time = 0;
     channel_logs[channel_idx].on_time = 0;
-    channel_logs[channel_idx].state = s.ch[channel_idx].default_state; // assume that channels in default state
+    channel_logs[channel_idx].profile = s.ch[channel_idx].default_profile;
+    channel_logs[channel_idx].active = ch_profile_is_active(s.ch[channel_idx].default_profile);
     channel_logs[channel_idx].this_state_started_period_ts = time(nullptr);
     channel_logs[channel_idx].this_state_started_epoch_ts = time(nullptr);
   }
@@ -95,20 +101,20 @@ void ChannelCounters::update_times(int channel_idx) // no state change, just upd
   if (channel_idx < 0) // should not happen
     return;
   int previous_state_duration = (time(nullptr) - channel_logs[channel_idx].this_state_started_period_ts);
-  if (channel_logs[channel_idx].state)
+  if (channel_logs[channel_idx].active)
     channel_logs[channel_idx].on_time += previous_state_duration;
   else
     channel_logs[channel_idx].off_time += previous_state_duration;
   channel_logs[channel_idx].this_state_started_period_ts = time(nullptr);
 }
 
-void ChannelCounters::set_state(int channel_idx, bool new_state)
+void ChannelCounters::set_activity(int channel_idx, uint8_t new_profile)
 {
   update_times(channel_idx);
-  if (channel_logs[channel_idx].state != new_state)
-  {
-    channel_logs[channel_idx].state = new_state;
-    channel_logs[channel_idx].this_state_started_epoch_ts = time(nullptr);
+  bool new_state = ch_profile_is_active(new_profile);
+  if (channel_logs[channel_idx].active != new_state) {
+      channel_logs[channel_idx].active = new_state;
+      channel_logs[channel_idx].this_state_started_epoch_ts = time(nullptr);
   }
 }
 #ifdef INFLUX_REPORT_ENABLED

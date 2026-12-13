@@ -133,8 +133,6 @@ void onScheduleUpdatePost(AsyncWebServerRequest *request, uint8_t *data, size_t 
         s.ch[channel_idx].force_state_profile = profile;
         if (is_force_state_valid(channel_idx)) // force state now, not in the future
         {
-          //  s.ch[channel_idx].wannabe_up = true;
-          s.ch[channel_idx].wannabe_up = (profile == CH_PROFILE_UP);
           s.ch[channel_idx].wannabe_profile = profile;
           chstate_transit[channel_idx] = CH_STATE_BYFORCE;
         }
@@ -143,7 +141,6 @@ void onScheduleUpdatePost(AsyncWebServerRequest *request, uint8_t *data, size_t 
       {
         s.ch[channel_idx].force_state_from_ts = -1;  // forced down
         s.ch[channel_idx].force_state_until_ts = -1; // forced down
-        s.ch[channel_idx].wannabe_up = false;
         s.ch[channel_idx].wannabe_profile = CH_PROFILE_DOWN;
         chstate_transit[channel_idx] = CH_STATE_BYFORCE;
       }
@@ -514,8 +511,6 @@ void onWebStatusGet(AsyncWebServerRequest *request)
 
   for (int channel_idx = 0; channel_idx < CHANNEL_COUNT; channel_idx++)
   {
-    doc["ch"][channel_idx]["is_up"] = s.ch[channel_idx].is_up;
-    doc["ch"][channel_idx]["wannabe_up"] = s.ch[channel_idx].wannabe_up;
     doc["ch"][channel_idx]["type"] = s.ch[channel_idx].type;
 #ifdef BATTERY_ENABLED
     doc["ch"][channel_idx]["profile"] = s.ch[channel_idx].profile;
