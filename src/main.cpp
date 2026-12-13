@@ -83,9 +83,6 @@ int64_t getTimestamp(int year, int mon, int mday, int hour, int min, int sec)
 }
 
 
-void load_config();
-void save_config();
-
 
 #ifdef BATTERY_ENABLED
 bool ch_is_profile_based(int channel_idx);
@@ -589,7 +586,7 @@ void ch_prio_sort()
 }
 
 // Utility functions, channel attributes based on type
-bool is_wifi_relay(uint8_t type)
+bool is_http_relay(uint8_t type)
 {
   return (type == CH_TYPE_SHELLY_1GEN || type == CH_TYPE_SHELLY_2GEN || type == CH_TYPE_TASMOTA);
 }
@@ -656,6 +653,7 @@ float check_current_load()
       }
 
       else if (s.ch[channel_idx].is_up && s.ch[channel_idx].load > 0)
+    //  else if (s.ch[channel_idx].profile = CH_PROFILE_UP  && s.ch[channel_idx].load > 0)
       {
         s.ch[channel_idx].wannabe_up = false;
         s.ch[channel_idx].wannabe_profile = CH_PROFILE_DOWN;
@@ -2364,7 +2362,7 @@ void loop()
     bool give_wifi_relay_warning = false;
     for (int channel_idx = 0; channel_idx < CHANNEL_COUNT; channel_idx++)
     {
-      if (is_wifi_relay(s.ch[channel_idx].type) && !net_link_connected && !wifi_sta_connection_required)
+      if (is_http_relay(s.ch[channel_idx].type) && !net_link_connected && !wifi_sta_connection_required)
         give_wifi_relay_warning = true;
     }
     if (give_wifi_relay_warning)

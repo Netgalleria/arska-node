@@ -1072,3 +1072,129 @@
 
 # 2026-12-11 08:29:58.919732
 +/exit
+
+# 2026-12-12 10:04:47.728365
++Implement an opt-in LAN8720A Ethernet boot pilot gated by compile-time build flags (no new platformio.ini environments) on ESP32 using Arduino ESP32 3.x (pioarduino), built on top of the existing net_link module.
++
++Target files & boundaries:
++- Edit mainly include/arska_common.h, include/net_link.h, src/net_link.cpp, and minimal call sites in src/main.cpp if needed.
++- Do not add new environments to platformio.ini.
++- Keep rule evaluation, channel overrides, config_storage.cpp, channels.cpp, web_handlers.cpp, and network_vpn.cpp untouched.
++- Keep code modular, minimal, and written in English.
++
++1. Build flags & board pin/clock definitions in include/arska_common.h (under #ifdef ARSKA_ENABLE_ETH):
++- Gate Ethernet pilot behind ARSKA_ENABLE_ETH.
++- Define LAN8720A (RMII) defaults/overrides with clear macros:
++  * PHY type: SMSC LAN8720A, default PHY_ADDR = 0 (overridable via macro)
++  * MDC = IO23, MDIO = IO18
++  * RMII lines: TXEN = IO21, TXD0 = IO19, TXD1 = IO22, CRS = IO27, RXD0 = IO25, RXD1 = IO26
++  * Clock: IO17 is RMII_CLK; default to ESP32-sourced clock on IO17 (e.g. ETH_CLOCK_GPIO17_OUT, overridable via macro, as there is no external crystal/oscillator visible on the board).
++  * Power/reset pin: IO0 is RMII_RST/PWR; handle with care so ESP32 strapping at boot is not disrupted (keep configurable/disableable via macro).
++- Add compile-time gated options for static IPv4 (disabled/DHCP by default: static IP, netmask, gateway, dns1, optional dns2) and optional mDNS (gated, started/updated only when an IPv4 address is active).
++
++2. Boot-time ETH vs. WiFi lock in src/net_link.cpp (and include/net_link.h):
++- Keep existing WiFi connection and event handling working cleanly when ARSKA_ENABLE_ETH is not set or when falling back to WiFi.
++- During boot only, if ARSKA_ENABLE_ETH is defined, initialize ETH and wait up to a short configurable timeout (e.g. 4000-5000 ms) for Ethernet link up and IPv4 assignment (applying optional compile-time static IP if enabled, otherwise DHCP).
++- If Ethernet obtains link and IP before timeout, lock the active network mode to Ethernet for the remainder of this boot and do not call WiFi.begin().
++- If Ethernet does not get link/IP before timeout, stop/skip Ethernet for this boot and fall back to normal WiFi startup. Do not dynamically switch back and forth mid-boot after locking.
+
+# 2026-12-12 10:04:47.728650
++Implement an opt-in LAN8720A Ethernet boot pilot gated by compile-time build flags (no new platformio.ini environments) on ESP32 using Arduino ESP32 3.x (pioarduino), built on top of the existing net_link module.
++
++Target files & boundaries:
++- Edit mainly include/arska_common.h, include/net_link.h, src/net_link.cpp, and minimal call sites in src/main.cpp if needed.
++- Do not add new environments to platformio.ini.
++- Keep rule evaluation, channel overrides, config_storage.cpp, channels.cpp, web_handlers.cpp, and network_vpn.cpp untouched.
++- Keep code modular, minimal, and written in English.
++
++1. Build flags & board pin/clock definitions in include/arska_common.h (under #ifdef ARSKA_ENABLE_ETH):
++- Gate Ethernet pilot behind ARSKA_ENABLE_ETH.
++- Define LAN8720A (RMII) defaults/overrides with clear macros:
++  * PHY type: SMSC LAN8720A, default PHY_ADDR = 0 (overridable via macro)
++  * MDC = IO23, MDIO = IO18
++  * RMII lines: TXEN = IO21, TXD0 = IO19, TXD1 = IO22, CRS = IO27, RXD0 = IO25, RXD1 = IO26
++  * Clock: IO17 is RMII_CLK; default to ESP32-sourced clock on IO17 (e.g. ETH_CLOCK_GPIO17_OUT, overridable via macro, as there is no external crystal/oscillator visible on the board).
++  * Power/reset pin: IO0 is RMII_RST/PWR; handle with care so ESP32 strapping at boot is not disrupted (keep configurable/disableable via macro).
++- Add compile-time gated options for static IPv4 (disabled/DHCP by default: static IP, netmask, gateway, dns1, optional dns2) and optional mDNS (gated, started/updated only when an IPv4 address is active).
++
++2. Boot-time ETH vs. WiFi lock in src/net_link.cpp (and include/net_link.h):
++- Keep existing WiFi connection and event handling working cleanly when ARSKA_ENABLE_ETH is not set or when falling back to WiFi.
++- During boot only, if ARSKA_ENABLE_ETH is defined, initialize ETH and wait up to a short configurable timeout (e.g. 4000-5000 ms) for Ethernet link up and IPv4 assignment (applying optional compile-time static IP if enabled, otherwise DHCP).
++- If Ethernet obtains link and IP before timeout, lock the active network mode to Ethernet for the remainder of this boot and do not call WiFi.begin().
++- If Ethernet does not get link/IP before timeout, stop/skip Ethernet for this boot and fall back to normal WiFi startup. Do not dynamically switch back and forth mid-boot after locking.
+
+# 2026-12-12 10:11:43.715710
++Implement an opt-in SMSC LAN8720A Ethernet boot pilot gated by #ifdef ARSKA_ENABLE_ETH (no new platformio.ini environments) for Arduino ESP32 3.x (pioarduino) in net_link.
++
++Requirements:
++1. Under #ifdef ARSKA_ENABLE_ETH, define LAN8720A RMII defaults/overrides:
++   - PHY_ADDR default 0 (macro-overridable)
++   - MDC=IO23, MDIO=IO18, TXEN=IO21, TXD0=IO19, TXD1=IO22, CRS=IO27, RXD0=IO25, RXD1=IO26
++   - RMII_CLK on IO17 defaulting to ESP32-sourced clock (e.g. ETH_CLOCK_GPIO17_OUT, macro-overridable; no external crystal on board)
++   - RMII_RST/PWR on IO0 handled carefully so boot strapping is not disrupted (macro-configurable)
++   - Optional compile-time static IPv4 (DHCP by default) and optional mDNS once IPv4 is active.
++2. In net_link, during boot only when ARSKA_ENABLE_ETH is defined: try ETH with a short timeout (link + IP); if acquired, lock to ETH for this boot and skip WiFi.begin(); otherwise fall back to WiFi.
++3. Keep changes small, modular, in English; do not touch rule evaluation, overrides, config_storage.cpp, channels.cpp, web_handlers.cpp, or network_vpn.cpp.
+
+# 2026-12-12 10:11:43.716449
++Implement an opt-in SMSC LAN8720A Ethernet boot pilot gated by #ifdef ARSKA_ENABLE_ETH (no new platformio.ini environments) for Arduino ESP32 3.x (pioarduino) in net_link.
++
++Requirements:
++1. Under #ifdef ARSKA_ENABLE_ETH, define LAN8720A RMII defaults/overrides:
++   - PHY_ADDR default 0 (macro-overridable)
++   - MDC=IO23, MDIO=IO18, TXEN=IO21, TXD0=IO19, TXD1=IO22, CRS=IO27, RXD0=IO25, RXD1=IO26
++   - RMII_CLK on IO17 defaulting to ESP32-sourced clock (e.g. ETH_CLOCK_GPIO17_OUT, macro-overridable; no external crystal on board)
++   - RMII_RST/PWR on IO0 handled carefully so boot strapping is not disrupted (macro-configurable)
++   - Optional compile-time static IPv4 (DHCP by default) and optional mDNS once IPv4 is active.
++2. In net_link, during boot only when ARSKA_ENABLE_ETH is defined: try ETH with a short timeout (link + IP); if acquired, lock to ETH for this boot and skip WiFi.begin(); otherwise fall back to WiFi.
++3. Keep changes small, modular, in English; do not touch rule evaluation, overrides, config_storage.cpp, channels.cpp, web_handlers.cpp, or network_vpn.cpp.
+
+# 2026-12-12 10:19:20.421450
++Add an opt-in SMSC LAN8720A Ethernet boot pilot gated by #ifdef ARSKA_ENABLE_ETH in include/net_link.h and src/net_link.cpp for Arduino ESP32 3.x (pioarduino), without adding new platformio.ini environments.
++
++Requirements:
++- Under #ifdef ARSKA_ENABLE_ETH, define configurable macros for LAN8720A RMII: PHY_ADDR default 0, MDC=IO23, MDIO=IO18, TXEN=IO21, TXD0=IO19, TXD1=IO22, CRS=IO27, RXD0=IO25, RXD1=IO26, RMII_CLK=IO17 defaulting to ESP32-sourced clock (e.g. ETH_CLOCK_GPIO17_OUT, overridable; no external crystal on board), and RMII_RST/PWR=IO0 handled carefully so boot strapping is not disrupted.
++- Support optional compile-time static IPv4 (DHCP by default) and optional mDNS once IPv4 is active.
++- During boot only when ARSKA_ENABLE_ETH is defined, try ETH with a short timeout for link and IP; if acquired, lock to ETH for this boot and skip WiFi.begin(), otherwise fall back to WiFi.
++- Keep existing WiFi behavior intact and write code and comments in English.
+
+# 2026-12-12 10:19:20.421662
++Add an opt-in SMSC LAN8720A Ethernet boot pilot gated by #ifdef ARSKA_ENABLE_ETH in include/net_link.h and src/net_link.cpp for Arduino ESP32 3.x (pioarduino), without adding new platformio.ini environments.
++
++Requirements:
++- Under #ifdef ARSKA_ENABLE_ETH, define configurable macros for LAN8720A RMII: PHY_ADDR default 0, MDC=IO23, MDIO=IO18, TXEN=IO21, TXD0=IO19, TXD1=IO22, CRS=IO27, RXD0=IO25, RXD1=IO26, RMII_CLK=IO17 defaulting to ESP32-sourced clock (e.g. ETH_CLOCK_GPIO17_OUT, overridable; no external crystal on board), and RMII_RST/PWR=IO0 handled carefully so boot strapping is not disrupted.
++- Support optional compile-time static IPv4 (DHCP by default) and optional mDNS once IPv4 is active.
++- During boot only when ARSKA_ENABLE_ETH is defined, try ETH with a short timeout for link and IP; if acquired, lock to ETH for this boot and skip WiFi.begin(), otherwise fall back to WiFi.
++- Keep existing WiFi behavior intact and write code and comments in English.
+
+# 2026-12-12 13:57:02.970421
++Add an opt-in Olimex ESP32-EVB Rev K (LAN8710A/LAN8720 RMII) Ethernet boot pilot gated by #ifdef ARSKA_ENABLE_ETH in include/net_link.h and src/net_link.cpp only (no new platformio.ini environments) for Arduino ESP32 3.x (pioarduino).
++
++Requirements:
++- Keep ethernet state (such as ethernet_active) self-contained inside include/net_link.h and src/net_link.cpp.
++- Under #ifdef ARSKA_ENABLE_ETH, define macro-overridable defaults for Olimex ESP32-EVB Rev K RMII:
++  * PHY type: ETH_PHY_LAN8720 (overridable via macro)
++  * PHY_ADDR default 0 (overridable)
++  * MDC=23, MDIO=18
++  * RMII pins: TXEN=21, TXD0=19, TXD1=22, CRS=27, RXD0=25, RXD1=26 (all overridable)
++  * Clock mode: default ETH_CLOCK_GPIO0_IN (50 MHz input on GPIO0 from board clock, overridable via macro; do not default to GPIO17 output)
++  * Optional power/reset pin macro (default -1 / disabled unless overridden, avoiding unintended GPIO0 strapping interference)
++- Support optional compile-time static IPv4 (DHCP by default) and optional mDNS once IPv4 is active.
++- During boot only when ARSKA_ENABLE_ETH is defined, try ETH with a short timeout for link and IP; if acquired, lock to ETH for this boot and skip WiFi.begin(), otherwise fall back to WiFi.
++- Keep existing WiFi behavior intact and write code and comments in English.
+
+# 2026-12-12 13:57:02.970664
++Add an opt-in Olimex ESP32-EVB Rev K (LAN8710A/LAN8720 RMII) Ethernet boot pilot gated by #ifdef ARSKA_ENABLE_ETH in include/net_link.h and src/net_link.cpp only (no new platformio.ini environments) for Arduino ESP32 3.x (pioarduino).
++
++Requirements:
++- Keep ethernet state (such as ethernet_active) self-contained inside include/net_link.h and src/net_link.cpp.
++- Under #ifdef ARSKA_ENABLE_ETH, define macro-overridable defaults for Olimex ESP32-EVB Rev K RMII:
++  * PHY type: ETH_PHY_LAN8720 (overridable via macro)
++  * PHY_ADDR default 0 (overridable)
++  * MDC=23, MDIO=18
++  * RMII pins: TXEN=21, TXD0=19, TXD1=22, CRS=27, RXD0=25, RXD1=26 (all overridable)
++  * Clock mode: default ETH_CLOCK_GPIO0_IN (50 MHz input on GPIO0 from board clock, overridable via macro; do not default to GPIO17 output)
++  * Optional power/reset pin macro (default -1 / disabled unless overridden, avoiding unintended GPIO0 strapping interference)
++- Support optional compile-time static IPv4 (DHCP by default) and optional mDNS once IPv4 is active.
++- During boot only when ARSKA_ENABLE_ETH is defined, try ETH with a short timeout for link and IP; if acquired, lock to ETH for this boot and skip WiFi.begin(), otherwise fall back to WiFi.
++- Keep existing WiFi behavior intact and write code and comments in English.

@@ -139,7 +139,7 @@ void reset_config()
     s.ch[channel_idx].priority = channel_idx;
     s.ch[channel_idx].load = 0;
 
-    snprintf(s.ch[channel_idx].id_str, sizeof(s.ch[channel_idx].id_str), "channel %d", channel_idx + 1);
+ //   snprintf(s.ch[channel_idx].id_str, sizeof(s.ch[channel_idx].id_str), "channel %d", channel_idx + 1);
 
     for (int rule_idx = 0; rule_idx < CHANNEL_RULES_MAX; rule_idx++)
     {
@@ -302,7 +302,6 @@ void create_settings_doc(DynamicJsonDocument &doc, bool include_password, bool f
     doc["ch"][channel_idx]["template_id"] = s.ch[channel_idx].template_id;
     doc["ch"][channel_idx]["uptime_minimum"] = int(s.ch[channel_idx].uptime_minimum);
     doc["ch"][channel_idx]["load"] = int(s.ch[channel_idx].load);
-    snprintf(char_buffer, sizeof(char_buffer), "#%06lx", s.ch[channel_idx].channel_color);
     doc["ch"][channel_idx]["channel_color"] = char_buffer;
     doc["ch"][channel_idx]["priority"] = s.ch[channel_idx].priority;
 
@@ -749,7 +748,7 @@ if (is_nvs_load)
   {
     channel_idx = ajson_int_get(ch, (char *)"idx", channel_idx_loop);
     ajson_str_to_mem(ch, (char *)"id_str", s.ch[channel_idx].id_str, sizeof(s.ch[channel_idx].id_str));
-    Serial.printf("s.ch[channel_idx].id_str %s\n", s.ch[channel_idx].id_str);
+  //  Serial.printf("s.ch[channel_idx].id_str %s\n", s.ch[channel_idx].id_str);
 
     s.ch[channel_idx].type = ajson_int_get(ch, (char *)"type", s.ch[channel_idx].type);
     s.ch[channel_idx].config_mode = ajson_int_get(ch, (char *)"config_mode", s.ch[channel_idx].config_mode);

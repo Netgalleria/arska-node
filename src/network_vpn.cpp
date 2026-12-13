@@ -22,6 +22,7 @@ void clear_serial_input_buffer()
 #define CONSOLE_SETTINGS_EDITABLE_SECS 120
 // Handle (wifi) settings from serial console
 void process_settings_serial()
+
 {
   //  handle initial wifi setting from the serial console command line, first 2 minutes only
   // if (!wifi_sta_connected && Serial.available() && millis() < 1000 * 120)
@@ -276,7 +277,7 @@ int get_peer_idx(int id)
 
 bool wg_handshake(bool force_reconnect)
 {
-  if (!wifi_sta_connected)
+  if (!net_link_connected)
   {
     wg_status = REMOTE_STATUS_NO_INTERNET;
     return false;

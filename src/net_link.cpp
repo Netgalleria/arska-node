@@ -24,7 +24,7 @@ extern void set_timezone_ntp_settings(bool set_ntp);
 extern void start_mdns_service();
 #endif
 extern void io_tasks(uint8_t state);
-extern bool is_wifi_relay(uint8_t ch_type);
+extern bool is_http_relay(uint8_t ch_type);
 extern void clear_serial_input_buffer();
 
 // Note: keep ch_counters extern declaration matching its actual type in your codebase
@@ -264,7 +264,7 @@ bool connect_network()
     {
       for (int channel_idx = 0; channel_idx < CHANNEL_COUNT; channel_idx++)
       {
-        if (is_wifi_relay(s.ch[channel_idx].type))
+        if (is_http_relay(s.ch[channel_idx].type))
         {
           Serial.printf(PSTR("Reapply wifi relay state %d in init\n"), channel_idx);
           // ch_counters.update_times(channel_idx);

@@ -42,6 +42,7 @@ DEVEL BRANCH
 extern bool load_manager_discharge_in_overload;
 #define PING_ENABLED          // for testing if internet connection etc ok
 
+void load_config();
 // NVS storage functions
 bool save_config_to_nvs();
 bool load_config_from_nvs();
@@ -732,6 +733,9 @@ typedef struct
   uint8_t wannabe_profile;
   uint8_t default_profile;
 #endif
+  bool actuator_synced;        //!< True when actuator accepted last target profile/state
+  time_t actuator_last_try_ts; //!< Timestamp of last send attempt to actuator
+  uint8_t actuator_retry_cnt;
 } channel_struct;
 
 #ifdef SENSOR_DS18B20_ENABLED
@@ -1151,7 +1155,7 @@ extern int ch_prio_sorted[CHANNEL_COUNT];
 extern time_t load_manager_overload_last_ts;
 extern float load_manager_capacity_a;
 
-bool is_wifi_relay(uint8_t type);
+bool is_http_relay(uint8_t type);
 bool is_local_relay(uint8_t type);
 bool is_force_state_valid(int channel_idx);
 void read_channels_stats();
