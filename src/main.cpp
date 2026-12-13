@@ -1830,6 +1830,7 @@ void setup() {
         Serial.printf("DEBUG ch %d set wannabe_profile default profile %d\n", channel_idx, s.ch[channel_idx].default_profile);
         s.ch[channel_idx].wannabe_profile = s.ch[channel_idx].default_profile;
         s.ch[channel_idx].profile = s.ch[channel_idx].default_profile;
+        s.ch[channel_idx].actuator_synced = true;
 
         chstate_transit[channel_idx] = CH_STATE_BYDEFAULT;
 
