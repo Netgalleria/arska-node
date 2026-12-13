@@ -698,7 +698,7 @@ struct hw_template_st
 typedef struct
 {
   statement_st statements[RULE_STATEMENTS_MAX];
-  bool on;
+ // bool on;
   bool rule_active; // for showing if the rule is currently active, for tracing
 #ifdef BATTERY_ENABLED
   uint8_t profile;
