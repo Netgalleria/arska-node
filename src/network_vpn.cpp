@@ -277,7 +277,7 @@ int get_peer_idx(int id)
 
 bool wg_handshake(bool force_reconnect)
 {
-  if (!net_link_connected)
+  if (!net_link_connected())
   {
     wg_status = REMOTE_STATUS_NO_INTERNET;
     return false;

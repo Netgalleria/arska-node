@@ -531,13 +531,13 @@ bool apply_relay_state(int channel_idx, bool init_relay) {
 
     // do not try to connect if there is no wifi client initiated - or we should
     // to get an error
-    else if (net_link_connected && is_http_relay(s.ch[channel_idx].type)) {
+    else if (net_link_connected()&& is_http_relay(s.ch[channel_idx].type)) {
         bool switch_result = switch_http_relay(channel_idx, up);
         set_actuator_response(channel_idx, switch_result);
         return true;
     }
 #ifdef BATTERY_ENABLED
-    else if (net_link_connected && ch_is_multi_state(channel_idx)) {
+    else if (net_link_connected()&& ch_is_multi_state(channel_idx)) {
         if ((s.ch[channel_idx].type == CH_TYPE_FRONIUS_GEN24_MODBUS_TCP)) {
             bool modbus_result = set_profile_modbus_tcp(channel_idx);
             set_actuator_response(channel_idx, modbus_result);

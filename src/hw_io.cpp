@@ -287,7 +287,7 @@ void io_tasks(uint8_t state)
       set_led(RGB_WHITE, 9, LED_PATTERN_SHORT_LONG);
     else if (state == STATE_UPDATING)
       set_led(0, 255, 255, 4, LED_PATTERN_SHORT_2LONG);
-    else if (!net_link_connected) // Blue -AP mode.
+    else if (!net_link_connected()) // Blue -AP mode.
       set_led(0, 0, 255, 15, LED_PATTERN_2SHORT);
   }
   state_prev = state;
