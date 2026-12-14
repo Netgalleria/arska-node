@@ -263,7 +263,7 @@ bool switch_http_relay(int channel_idx, bool up) {
         sprintf(response_key, "POWER%d", s.ch[channel_idx].relay_unit_id);
     }
 
-    Serial.printf("url_to_call: %s\n", url_to_call);
+    Serial.printf("Calling url: %s\n", url_to_call);
 
     StaticJsonDocument<256> doc;
     yield();
