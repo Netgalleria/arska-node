@@ -1733,7 +1733,8 @@ void setup() {
     // Check if filesystem update is needed
     Serial.println(F("Checking filesystem version"));
 
-    todo_in_loop_update_firmware_partition = fs_mounted ? !(check_filesystem_version()) : true;
+#pragma  message("Firmware update from server temporarily disabled.")
+    //todo_in_loop_update_firmware_partition = fs_mounted ? !(check_filesystem_version()) : true;
 
     load_config();
 
