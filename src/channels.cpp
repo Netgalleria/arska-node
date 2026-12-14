@@ -534,7 +534,8 @@ bool apply_relay_state(int channel_idx, bool init_relay) {
 
     // do not try to connect if there is no wifi client initiated - or we should
     // to get an error
-    else if (net_link_connected()&& is_http_relay(s.ch[channel_idx].type)) {
+    else if (net_link_connected() && is_http_relay(s.ch[channel_idx].type)) {
+        Serial.printf("net_link_connected(): %s\n", net_link_connected ? "true" : "false");
         bool switch_result = switch_http_relay(channel_idx, up);
         set_actuator_response(channel_idx, switch_result);
         return true;
