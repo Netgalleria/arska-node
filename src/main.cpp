@@ -195,7 +195,8 @@ void log_msg(uint8_t type, const char *msg, bool write_to_file, bool update_last
 #ifdef DEBUG_FILE_ENABLED
     char datebuff[48];
     if (write_to_file && fs_mounted) {
-        File log_file = FILESYSTEM.open(debug_filename, "a");
+         bool fs_full =  (FILESYSTEM.totalBytes() - FILESYSTEM.usedBytes() < 2048);
+        File log_file = FILESYSTEM.open(debug_filename, fs_full ? FILE_WRITE:FILE_APPEND);
         if (!log_file) {
             Serial.println(F("Cannot open the log file."));
             return;

@@ -232,6 +232,9 @@ void set_actuator_response(int channel_idx, bool actuator_synced) {
 bool switch_http_relay(int channel_idx, bool up) {
     // char error_msg[ERROR_MSG_LEN];
     char url_to_call[256];
+    if (!net_link_connected()) {
+        return false;
+    }
 
     char response_key[20];
     bool switch_set_ok = false;
