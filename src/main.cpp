@@ -195,8 +195,8 @@ void log_msg(uint8_t type, const char *msg, bool write_to_file, bool update_last
 #ifdef DEBUG_FILE_ENABLED
     char datebuff[48];
     if (write_to_file && fs_mounted) {
-         bool fs_full =  (FILESYSTEM.totalBytes() - FILESYSTEM.usedBytes() < 2048);
-        File log_file = FILESYSTEM.open(debug_filename, fs_full ? FILE_WRITE:FILE_APPEND);
+        bool fs_full = (FILESYSTEM.totalBytes() - FILESYSTEM.usedBytes() < 2048);
+        File log_file = FILESYSTEM.open(debug_filename, fs_full ? FILE_WRITE : FILE_APPEND);
         if (!log_file) {
             Serial.println(F("Cannot open the log file."));
             return;
@@ -1528,7 +1528,7 @@ void set_timezone_ntp_settings(bool set_ntp) {
         Serial.printf(PSTR("Setup waiting for clock time, current ts: %lld\n"), (long long)time(nullptr));
     }
 }
-
+/*
 #ifdef CRASH_REPORTING_ENABLED
 #include "rom/ets_sys.h"
 
@@ -1566,7 +1566,7 @@ const uint8_t guruCauses[] = {
         // Optionally more like 31, 32 (coprocessor)
 };
 #endif
-
+*/
 //************** S E T U P *****************/
 
 /**
@@ -1701,19 +1701,20 @@ void setup() {
         fs_mounted = true;
         Serial.println(F("Filesystem initialized"));
     }
-
-#ifdef CRASH_REPORTING_ENABLED
-    if (rtc_crash_flag) {
-        sprintf(error_msg_buf, PSTR("Crashed before previous boot, cause: %lu, PC: 0x%08X\n"), rtc_crash_reason, (unsigned int)rtc_crash_pc);
-        log_msg(MSG_TYPE_ERROR, error_msg_buf, true, false);
-        Serial.printf("Crashed before previous boot, cause: %lu, PC: 0x%08X\n", rtc_crash_reason, (unsigned int)rtc_crash_pc);
-        rtc_crash_flag = false;
-    }
-    Serial.println("Registering handler for Guru Meditation causes...");
-    for (int i = 0; i < sizeof(guruCauses); i++) {
-        xt_set_exception_handler(guruCauses[i], universal_guru_handler);
-    }
-#endif
+    /*
+    #ifdef CRASH_REPORTING_ENABLED
+        if (rtc_crash_flag) {
+            sprintf(error_msg_buf, PSTR("Crashed before previous boot, cause: %lu, PC: 0x%08X\n"), rtc_crash_reason, (unsigned int)rtc_crash_pc);
+            log_msg(MSG_TYPE_ERROR, error_msg_buf, true, false);
+            Serial.printf("Crashed before previous boot, cause: %lu, PC: 0x%08X\n", rtc_crash_reason, (unsigned int)rtc_crash_pc);
+            rtc_crash_flag = false;
+        }
+        Serial.println("Registering handler for Guru Meditation causes...");
+        for (int i = 0; i < sizeof(guruCauses); i++) {
+            xt_set_exception_handler(guruCauses[i], universal_guru_handler);
+        }
+    #endif
+    */
 
     // if (wakeup_reason == ESP_SLEEP_WAKEUP_TIMER)
     //   log_msg(MSG_TYPE_INFO, "Wakeup caused by timer", true);
@@ -1733,8 +1734,8 @@ void setup() {
     // Check if filesystem update is needed
     Serial.println(F("Checking filesystem version"));
 
-#pragma  message("Firmware update from server temporarily disabled.")
-    //todo_in_loop_update_firmware_partition = fs_mounted ? !(check_filesystem_version()) : true;
+#pragma message("Firmware update from server temporarily disabled.")
+    // todo_in_loop_update_firmware_partition = fs_mounted ? !(check_filesystem_version()) : true;
 
     load_config();
 
@@ -2006,6 +2007,50 @@ void setup() {
 
     // TODO: remove function notfound
     server_web.onNotFound([](AsyncWebServerRequest *request) { request->send(404, "text/plain", "Not found"); });
+
+#ifdef CRASH_REPORTING_ENABLED
+#include "esp_core_dump.h"
+#include "esp_partition.h"
+
+    server_web.on("/coredump", HTTP_GET, [](AsyncWebServerRequest *request) {
+        size_t dumpAddr = 0, dumpSize = 0;
+        if (esp_core_dump_image_get(&dumpAddr, &dumpSize) != ESP_OK || dumpSize == 0) {
+            request->send(404, "text/plain", "No valid core dump found");
+            return;
+        }
+
+        const esp_partition_t *part = esp_partition_find_first(
+            ESP_PARTITION_TYPE_DATA, ESP_PARTITION_SUBTYPE_DATA_COREDUMP, NULL);
+        if (!part) {
+            request->send(500, "text/plain", "Core dump partition not found");
+            return;
+        }
+
+        // Note: dumpAddr is an absolute flash offset; convert to partition-relative offset
+        size_t partOffset = dumpAddr - part->address;
+
+        AsyncWebServerResponse *response = request->beginChunkedResponse(
+            "application/octet-stream",
+            [part, partOffset, dumpSize](uint8_t *buffer, size_t maxLen, size_t index) -> size_t {
+                if (index >= dumpSize) {
+                    return 0; // End of stream
+                }
+                size_t toRead = std::min(maxLen, dumpSize - index);
+                if (esp_partition_read(part, partOffset + index, buffer, toRead) != ESP_OK) {
+                    return 0; // Abort on flash read error
+                }
+                return toRead;
+            });
+        response->addHeader("Content-Disposition", "attachment; filename=\"coredump.elf\"");
+        request->send(response);
+    });
+
+    server_web.on("/coredump/erase", HTTP_POST, [](AsyncWebServerRequest *request) {
+        esp_core_dump_image_erase();
+        request->send(200, "text/plain", "Core dump erased");
+    });
+
+#endif
 
     // TODO: remove force create
     // generate_ui_constants(true); // generate ui constant json if needed

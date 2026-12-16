@@ -3034,7 +3034,7 @@ function check_restart_request(data, card_id) {
         if (data.refresh > 0) {
             console.log("Reloaded in ", data.refresh, "seconds");
             setTimeout(function () { location.reload(); }, data.refresh * 1000);
-            live_alert("config", "Updating system...wait patiently...", 'success');
+            live_alert("config", "Updating system. Patience is a virtue.", 'success');
             document.getElementById("config_spinner").style.display = "block";
             // $("#config_spinner").show();
         }

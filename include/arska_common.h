@@ -129,6 +129,11 @@ template<typename T> class timeSeriesTemplate;
 RTC_PCF8563 rtc;
 #endif
 
+#ifdef CRASH_REPORTING_ENABLED
+#include "esp_core_dump.h"
+#include "esp_partition.h"
+#endif
+
 /*
 #ifdef RTC_DS3231_ENABLED
 #include <RTClib.h>

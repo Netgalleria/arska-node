@@ -4,8 +4,9 @@ Fronius Gen24 Plus (int+SF / SunSpec Model 124) Modbus TCP & WebSocket emulator.
 
 Simulates holding registers, real-time State of Charge (SoC) tracking with
 configurable min/max limits, profile inference from (StorCtl_Mod, InWRte, OutWRte),
-house net load interaction, persistent state on disk, logging, and a live Web UI
-over WebSocket.
+house net load interaction, configurable Modbus response delays and no-response
+faults (random or periodic, updatable live via WebSocket UI), persistent state
+on disk, logging, and a live Web UI over WebSocket.
 """
 
 import argparse
@@ -15,7 +16,9 @@ import hashlib
 import json
 import logging
 import os
+import random
 import signal
+import socket
 import struct
 import sys
 import time
@@ -76,6 +79,21 @@ def to_uint16(val: int) -> int:
     return int(round(val)) & 0xFFFF
 
 
+def clamp_prob(val: float) -> float:
+    return max(0.0, min(1.0, float(val)))
+
+
+def is_periodic_hit(call_num: int, prob: float) -> bool:
+    """Deterministic periodic trigger for probability p in [0.0, 1.0]."""
+    p = clamp_prob(prob)
+    if p <= 0.0 or call_num <= 0:
+        return False
+    if p >= 1.0:
+        return True
+    period = max(1, int(round(1.0 / p)))
+    return (call_num % period) == 0
+
+
 @dataclass
 class EmulatorConfig:
     modbus_host: str = "0.0.0.0"
@@ -89,6 +107,12 @@ class EmulatorConfig:
     soc_min: float = 10.0
     soc_max: float = 90.0
     tick_seconds: float = 1.0
+    fault_mode: str = "random"  # "random" or "periodic"
+    delay_prob: float = 0.0
+    delay_seconds: float = 2.0
+    no_response_prob: float = 0.0
+    no_response_mode: str = "hang"  # "close" or "hang"
+    hang_seconds: float = 35.0
     state_file: Path = Path("fronius_emu_state.json")
     log_file: Path = Path("fronius_emu.log")
 
@@ -108,6 +132,9 @@ class EmulatorState:
     battery_power_w: float = 0.0
     last_update_ts: float = field(default_factory=time.time)
     last_soc_save_ts: float = field(default_factory=time.time)
+    modbus_call_count: int = 0
+    modbus_delayed_count: int = 0
+    modbus_no_resp_count: int = 0
     clients: set[Any] = field(default_factory=set)
 
     def __post_init__(self) -> None:
@@ -181,14 +208,11 @@ class EmulatorState:
         if stor_ctl == 0:
             return PROFILE_BATT_NO_CTRL, PROFILE_NAMES[PROFILE_BATT_NO_CTRL]
 
-        # Excess profiles: one limit is 100% and the opposite is 0%
         if abs(in_pct - 100.0) < 2.0 and abs(out_pct - 0.0) < 2.0:
             return PROFILE_BATT_CHARGE_EXCESS, PROFILE_NAMES[PROFILE_BATT_CHARGE_EXCESS]
         if abs(in_pct - 0.0) < 2.0 and abs(out_pct - 100.0) < 2.0:
             return PROFILE_BATT_DISCHARGE_EXCESS, PROFILE_NAMES[PROFILE_BATT_DISCHARGE_EXCESS]
 
-        # Fixed profiles (100..140 in steps of 5)
-        # In Arska: InWRte = (120 - profile) * 5, OutWRte = (profile - 120) * 5
         best_id = PROFILE_BATT_CHARGE_0
         best_diff = float("inf")
         for pid in range(PROFILE_BATT_CHARGE_100, PROFILE_BATT_DISCHARGE_100 + 1, PROFILE_STEP):
@@ -213,7 +237,6 @@ class EmulatorState:
         prev_pid = self.inferred_profile_id
         prev_pwr = self.battery_power_w
 
-        # Positive battery_power_w = charging battery; negative battery_power_w = discharging battery
         target_power_w = 0.0
         soc = self.soc_pct
 
@@ -221,18 +244,14 @@ class EmulatorState:
             new_fsm = "NO_EXTERNAL_CTRL"
             target_power_w = 0.0
         elif pid == PROFILE_BATT_CHARGE_EXCESS:
-            # Negative net_load_w means surplus PV generation -> charge battery
             surplus_w = max(0.0, -self.net_load_w)
             target_power_w = min(self.cfg.max_power_w, surplus_w)
             new_fsm = "CHARGING_EXCESS" if target_power_w > 1.0 else "WAIT_EXCESS_CHARGE"
         elif pid == PROFILE_BATT_DISCHARGE_EXCESS:
-            # Positive net_load_w means net house consumption -> discharge battery to cover load
             deficit_w = max(0.0, self.net_load_w)
             target_power_w = -min(self.cfg.max_power_w, deficit_w)
             new_fsm = "DISCHARGING_EXCESS" if abs(target_power_w) > 1.0 else "WAIT_EXCESS_DISCHARGE"
         else:
-            # Fixed or general rate control using clamped percentages
-            # Clamp in_pct and out_pct to [-100, 100]
             c_in = max(-100.0, min(100.0, in_pct))
             c_out = max(-100.0, min(100.0, out_pct))
             if c_in > 0.0 and abs(c_out) < 0.01:
@@ -245,7 +264,6 @@ class EmulatorState:
                 target_power_w = 0.0
                 new_fsm = "IDLE_BLOCKED"
             else:
-                # Combined window: net of charge (+) and discharge (-)
                 net_pct = max(-100.0, min(100.0, c_in - c_out))
                 target_power_w = (net_pct / 100.0) * self.cfg.max_power_w
                 if target_power_w > 1.0:
@@ -255,7 +273,6 @@ class EmulatorState:
                 else:
                     new_fsm = "IDLE_LIMITED"
 
-        # Enforce SOC_MIN and SOC_MAX limits
         if target_power_w > 0.0 and soc >= self.cfg.soc_max:
             target_power_w = 0.0
             new_fsm = f"SOC_MAX_CLAMPED ({self.cfg.soc_max:.0f}%)"
@@ -301,6 +318,59 @@ class EmulatorState:
 
         self._recompute_control_and_power(now_ts=now, log_transition=True)
         self._save_persisted_state(force=False, now_ts=now)
+
+    def plan_modbus_action(self) -> tuple[str, float]:
+        """
+        Decide behavior for an incoming Modbus request:
+        - Returns ("no_response", 0.0) to drop or hang without replying
+        - Returns ("delay", delay_sec) to sleep delay_sec before replying
+        - Returns ("ok", 0.0) for immediate normal reply
+        """
+        self.modbus_call_count += 1
+        call_num = self.modbus_call_count
+        no_resp_p = clamp_prob(self.cfg.no_response_prob)
+        delay_p = clamp_prob(self.cfg.delay_prob)
+        mode = self.cfg.fault_mode if self.cfg.fault_mode in ("random", "periodic") else "random"
+
+        if mode == "periodic":
+            hit_no_resp = is_periodic_hit(call_num, no_resp_p)
+            hit_delay = (not hit_no_resp) and is_periodic_hit(call_num, delay_p)
+        else:
+            r = random.random()
+            hit_no_resp = r < no_resp_p
+            hit_delay = (not hit_no_resp) and (r < no_resp_p + delay_p)
+
+        if hit_no_resp:
+            self.modbus_no_resp_count += 1
+            return "no_response", 0.0
+        if hit_delay:
+            self.modbus_delayed_count += 1
+            return "delay", max(0.0, float(self.cfg.delay_seconds))
+        return "ok", 0.0
+
+    def update_fault_settings(self, patch: dict[str, Any]) -> None:
+        if "fault_mode" in patch and patch["fault_mode"] in ("random", "periodic"):
+            self.cfg.fault_mode = patch["fault_mode"]
+        if "delay_prob" in patch:
+            self.cfg.delay_prob = clamp_prob(float(patch["delay_prob"]))
+        if "delay_seconds" in patch:
+            self.cfg.delay_seconds = max(0.0, float(patch["delay_seconds"]))
+        if "no_response_prob" in patch:
+            self.cfg.no_response_prob = clamp_prob(float(patch["no_response_prob"]))
+        if "no_response_mode" in patch and patch["no_response_mode"] in ("close", "hang"):
+            self.cfg.no_response_mode = patch["no_response_mode"]
+        if "hang_seconds" in patch:
+            self.cfg.hang_seconds = max(0.5, float(patch["hang_seconds"]))
+
+        self.logger.info(
+            "FAULT CONFIG UPDATED: mode=%s delay_prob=%.2f delay_s=%.2f no_resp_prob=%.2f no_resp_mode=%s hang_s=%.1f",
+            self.cfg.fault_mode,
+            self.cfg.delay_prob,
+            self.cfg.delay_seconds,
+            self.cfg.no_response_prob,
+            self.cfg.no_response_mode,
+            self.cfg.hang_seconds,
+        )
 
     def set_soc_pct(self, new_soc_pct: float) -> None:
         self.advance_time()
@@ -448,6 +518,17 @@ class EmulatorState:
             "battery_power_w": round(self.battery_power_w, 1),
             "battery_power_kw": round(self.battery_power_w / 1000.0, 3),
             "arska_scale_factor": self.arska_scale_factor,
+            "faults": {
+                "fault_mode": self.cfg.fault_mode,
+                "delay_prob": round(self.cfg.delay_prob, 3),
+                "delay_seconds": round(self.cfg.delay_seconds, 2),
+                "no_response_prob": round(self.cfg.no_response_prob, 3),
+                "no_response_mode": self.cfg.no_response_mode,
+                "hang_seconds": round(self.cfg.hang_seconds, 1),
+                "call_count": self.modbus_call_count,
+                "delayed_count": self.modbus_delayed_count,
+                "no_resp_count": self.modbus_no_resp_count,
+            },
             "modbus": {
                 "unit_id": self.cfg.unit_id,
                 str(REG_SUNSEC_STATUS): SUNSEC_STATUS_EXPECTED,
@@ -463,6 +544,73 @@ class EmulatorState:
                 "out_wrte_pct": round(out_pct, 1),
             },
         }
+
+
+async def _simulate_no_response(
+    reader: asyncio.StreamReader,
+    writer: asyncio.StreamWriter,
+    state: EmulatorState,
+    logger: logging.Logger,
+    peer_str: str,
+    tx_id: int,
+    func_code: int,
+) -> None:
+    """Drop connection immediately or hang until client disconnects or hang_seconds expires."""
+    mode = state.cfg.no_response_mode
+    if mode == "close":
+        logger.warning(
+            "MODBUS NO_RESPONSE [%s] tx=%d fc=0x%02X -> immediate close",
+            peer_str,
+            tx_id,
+            func_code,
+        )
+        sock = writer.get_extra_info("socket")
+        if isinstance(sock, socket.socket):
+            try:
+                sock.shutdown(socket.SHUT_RDWR)
+            except OSError:
+                pass
+        writer.close()
+        return
+
+    hang_s = max(0.5, float(state.cfg.hang_seconds))
+    start = time.monotonic()
+    logger.warning(
+        "MODBUS NO_RESPONSE [%s] tx=%d fc=0x%02X -> hanging up to %.1f s (waiting for client timeout)",
+        peer_str,
+        tx_id,
+        func_code,
+        hang_s,
+    )
+    client_closed = False
+    try:
+        data = await asyncio.wait_for(reader.read(1), timeout=hang_s)
+        if data == b"":
+            client_closed = True
+    except asyncio.TimeoutError:
+        client_closed = False
+    except Exception:
+        client_closed = True
+    finally:
+        elapsed = time.monotonic() - start
+        if client_closed:
+            logger.info(
+                "MODBUS HANG END [%s] tx=%d -> client closed after %.2f s",
+                peer_str,
+                tx_id,
+                elapsed,
+            )
+        else:
+            logger.info(
+                "MODBUS HANG END [%s] tx=%d -> hang hold expired after %.2f s",
+                peer_str,
+                tx_id,
+                elapsed,
+            )
+        try:
+            writer.close()
+        except Exception:
+            pass
 
 
 async def handle_modbus_client(
@@ -482,11 +630,25 @@ async def handle_modbus_client(
             pdu = await reader.readexactly(length - 1)
             func_code = pdu[0]
 
+            action, delay_s = state.plan_modbus_action()
+            if action == "no_response":
+                await _simulate_no_response(reader, writer, state, logger, peer_str, tx_id, func_code)
+                return
+
+            if action == "delay" and delay_s > 0.0:
+                logger.info(
+                    "MODBUS DELAY [%s] tx=%d fc=0x%02X -> sleeping %.2f s before reply",
+                    peer_str,
+                    tx_id,
+                    func_code,
+                    delay_s,
+                )
+                await asyncio.sleep(delay_s)
+
             if unit_id not in (state.cfg.unit_id, 0, 255):
                 logger.debug("MODBUS [%s] ignored unit_id=%d (expected %d)", peer_str, unit_id, state.cfg.unit_id)
 
             if func_code == 0x03 and len(pdu) >= 5:
-                # Read Holding Registers
                 start_addr, reg_count = struct.unpack(">HH", pdu[1:5])
                 if not (1 <= reg_count <= 125):
                     resp_pdu = struct.pack(">BB", func_code | 0x80, 0x03)
@@ -504,12 +666,10 @@ async def handle_modbus_client(
                         f">{reg_count}H", *regs
                     )
             elif func_code == 0x06 and len(pdu) >= 5:
-                # Write Single Register
                 reg_addr, raw_val = struct.unpack(">HH", pdu[1:5])
                 state.write_single_register(reg_addr, raw_val)
                 resp_pdu = pdu[:5]
             elif func_code == 0x10 and len(pdu) >= 6:
-                # Write Multiple Registers
                 start_addr, reg_count, byte_count = struct.unpack(">HHB", pdu[1:6])
                 expected_bytes = reg_count * 2
                 if byte_count != expected_bytes or len(pdu) < 6 + expected_bytes:
@@ -519,7 +679,6 @@ async def handle_modbus_client(
                     state.write_multiple_registers(start_addr, vals)
                     resp_pdu = struct.pack(">BHH", func_code, start_addr, reg_count)
             else:
-                # Illegal Function
                 resp_pdu = struct.pack(">BB", func_code | 0x80, 0x01)
 
             resp_mbap = struct.pack(">HHHB", tx_id, proto_id, len(resp_pdu) + 1, unit_id)
@@ -551,7 +710,7 @@ class WebSocketConn:
             return
         payload = text.encode("utf-8")
         length = len(payload)
-        header = bytearray([0x81])  # FIN + text frame
+        header = bytearray([0x81])
         if length < 126:
             header.append(length)
         elif length < 65536:
@@ -574,10 +733,10 @@ class WebSocketConn:
         masked = (b2 & 0x80) != 0
         length = b2 & 0x7F
 
-        if opcode == 0x8:  # Close
+        if opcode == 0x8:
             self.closed = True
             return None
-        if opcode == 0x9:  # Ping -> Pong
+        if opcode == 0x9:
             pong_len = length
             mask_key = await self.reader.readexactly(4) if masked else b""
             data = await self.reader.readexactly(pong_len) if pong_len else b""
@@ -586,7 +745,7 @@ class WebSocketConn:
             self.writer.write(bytes([0x8A, len(data)]) + data)
             await self.writer.drain()
             return ""
-        if opcode == 0xA:  # Pong
+        if opcode == 0xA:
             if masked:
                 await self.reader.readexactly(4)
             if length:
@@ -643,6 +802,7 @@ INDEX_HTML = """<!DOCTYPE html>
       --accent: #38bdf8;
       --accent-2: #22c55e;
       --warn: #f59e0b;
+      --danger: #ef4444;
       --border: #334155;
     }
     * { box-sizing: border-box; }
@@ -677,11 +837,11 @@ INDEX_HTML = """<!DOCTYPE html>
       border: 1px solid rgba(56, 189, 248, 0.35);
     }
     .container {
-      max-width: 1180px;
+      max-width: 1220px;
       margin: 24px auto;
       padding: 0 20px 40px;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
       gap: 18px;
     }
     .card {
@@ -723,25 +883,25 @@ INDEX_HTML = """<!DOCTYPE html>
     .control-row {
       display: flex;
       gap: 8px;
-      margin-top: 12px;
+      margin-top: 10px;
       align-items: center;
       flex-wrap: wrap;
     }
     .control-row label {
-      min-width: 130px;
+      min-width: 145px;
       color: var(--muted);
-      font-size: 0.9rem;
+      font-size: 0.88rem;
     }
     input, select, button {
       background: var(--panel-2);
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 8px 10px;
-      font-size: 0.92rem;
+      padding: 7px 10px;
+      font-size: 0.9rem;
     }
-    input { width: 115px; }
-    select { flex: 1; min-width: 210px; }
+    input { width: 110px; }
+    select { flex: 1; min-width: 170px; }
     button {
       background: var(--accent);
       color: #06202a;
@@ -749,10 +909,23 @@ INDEX_HTML = """<!DOCTYPE html>
       border: none;
       cursor: pointer;
     }
+    button.warn-btn {
+      background: var(--warn);
+      color: #1f1300;
+    }
+    button.danger-btn {
+      background: var(--danger);
+      color: #ffffff;
+    }
     button:hover { filter: brightness(1.08); }
     .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
     .footer-links { margin-top: 12px; font-size: 0.9rem; }
     .footer-links a { color: var(--accent); text-decoration: none; }
+    .stats-line {
+      margin-top: 10px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
   </style>
 </head>
 <body>
@@ -760,7 +933,7 @@ INDEX_HTML = """<!DOCTYPE html>
     <div>
       <h1>Fronius Gen24 Plus Emulator (int+SF)</h1>
       <div style="color: var(--muted); font-size: 0.85rem; margin-top: 2px;">
-        Real-time SoC state machine, profile inference &amp; Modbus TCP bridge
+        Real-time SoC state machine, profile inference, fault injection &amp; Modbus TCP bridge
       </div>
     </div>
     <div id="wsStatus" class="badge">Connecting WS...</div>
@@ -813,9 +986,6 @@ INDEX_HTML = """<!DOCTYPE html>
         <input id="netLoadInput" type="number" step="50" value="0" />
         <button onclick="sendNetLoad()">Apply Net Load</button>
       </div>
-      <div style="color: var(--muted); font-size: 0.8rem; margin-top: 6px;">
-        Net Load: negative = PV surplus (charging in EXCESS mode), positive = house load (discharging in EXCESS mode).
-      </div>
       <div class="control-row">
         <label for="profileSelect">Force Profile</label>
         <select id="profileSelect">
@@ -837,6 +1007,37 @@ INDEX_HTML = """<!DOCTYPE html>
     </section>
 
     <section class="card">
+      <h2>Modbus Fault Injection (Delay &amp; No Response)</h2>
+      <div class="control-row">
+        <label for="faultModeSelect">Trigger Mode</label>
+        <select id="faultModeSelect">
+          <option value="random">random (probability per call)</option>
+          <option value="periodic">periodic (regular interval)</option>
+        </select>
+      </div>
+      <div class="control-row">
+        <label for="delayProbInput">Delay Prob (0..1)</label>
+        <input id="delayProbInput" type="number" step="0.05" min="0" max="1" value="0" />
+        <label for="delaySecInput" style="min-width:auto;">Delay (s)</label>
+        <input id="delaySecInput" type="number" step="0.5" min="0" max="60" value="2" style="width:80px;" />
+      </div>
+      <div class="control-row">
+        <label for="noRespProbInput">No-Resp Prob (0..1)</label>
+        <input id="noRespProbInput" type="number" step="0.05" min="0" max="1" value="0" />
+        <select id="noRespModeSelect" style="min-width:120px;">
+          <option value="hang">hang (timeout)</option>
+          <option value="close">close (drop)</option>
+        </select>
+      </div>
+      <div class="control-row">
+        <button onclick="sendFaultConfig()">Apply Fault Settings</button>
+        <button class="danger-btn" onclick="triggerBadModbus()">Bad Modbus (80% No-Resp)</button>
+        <button class="warn-btn" onclick="clearFaults()">Clear Faults</button>
+      </div>
+      <div id="faultStats" class="stats-line mono">-</div>
+    </section>
+
+    <section class="card">
       <h2>Modbus Holding Registers</h2>
       <div class="kv-grid" id="modbusGrid"></div>
     </section>
@@ -844,6 +1045,8 @@ INDEX_HTML = """<!DOCTYPE html>
 
   <script>
     let ws;
+    let faultInitialized = false;
+
     function connectWs() {
       const proto = location.protocol === 'https:' ? 'wss:' : 'ws:';
       ws = new WebSocket(`${proto}//${location.host}/ws`);
@@ -876,6 +1079,20 @@ INDEX_HTML = """<!DOCTYPE html>
       document.getElementById('cfgInvKw').textContent = `${d.inverter_kw} kW`;
       document.getElementById('cfgSocLimits').textContent = `${d.soc_min}% .. ${d.soc_max}%`;
       document.getElementById('cfgSf').textContent = `${d.arska_scale_factor}`;
+
+      if (d.faults && !faultInitialized) {
+        document.getElementById('faultModeSelect').value = d.faults.fault_mode;
+        document.getElementById('delayProbInput').value = d.faults.delay_prob;
+        document.getElementById('delaySecInput').value = d.faults.delay_seconds;
+        document.getElementById('noRespProbInput').value = d.faults.no_response_prob;
+        document.getElementById('noRespModeSelect').value = d.faults.no_response_mode;
+        faultInitialized = true;
+      }
+
+      if (d.faults) {
+        document.getElementById('faultStats').textContent =
+          `Active: ${d.faults.fault_mode} | delay=${(d.faults.delay_prob * 100).toFixed(0)}% (${d.faults.delay_seconds}s) | no_resp=${(d.faults.no_response_prob * 100).toFixed(0)}% (${d.faults.no_response_mode}) | calls=${d.faults.call_count} (delayed=${d.faults.delayed_count}, no_resp=${d.faults.no_resp_count})`;
+      }
 
       const mb = d.modbus;
       const rows = [
@@ -911,6 +1128,34 @@ INDEX_HTML = """<!DOCTYPE html>
       if (!Number.isNaN(pid) && ws && ws.readyState === WebSocket.OPEN) {
         ws.send(JSON.stringify({ type: 'set_profile', profile_id: pid }));
       }
+    }
+
+    function sendFaultConfig() {
+      if (!ws || ws.readyState !== WebSocket.OPEN) return;
+      const payload = {
+        type: 'set_faults',
+        fault_mode: document.getElementById('faultModeSelect').value,
+        delay_prob: parseFloat(document.getElementById('delayProbInput').value) || 0,
+        delay_seconds: parseFloat(document.getElementById('delaySecInput').value) || 0,
+        no_response_prob: parseFloat(document.getElementById('noRespProbInput').value) || 0,
+        no_response_mode: document.getElementById('noRespModeSelect').value,
+      };
+      ws.send(JSON.stringify(payload));
+    }
+
+    function triggerBadModbus() {
+      document.getElementById('faultModeSelect').value = 'random';
+      document.getElementById('delayProbInput').value = '0.20';
+      document.getElementById('delaySecInput').value = '3.0';
+      document.getElementById('noRespProbInput').value = '0.80';
+      document.getElementById('noRespModeSelect').value = 'hang';
+      sendFaultConfig();
+    }
+
+    function clearFaults() {
+      document.getElementById('delayProbInput').value = '0';
+      document.getElementById('noRespProbInput').value = '0';
+      sendFaultConfig();
     }
 
     window.addEventListener('load', connectWs);
@@ -978,6 +1223,8 @@ async def handle_http_or_ws(
                             state.set_net_load_w(float(cmd["net_load_w"]))
                         elif ctype == "set_profile" and "profile_id" in cmd:
                             state.apply_profile_preset(int(cmd["profile_id"]))
+                        elif ctype == "set_faults":
+                            state.update_fault_settings(cmd)
                         await broadcast_state(state)
                     except Exception as exc:
                         logger.warning("WS invalid command '%s': %s", msg, exc)
@@ -1066,7 +1313,7 @@ def parse_args() -> EmulatorConfig:
     parser.add_argument("--modbus-port", type=int, default=502, help="Modbus TCP listen port (default: 502)")
     parser.add_argument("--unit-id", type=int, default=1, help="Modbus unit/slave ID (default: 1)")
     parser.add_argument("--web-host", default="0.0.0.0", help="HTTP/WebSocket listen address")
-    parser.add_argument("--web-port", type=int, default=8081, help="HTTP/WebSocket listen port (default: 8080)")
+    parser.add_argument("--web-port", type=int, default=8081, help="HTTP/WebSocket listen port (default: 8081)")
     parser.add_argument(
         "--capacity-wh",
         type=float,
@@ -1088,6 +1335,42 @@ def parse_args() -> EmulatorConfig:
     parser.add_argument("--soc-min", type=float, default=10.0, help="Minimum SoC limit in %% (default: 10)")
     parser.add_argument("--soc-max", type=float, default=90.0, help="Maximum SoC limit in %% (default: 90)")
     parser.add_argument("--tick-seconds", type=float, default=1.0, help="Simulation update tick in seconds")
+    parser.add_argument(
+        "--fault-mode",
+        choices=("random", "periodic"),
+        default="random",
+        help="Fault trigger mode: random or periodic (default: random)",
+    )
+    parser.add_argument(
+        "--delay-prob",
+        type=float,
+        default=0.0,
+        help="Probability (0.0..1.0) of delaying Modbus reply (default: 0.0)",
+    )
+    parser.add_argument(
+        "--delay-seconds",
+        type=float,
+        default=2.0,
+        help="Modbus reply delay in seconds when triggered (default: 2.0)",
+    )
+    parser.add_argument(
+        "--no-response-prob",
+        type=float,
+        default=0.0,
+        help="Probability (0.0..1.0) of sending no Modbus response (default: 0.0)",
+    )
+    parser.add_argument(
+        "--no-response-mode",
+        choices=("close", "hang"),
+        default="hang",
+        help="No-response behavior: close immediately or hang until timeout (default: hang)",
+    )
+    parser.add_argument(
+        "--hang-seconds",
+        type=float,
+        default=35.0,
+        help="Max seconds to keep hanging socket open before emulator closes (default: 35.0)",
+    )
     parser.add_argument(
         "--state-file",
         type=Path,
@@ -1114,6 +1397,12 @@ def parse_args() -> EmulatorConfig:
         soc_min=args.soc_min,
         soc_max=args.soc_max,
         tick_seconds=args.tick_seconds,
+        fault_mode=args.fault_mode,
+        delay_prob=clamp_prob(args.delay_prob),
+        delay_seconds=max(0.0, args.delay_seconds),
+        no_response_prob=clamp_prob(args.no_response_prob),
+        no_response_mode=args.no_response_mode,
+        hang_seconds=max(0.5, args.hang_seconds),
         state_file=args.state_file,
         log_file=args.log_file,
     )
