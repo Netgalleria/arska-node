@@ -1639,7 +1639,6 @@ void setup() {
         memset(variable_history, 0, sizeof(variable_history));
         memset(channel_history_s, 0, sizeof(channel_history_s));
     };
-
     delay(2000); // wait for console to settle - only needed when debugging
 
 // RTC PCF8563 functionality  -work in progress
@@ -1678,6 +1677,8 @@ void setup() {
 
     // String
     wifi_mac_short = WiFi.macAddress();
+
+    wifi_sta_connection_ended_ms = millis();
     for (int i = 14; i > 0; i -= 3) {
         wifi_mac_short.remove(i, 1);
     }
@@ -2009,8 +2010,6 @@ void setup() {
     server_web.onNotFound([](AsyncWebServerRequest *request) { request->send(404, "text/plain", "Not found"); });
 
 #ifdef CRASH_REPORTING_ENABLED
-
-
     server_web.on("/coredump", HTTP_GET, [](AsyncWebServerRequest *request) {
         size_t dumpAddr = 0, dumpSize = 0;
         if (esp_core_dump_image_get(&dumpAddr, &dumpSize) != ESP_OK || dumpSize == 0) {
@@ -2156,18 +2155,24 @@ void loop() {
     }
 #endif
 
+    // Kevyt uudelleenyhdistäminen kesken ajon (ei luo AP:ta eikä blokkaa looppia)
     if (!net_link_connected() && wifi_sta_connection_required && (millis() - wifi_connect_tried_last_ms > WIFI_FAILED_RECONNECT_INTERVAL_SEC * 1000)) {
-        Serial.println(PSTR("Trying to reconnect wifi"));
-        connect_network();
+        wifi_connect_tried_last_ms = millis();
+        Serial.println(F("Trying lightweight wifi reconnect..."));
+        
+        wifi_assoc_refused = false;
+        WiFi.disconnect(false);
+        WiFi.mode(WIFI_STA);
+        WiFi.begin(s.wifi_ssid, s.wifi_password);
     }
 
+    // Viimeinen hätävara: jos GW ei palaa linjoille pitkänkään ajan (esim. 10-15 min) jälkeen, buutataan
     if (!net_link_connected() && wifi_sta_connection_required && ((millis() - wifi_sta_connection_ended_ms) > (WIFI_FAILED_RESTART_RECONNECT_INTERVAL_SEC * 1000))) {
         WiFi.disconnect();
         log_msg(MSG_TYPE_FATAL, "Restarting due to missing wifi connection.", true);
         delay(2000);
         ESP.restart();
     }
-
     if (todo_in_loop_read_han_message) {
         todo_in_loop_read_han_message = false;
         receive_energy_meter_han_direct_2();

@@ -111,10 +111,12 @@ bool net_link_try_ethernet_early()
 
 uint16_t wifi_connect_count = 0;
 
+
+
 /**
  * @brief Reports (acts on) changing wifi states
  */
-void wifi_event_handler(WiFiEvent_t event)
+void wifi_event_handler(WiFiEvent_t event, WiFiEventInfo_t info)
 {
   switch (event)
   {
@@ -140,7 +142,9 @@ void wifi_event_handler(WiFiEvent_t event)
 #endif
 
   case ARDUINO_EVENT_WIFI_STA_CONNECTED:
+    wifi_assoc_refused = false; // Nollataan lippu heti kun yhteys syntyy
     break;
+
   case ARDUINO_EVENT_WIFI_STA_GOT_IP:
     wifi_sta_connected = true;
 
@@ -156,6 +160,7 @@ void wifi_event_handler(WiFiEvent_t event)
       start_mdns_service();
 #endif
     break;
+
   case ARDUINO_EVENT_WIFI_STA_DISCONNECTED:
     if (wifi_sta_connected)
     {
@@ -163,8 +168,19 @@ void wifi_event_handler(WiFiEvent_t event)
       wifi_sta_connected = false;
     }
 
-    Serial.println(F("Disconnected from WiFi Network"));
+    {
+      uint8_t reason = info.wifi_sta_disconnected.reason;
+      Serial.printf(PSTR("Disconnected from WiFi Network (reason: %d)\n"), reason);
+
+      // Reititin hylkäsi yhteyden (tyypillinen fläshäyksen tai reitittimen buutin yhteydessä)
+      // 2 = AUTH_EXPIRE, 15 = 4WAY_HANDSHAKE_TIMEOUT, 17 = ASSOC_TOOMANY, 203 = ASSOC_FAIL
+      if (reason == 2 || reason == 15 || reason == 17 || reason == 203)
+      {
+        wifi_assoc_refused = true;
+      }
+    }
     break;
+
   case ARDUINO_EVENT_WIFI_AP_START:
     Serial.println(F("ESP soft AP started"));
     break;
@@ -178,6 +194,7 @@ void wifi_event_handler(WiFiEvent_t event)
     break;
   }
 }
+
 
 bool net_link_connected()
 {
@@ -206,6 +223,8 @@ IPAddress net_link_local_ip()
   return WiFi.softAPIP();
 }
 
+volatile bool wifi_assoc_refused = false;
+
 bool connect_network()
 {
   uint32_t connect_started;
@@ -229,10 +248,31 @@ bool connect_network()
     WiFi.mode(WIFI_STA);
     WiFi.setHostname("arska");
     Serial.printf(PSTR("Trying to connect wifi [%s] with password [%s]\n"), s.wifi_ssid, s.wifi_password);
+    
+    wifi_assoc_refused = false;
+    bool cooldown_done = false;
     WiFi.begin(s.wifi_ssid, s.wifi_password);
     connect_started = millis();
+
     while (WiFi.status() != WL_CONNECTED)
     { // Wait for the Wi-Fi to connect
+      if (wifi_assoc_refused && !cooldown_done)
+      {
+        Serial.println(F("Router refused association, cooling down 8s..."));
+        WiFi.disconnect(false); // Lopettaa taustapommituksen, mutta pitää verkkopinon pystyssä
+        
+        uint32_t cool_start = millis();
+        while (millis() - cool_start < 8000)
+        {
+          io_tasks(STATE_CONNECTING_WIFI); // Ledit ja reset-nappi toimivat myös tauon aikana!
+          delay(250);
+        }
+        
+        wifi_assoc_refused = false;
+        cooldown_done = true; // Tehdään jäähy vain kerran per yhdistysyritys
+        WiFi.begin(s.wifi_ssid, s.wifi_password);
+      }
+
       if (millis() - connect_started > 60000 || WiFi.status() == WL_NO_SSID_AVAIL)
       {
         Serial.println(F("WiFi Failed!"));
@@ -274,8 +314,8 @@ bool connect_network()
     }
     return true;
   }
-
   wifi_sta_connected = false;
+  wifi_sta_connection_ended_ms = millis();
 
   Serial.print("Creating AP");
 
@@ -303,6 +343,7 @@ bool connect_network()
     delay(20000);
     ESP.restart();
   }
+ 
   Serial.println(F("DEBUG connect_network ended false"));
   return false;
 }

@@ -194,7 +194,7 @@ bool write_buffer_to_influx()
   // probably invalid parameters
   if (((strstr(s.influx_url, "http") - s.influx_url) != 0) || strlen(s.influx_org) < 5 || strlen(s.influx_token) < 5 || strlen(s.influx_bucket) < 1)
   {
-    Serial.println(F("Skipping influx write: invalid or missing parameters."));
+ //   Serial.println(F("Skipping influx write: invalid or missing parameters."));
     return false;
   }
 
