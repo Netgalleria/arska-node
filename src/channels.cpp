@@ -832,7 +832,7 @@ void set_relays(bool grid_protection_delay_used) {
 
         for (int i = 0; i < switchings_to_todo; i++) {
             int ch_to_switch = get_channel_to_switch_prio(is_rise); // return in priority order
-            if (ch_to_switch>0) {
+            if (ch_to_switch>-1) {
 
             Serial.printf("Switching ch %d from %d -> %d\n", ch_to_switch, s.ch[ch_to_switch].profile,
                           s.ch[ch_to_switch].wannabe_profile);
