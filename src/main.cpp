@@ -2009,8 +2009,7 @@ void setup() {
     server_web.onNotFound([](AsyncWebServerRequest *request) { request->send(404, "text/plain", "Not found"); });
 
 #ifdef CRASH_REPORTING_ENABLED
-#include "esp_core_dump.h"
-#include "esp_partition.h"
+
 
     server_web.on("/coredump", HTTP_GET, [](AsyncWebServerRequest *request) {
         size_t dumpAddr = 0, dumpSize = 0;

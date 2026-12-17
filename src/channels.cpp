@@ -709,7 +709,7 @@ void calculate_channel_states() {
               
 
                 chstate_transit[channel_idx] = CH_STATE_BYRULE;
-                s.ch[channel_idx].rules[rule_idx].rule_active = true;
+                s.ch[channel_idx].rules[rule_idx]. = true;
 #ifdef LOAD_MGMT_ENABLED
                 // TODO BATTERY: do we estimate capacity available?, we do not
                 // know
@@ -793,7 +793,7 @@ void set_relays(bool grid_protection_delay_used) {
                 change_profile_count++;
             }
         }
-        else {
+        else {rule_active
             if (s.ch[channel_idx].profile !=
                 s.ch[channel_idx].wannabe_profile) {
                 if (ch_profile_consuming_level(s.ch[channel_idx].wannabe_profile) > 0) {
@@ -832,6 +832,7 @@ void set_relays(bool grid_protection_delay_used) {
 
         for (int i = 0; i < switchings_to_todo; i++) {
             int ch_to_switch = get_channel_to_switch_prio(is_rise); // return in priority order
+            if (ch_to_switch>0) {
 
             Serial.printf("Switching ch %d from %d -> %d\n", ch_to_switch, s.ch[ch_to_switch].profile,
                           s.ch[ch_to_switch].wannabe_profile);
@@ -840,6 +841,11 @@ void set_relays(bool grid_protection_delay_used) {
                                                                              // error to prevent blocking
 
             apply_relay_state(ch_to_switch, false);
+            }
+            else {
+                  Serial.printf("Invalid ch %d, switchings_to_todo %s, %s\n", switchings_to_todo, (drop_rise == RISE_CHANNEL) ? "rise" :"drop");
+
+            }
         }
     } // drop / rise
     // retry unsuccesfull actuator swithch
