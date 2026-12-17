@@ -41,7 +41,7 @@ int8_t ch_profile_consuming_level(uint8_t profile) { // based on profile constan
         return 0; // includes CH_PROFILE_DOWN
 }
 
-bool ch_in_wannabe_state(int channel_idx) {
+bool ch_in_wannabe_profile(int channel_idx) {
     return s.ch[channel_idx].profile == s.ch[channel_idx].wannabe_profile;
 }
 
@@ -156,8 +156,11 @@ int get_channel_to_switch_prio(bool is_rise) {
 
 #ifdef BATTERY_ENABLED // new version, combine when stable...
     for (int channel_idx = 0; channel_idx < CHANNEL_COUNT; channel_idx++) {
-        if (ch_in_wannabe_state(channel_idx)) {
+        if (ch_in_wannabe_profile(channel_idx)) {
             continue; // and be happy, no change needed
+        }
+        else {
+            Serial.printf("get_channel_to_switch_prio ch %d , profile: %d, wannabe_profile: %d\n",s.ch[channel_idx].profile,s.ch[channel_idx].wannabe_profile);
         }
 
         // select channels to switch on or change profile, select first channel
@@ -648,7 +651,7 @@ void calculate_channel_states() {
             s.ch[channel_idx].rules[rule_idx].rule_active = false;
         }
 
-        if (!ch_in_wannabe_state(channel_idx) && is_forced) {
+        if (!ch_in_wannabe_profile(channel_idx) && is_forced) {
 #ifdef LOAD_MGMT_ENABLED
             if (s.ch[channel_idx].wannabe_profile == CH_PROFILE_UP) {
                 current_capacity_available -= channel_phase_current;
@@ -785,7 +788,7 @@ void set_relays(bool grid_protection_delay_used) {
             continue;
         // handle two_way ie battery profile change only on rise phase
         if (ch_is_multi_state(channel_idx)) {
-            if (!ch_in_wannabe_state(channel_idx)) {
+            if (!ch_in_wannabe_profile(channel_idx)) {
                 rise_count++;
                 change_profile_count++;
             }
