@@ -9,7 +9,7 @@
 extern bool ch_is_multi_state(int channel_idx);
 
 void reset_config() {
-    Serial.println(F("Starting reset_config"));
+    Serial.println(F("reset_config"));
 
     uint32_t default_colors[DEFAULT_COLOR_COUNT] = {0x005d85, 0x1fb9d8, 0x1d8fc0, 0x00b595, 0xf4a80c, 0xe26a00, 0xff547a, 0xea1e5f, 0x884ac1};
 
@@ -39,10 +39,8 @@ void reset_config() {
     }
 
     bool first_reset = (memcmp(s.http_username, "admin", 5) != 0); // if "admin" in the memory
-    if (first_reset) {
-        Serial.println(F("Initializing the eeprom first time."));
-    }
-    else {
+    // save http_password over memory cleanup
+    if (!first_reset) { 
         strncpy(current_password, s.http_password, sizeof(current_password));
     }
 

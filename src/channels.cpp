@@ -45,6 +45,7 @@ bool ch_in_wannabe_state(int channel_idx) {
     return s.ch[channel_idx].profile == s.ch[channel_idx].wannabe_profile;
 }
 
+
 bool ch_profile_is_active(uint8_t profile) {
     return ((profile != CH_PROFILE_BATT_NO_CTRL) && (profile != CH_PROFILE_DOWN));
 }
@@ -161,7 +162,7 @@ int get_channel_to_switch_prio(bool is_rise) {
 
         // select channels to switch on or change profile, select first channel
         // with lowest priority value ie best priority
-            if ( is_rise && (ch_profile_consuming_level(s.ch[channel_idx].wannabe_profile) > ch_profile_consuming_level(s.ch[channel_idx].profile) )) {
+        if (is_rise && (ch_profile_consuming_level(s.ch[channel_idx].wannabe_profile) >= ch_profile_consuming_level(s.ch[channel_idx].profile))) {
             //   Serial.printf("get_channel_to_switch_prio ch %d wanna to be up
             //   \n", channel_idx);
             if (matching_prio_channel == -1 || matching_prio > s.ch[channel_idx].priority) {
@@ -171,7 +172,7 @@ int get_channel_to_switch_prio(bool is_rise) {
         }
         // select channels to switch off,  select first channel (up) with highest
         // priority value i.e. lowest priority
-        if (!is_rise && (ch_profile_consuming_level(s.ch[channel_idx].wannabe_profile) < ch_profile_consuming_level(s.ch[channel_idx].profile) )) {
+        if (!is_rise && (ch_profile_consuming_level(s.ch[channel_idx].wannabe_profile) <= ch_profile_consuming_level(s.ch[channel_idx].profile))) {
             //    Serial.printf("get_channel_to_switch_prio ch %d wanna be down ,
             //    matching_prio %d, priority %d\n", channel_idx,
             //    (int)matching_prio, s.ch[channel_idx].priority);
@@ -541,7 +542,7 @@ bool apply_relay_state(int channel_idx, bool init_relay) {
         return true;
     }
 #ifdef BATTERY_ENABLED
-    else if (net_link_connected()&& ch_is_multi_state(channel_idx)) {
+    else if (net_link_connected() && ch_is_multi_state(channel_idx)) {
         if ((s.ch[channel_idx].type == CH_TYPE_FRONIUS_GEN24_MODBUS_TCP)) {
             bool modbus_result = set_profile_modbus_tcp(channel_idx);
             set_actuator_response(channel_idx, modbus_result);
@@ -601,9 +602,7 @@ void calculate_channel_states() {
         channel_is_load_controlled = (s.ch[channel_idx].load > 0);
 
         //  skip channels with load = 0, or multi state channels
-        if (s.load_manager_active 
-            && channel_is_load_controlled 
-                && (!ch_is_active(channel_idx) || ch_is_multi_state(channel_idx))) {
+        if (s.load_manager_active && channel_is_load_controlled && (!ch_is_active(channel_idx) || ch_is_multi_state(channel_idx))) {
             if (!ch_is_multi_state(channel_idx) && channel_phase_current > current_capacity_available) {
                 if (print_debug_info)
                     Serial.printf(PSTR("DEBUG: Not available capacity for channel %d to "
@@ -630,7 +629,7 @@ void calculate_channel_states() {
             Serial.printf("DEBUG:  channel_idx %d is_forced %s\n", channel_idx, is_forced ? "true" : "false");
 
         if (is_forced) {
-            s.ch[channel_idx].wannabe_profile = s.ch[channel_idx].force_state_profile;                                                                                                 // profiles
+            s.ch[channel_idx].wannabe_profile = s.ch[channel_idx].force_state_profile; // profiles
             chstate_transit[channel_idx] = CH_STATE_BYFORCE;
             Serial.println("CH_STATE_BYFORCE");
         }
@@ -701,20 +700,18 @@ void calculate_channel_states() {
             if (!(nof_valid_statements == 0) && !one_or_more_failed) { // rule matches
                 if (print_debug_info)
                     Serial.printf("the rule is matching\n");
-                    if (print_debug_info)
-                        Serial.printf("DEBUG ch %d set wannabe_profile <- rule "
-                                      "(%d) profile %d\n",
-                                      channel_idx, rule_idx, s.ch[channel_idx].rules[rule_idx].profile);
-                    s.ch[channel_idx].wannabe_profile = s.ch[channel_idx].rules[rule_idx].profile; // set
-              
+                if (print_debug_info)
+                    Serial.printf("DEBUG ch %d set wannabe_profile <- rule "
+                                  "(%d) profile %d\n",
+                                  channel_idx, rule_idx, s.ch[channel_idx].rules[rule_idx].profile);
+                s.ch[channel_idx].wannabe_profile = s.ch[channel_idx].rules[rule_idx].profile; // set
 
                 chstate_transit[channel_idx] = CH_STATE_BYRULE;
                 s.ch[channel_idx].rules[rule_idx].rule_active = true;
 #ifdef LOAD_MGMT_ENABLED
                 // TODO BATTERY: do we estimate capacity available?, we do not
                 // know
-                if (s.ch[channel_idx].profile != s.ch[channel_idx].wannabe_profile)
-                {
+                if (s.ch[channel_idx].profile != s.ch[channel_idx].wannabe_profile) {
                     current_capacity_available -= channel_phase_current;
                 }
 #endif
@@ -724,7 +721,7 @@ void calculate_channel_states() {
                         Serial.printf("channel_idx %d, rule_idx %d matches, "
                                       "channel wannabe_profile: %d, "
                                       "tested %d rules.\n",
-                                      channel_idx, rule_idx, s.ch[channel_idx].wannabe_profile ,
+                                      channel_idx, rule_idx, s.ch[channel_idx].wannabe_profile,
                                       nof_valid_statements);
                 }
                 nof_matching_rules++;
@@ -827,24 +824,22 @@ void set_relays(bool grid_protection_delay_used) {
         if (load_manager_capacity_a < 0) {
             switchings_to_todo = (drop_rise == DROP_CHANNEL) ? drop_count : change_profile_count;
         }
-
 #endif
 
         for (int i = 0; i < switchings_to_todo; i++) {
             int ch_to_switch = get_channel_to_switch_prio(is_rise); // return in priority order
-            if (ch_to_switch>-1) {
+            if (ch_to_switch > -1) {
 
-            Serial.printf("Switching ch %d from %d -> %d\n", ch_to_switch, s.ch[ch_to_switch].profile,
-                          s.ch[ch_to_switch].wannabe_profile);
+                Serial.printf("Switching ch %d from %d -> %d\n", ch_to_switch, s.ch[ch_to_switch].profile,
+                              s.ch[ch_to_switch].wannabe_profile);
 
-            s.ch[ch_to_switch].profile = s.ch[ch_to_switch].wannabe_profile; // set even if communication
-                                                                             // error to prevent blocking
+                s.ch[ch_to_switch].profile = s.ch[ch_to_switch].wannabe_profile; // set even if communication
+                                                                                 // error to prevent blocking
 
-            apply_relay_state(ch_to_switch, false);
+                apply_relay_state(ch_to_switch, false);
             }
             else {
-                  Serial.printf("Invalid ch_to_switch %d, switchings_to_todo %d, %s\n", ch_to_switch,switchings_to_todo, (drop_rise == RISE_CHANNEL) ? "rise" :"drop");
-
+                Serial.printf("Invalid ch_to_switch %d, switchings_to_todo %d, %s\n", ch_to_switch, switchings_to_todo, (drop_rise == RISE_CHANNEL) ? "rise" : "drop");
             }
         }
     } // drop / rise

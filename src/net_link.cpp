@@ -219,11 +219,6 @@ bool connect_network()
   wifi_sta_connection_required = strlen(s.wifi_ssid) > 0; // empty SSID -> stay standalone
   wifi_connect_tried_last_ms = millis();
 
-  //disconnect potential old connection 
-  WiFi.disconnect(true);  
-  WiFi.mode(WIFI_OFF);    
-  delay(1000); 
-
   if (wifi_connect_count == 1)
   { // one handle should be enough
     WiFi.onEvent(wifi_event_handler);
