@@ -843,7 +843,7 @@ void set_relays(bool grid_protection_delay_used) {
             apply_relay_state(ch_to_switch, false);
             }
             else {
-                  Serial.printf("Invalid ch %d, switchings_to_todo %s, %s\n", switchings_to_todo, (drop_rise == RISE_CHANNEL) ? "rise" :"drop");
+                  Serial.printf("Invalid ch_to_switch %d, switchings_to_todo %d, %s\n", ch_to_switch,switchings_to_todo, (drop_rise == RISE_CHANNEL) ? "rise" :"drop");
 
             }
         }
