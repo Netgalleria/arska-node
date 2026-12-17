@@ -709,7 +709,7 @@ void calculate_channel_states() {
               
 
                 chstate_transit[channel_idx] = CH_STATE_BYRULE;
-                s.ch[channel_idx].rules[rule_idx]. = true;
+                s.ch[channel_idx].rules[rule_idx].rule_active = true;
 #ifdef LOAD_MGMT_ENABLED
                 // TODO BATTERY: do we estimate capacity available?, we do not
                 // know
@@ -793,7 +793,7 @@ void set_relays(bool grid_protection_delay_used) {
                 change_profile_count++;
             }
         }
-        else {rule_active
+        else {
             if (s.ch[channel_idx].profile !=
                 s.ch[channel_idx].wannabe_profile) {
                 if (ch_profile_consuming_level(s.ch[channel_idx].wannabe_profile) > 0) {
