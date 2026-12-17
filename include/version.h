@@ -1,15 +1,15 @@
-//1.3.0-beta8
+//1.3¨4.0-alfa1
   #ifndef VERSION_BASE
-    #define VERSION_BASE "1.4.0-alfa0"
+    #define VERSION_BASE "1.3¨4.0-alfa1"
   #endif
   #ifndef BUILD_NUMBER
-    #define BUILD_NUMBER "7000"
+    #define BUILD_NUMBER "6890"
   #endif
   #ifndef VERSION
-    #define VERSION "1.4.0-alfa0.7000 - 2026-11-25 07:00:30"
+    #define VERSION "1.3¨4.0-alfa1.6890 - 2026-12-17 19:29:42"
   #endif
   #ifndef VERSION_SHORT
-    #define VERSION_SHORT "1.4.0-alfa0.7000"
+    #define VERSION_SHORT "1.3¨4.0-alfa1.6890"
   #endif
   #ifndef ESP_IDF_VERSION_CUSTOM
     #define ESP_IDF_VERSION_CUSTOM "4.4.5"

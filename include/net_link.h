@@ -72,7 +72,8 @@ extern bool ethernet_active;
 #endif // ARSKA_ENABLE_ETH
 
 // Network link and WiFi management (declared for main.cpp / other modules)
-void wifi_event_handler(WiFiEvent_t event);
+void wifi_event_handler(WiFiEvent_t event, WiFiEventInfo_t info);
+
 bool connect_network();
 void scan_and_store_wifis(bool print_out, bool store);
 bool net_link_connected();

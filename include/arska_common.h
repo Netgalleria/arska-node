@@ -79,7 +79,8 @@ bool load_config_from_nvs();
 
 #include "version.h"
 
-
+// net_link.cpp
+extern volatile bool wifi_assoc_refused;
 
 extern const char compile_date[];
 extern char version_fs[45];
@@ -318,7 +319,7 @@ uint8_t wg_status = REMOTE_STATUS_UNDEFINED;
 #define CHANNEL_TYPE_COUNT 6 //
 #endif
 
-#define WIFI_FAILED_RECONNECT_INTERVAL_SEC 300
+#define WIFI_FAILED_RECONNECT_INTERVAL_SEC 30
 #define WIFI_FAILED_RESTART_RECONNECT_INTERVAL_SEC 3600
 
 #define ERROR_MSG_LEN 100
@@ -705,9 +706,7 @@ typedef struct
   statement_st statements[RULE_STATEMENTS_MAX];
  // bool on;
   bool rule_active; // for showing if the rule is currently active, for tracing
-#ifdef BATTERY_ENABLED
   uint8_t profile;
-#endif
 } rule_struct; // size 64
 
 // Channel stucture, elements of channel array in setting, stored in non-volatile memory
@@ -730,11 +729,9 @@ typedef struct
   uint32_t channel_color;      //<! channel UI color in graphs etc
   uint8_t priority;            //<! channel switching priority, channel with the lowest priority value is switched on first and off last
   uint16_t load;               //<! estimated device load in Watts
-#ifdef BATTERY_ENABLED
   uint8_t profile;
   uint8_t wannabe_profile;
   uint8_t default_profile;
-#endif
   bool actuator_synced;        //!< True when actuator accepted last target profile/state
   time_t actuator_last_try_ts; //!< Timestamp of last send attempt to actuator
   uint8_t actuator_retry_cnt;
