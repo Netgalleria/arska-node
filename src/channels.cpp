@@ -154,13 +154,12 @@ int get_channel_to_switch_prio(bool is_rise) {
     //  Serial.printf("get_channel_to_switch_prio is_rise %s \n", is_rise ?
     //  "true" : "false");
 
-#ifdef BATTERY_ENABLED // new version, combine when stable...
     for (int channel_idx = 0; channel_idx < CHANNEL_COUNT; channel_idx++) {
         if (ch_in_wannabe_profile(channel_idx)) {
             continue; // and be happy, no change needed
         }
         else {
-            Serial.printf("get_channel_to_switch_prio ch %d , profile: %d, wannabe_profile: %d\n",s.ch[channel_idx].profile,s.ch[channel_idx].wannabe_profile);
+            Serial.printf("get_channel_to_switch_prio ch %d , profile: %d, wannabe_profile: %d\n",channel_idx,s.ch[channel_idx].profile,s.ch[channel_idx].wannabe_profile);
         }
 
         // select channels to switch on or change profile, select first channel
@@ -186,7 +185,7 @@ int get_channel_to_switch_prio(bool is_rise) {
         }
     }
 
-#endif
+
     return matching_prio_channel;
 }
 
