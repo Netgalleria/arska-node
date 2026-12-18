@@ -656,8 +656,7 @@
 
               
 
-
-              <div class="col">
+<div class="col">
                 <!-- Energy Forecast
                 ================================================== -->
                 <div class="card white-card mb-3" id="energy_forecast:card">
@@ -700,19 +699,19 @@
                           <div id="open_meteo_collapse" class="accordion-collapse collapse"
                             aria-labelledby="solarPanelHeading" data-bs-parent="#solarPanelAccordion">
                             <div class="accordion-body">
-                              <div class="row g-2 align-items-end mb-3">
-                                <div class="col-sm-4">
-                                  <button type="button" class="btn btn-sm btn-outline-primary w-100" id="btn_use_browser_location">
-                                    Use browser location
-                                  </button>
-                                </div>
-                                <div class="col-6 col-sm-4">
+                              <div class="row g-2 mb-3">
+                                <div class="col-6">
                                   <label for="latitude" class="form-label">Latitude (-90&deg; to 90&deg;)</label>
                                   <input type="number" min="-90" max="90" step="0.01" class="form-control" id="latitude" placeholder="-90 - 90">
                                 </div>
-                                <div class="col-6 col-sm-4">
+                                <div class="col-6">
                                   <label for="longitude" class="form-label">Longitude (-180&deg; to 180&deg;)</label>
                                   <input type="number" min="-180" max="180" step="0.01" class="form-control" id="longitude" placeholder="-180 - 180">
+                                </div>
+                                <div class="col-12">
+                                  <div class="form-text mt-0">
+                                    Tip: Copy decimal coordinates from a map app (e.g. Google Maps or OpenStreetMap) &mdash; two decimals is plenty.
+                                  </div>
                                 </div>
                               </div>
 
@@ -793,12 +792,6 @@
                     el.dispatchEvent(new Event("change", { bubbles: true }));
                   }
 
-                  function showAlert(message, type = "warning") {
-                    const alertBox = document.getElementById("energy_forecast:alert");
-                    if (!alertBox) return;
-                    alertBox.innerHTML = `<div class="alert alert-${type} py-2 mt-3 mb-0 small" role="alert">${message}</div>`;
-                  }
-
                   card.querySelectorAll("[data-tilt-preset]").forEach((btn) => {
                     btn.addEventListener("click", () => {
                       setFieldValue("declination", btn.dataset.tiltPreset);
@@ -810,34 +803,6 @@
                       setFieldValue("azimuth", btn.dataset.azimuthPreset);
                     });
                   });
-
-                  const locBtn = document.getElementById("btn_use_browser_location");
-                  if (locBtn) {
-                    locBtn.addEventListener("click", () => {
-                      if (!navigator.geolocation) {
-                        showAlert("Geolocation is not supported by this browser.");
-                        return;
-                      }
-                      const originalText = locBtn.textContent;
-                      locBtn.disabled = true;
-                      locBtn.textContent = "Locating...";
-
-                      navigator.geolocation.getCurrentPosition(
-                        (pos) => {
-                          setFieldValue("latitude", pos.coords.latitude.toFixed(2));
-                          setFieldValue("longitude", pos.coords.longitude.toFixed(2));
-                          locBtn.disabled = false;
-                          locBtn.textContent = originalText;
-                        },
-                        () => {
-                          showAlert("Could not read browser location. Enter coordinates manually.");
-                          locBtn.disabled = false;
-                          locBtn.textContent = originalText;
-                        },
-                        { timeout: 10000 }
-                      );
-                    });
-                  }
                 })();
               </script>
               
