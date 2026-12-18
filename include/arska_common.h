@@ -169,7 +169,7 @@ RTC_PCF8563 rtc;
 
 // experimental remote connection
 #define REMOTE_ENABLED_NOT
-#define MDNS_ENABLED_NOT
+#define MDNS_ENABLED
 
 #define SERIAL_CONSOLE_CONFIG_WIP // WiP
 
