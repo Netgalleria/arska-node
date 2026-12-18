@@ -753,6 +753,12 @@ typedef struct
   char http_username[MAX_ID_STR_LENGTH];
   char http_password[MAX_ID_STR_LENGTH];
   channel_struct ch[CHANNEL_COUNT];
+
+  bool static_ip_enabled;
+  IPAddress net_static_ip;
+  IPAddress net_gateway;
+  IPAddress net_netmask;
+
   // char variable_server[MAX_ID_STR_LENGTH]; //!< projected to be used in replica mode, RFU
   char entsoe_api_key[37];          //!< EntsoE API key
   char entsoe_area_code[17];        //!< Price area code in day ahead market
