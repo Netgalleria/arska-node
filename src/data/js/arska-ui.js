@@ -3268,7 +3268,7 @@ function set_field_editability_ev() {
 
     var solar_forecast_source = document.getElementById("solar_forecast_source").value;
     var calculate_trig = ((solar_forecast_source == 2) || (solar_forecast_source == 3));
-    document.getElementById("forecast_loc").disabled = (solar_forecast_source != 1);
+   // document.getElementById("forecast_loc").disabled = (solar_forecast_source != 1);
     document.getElementById("latitude").disabled = !calculate_trig;
     document.getElementById("longitude").disabled = !calculate_trig;
     document.getElementById("declination").disabled = !calculate_trig;
