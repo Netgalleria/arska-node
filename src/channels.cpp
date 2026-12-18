@@ -156,17 +156,16 @@ int get_channel_to_switch_prio(bool is_rise) {
 
     for (int channel_idx = 0; channel_idx < CHANNEL_COUNT; channel_idx++) {
         if (ch_in_wannabe_profile(channel_idx)) {
-            continue; // and be happy, no change needed
+            continue; // and be happy, no change needed for this channel
         }
         else {
-            Serial.printf("get_channel_to_switch_prio ch %d , profile: %d, wannabe_profile: %d, is_rise %s\n",channel_idx,s.ch[channel_idx].profile,s.ch[channel_idx].wannabe_profile,is_rise ?  "true" : "false");
+            Serial.printf("get_channel_to_switch_prio ch %d , profile: %d, wannabe_profile: %d, is_rise %s, s.ch[channel_idx].priority %d\n",channel_idx,s.ch[channel_idx].profile,s.ch[channel_idx].wannabe_profile,is_rise ?  "true" : "false",s.ch[channel_idx].priority);
         }
 
         // select channels to switch on or change profile, select first channel
         // with lowest priority value ie best priority
         if (is_rise && (ch_profile_consuming_level(s.ch[channel_idx].wannabe_profile) >= ch_profile_consuming_level(s.ch[channel_idx].profile))) {
-            //   Serial.printf("get_channel_to_switch_prio ch %d wanna to be up
-            //   \n", channel_idx);
+            Serial.printf("get_channel_to_switch_prio ch %d wanna to be up  \n", channel_idx);
             if (matching_prio_channel == -1 || matching_prio > s.ch[channel_idx].priority) {
                 matching_prio = s.ch[channel_idx].priority;
                 matching_prio_channel = channel_idx;
@@ -175,7 +174,7 @@ int get_channel_to_switch_prio(bool is_rise) {
         // select channels to switch off,  select first channel (up) with highest
         // priority value i.e. lowest priority
         if (!is_rise && (ch_profile_consuming_level(s.ch[channel_idx].wannabe_profile) <= ch_profile_consuming_level(s.ch[channel_idx].profile))) {
-            //    Serial.printf("get_channel_to_switch_prio ch %d wanna be down ,
+            Serial.printf("get_channel_to_switch_prio ch %d wanna be down \n", channel_idx);
             //    matching_prio %d, priority %d\n", channel_idx,
             //    (int)matching_prio, s.ch[channel_idx].priority);
             if (matching_prio_channel == -1 || matching_prio < s.ch[channel_idx].priority) {
@@ -846,7 +845,7 @@ void set_relays(bool grid_protection_delay_used) {
             }
         }
     } // drop / rise
-    
+
     // retry unsuccesfull actuator swithch
     for (int channel_idx = 0; channel_idx < CHANNEL_COUNT; channel_idx++) {
         if (channel_actuator_retry_needed_now(channel_idx)) {
