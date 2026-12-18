@@ -12,76 +12,74 @@ int network_count = 0;
 wifi_st wifis[WIFI_LIST_COUNT];
 #define WIFI_OPTION_NOWIFI_SERIAL 1 // 1 if no wifi option in serial console input, else 0
 
-void clear_serial_input_buffer()
-{
-  while (Serial.available())
-  {
-    Serial.read();
-  }
+void clear_serial_input_buffer() {
+    while (Serial.available()) {
+        Serial.read();
+    }
 }
 #define CONSOLE_SETTINGS_EDITABLE_SECS 120
 // Handle (wifi) settings from serial console
 void process_settings_serial()
 
 {
-  //  handle initial wifi setting from the serial console command line, first 2 minutes only
-  // if (!wifi_sta_connected && Serial.available() && millis() < 1000 * 120)
-  if ((serial_command_state <= SERIAL_COMMAND_STATE_WAITWIFIPWD) && (!wifi_sta_connected))
-  {
-    if (Serial.available())
-    {
-      serial_command = Serial.readStringUntil('\n');
-      if (serial_command_state == SERIAL_COMMAND_STATE_WAITWIFICODE) // waiting for wifi code or setup string /SSID/PASSWORD/
-      {
-        // check code validity
-        if (serial_command.startsWith("WIFI") && isdigit(serial_command[4]) && serial_command.length() <= 6)
-        {
-          int wifi_idx = serial_command.substring(4).toInt() - WIFI_OPTION_NOWIFI_SERIAL;
-          if (wifi_idx < network_count && wifi_idx >= 0)
-          {
-            strncpy(s.wifi_ssid, WiFi.SSID(wifi_idx).c_str(), 30);
-            Serial.printf(PSTR("Enter password for network %s\n"), WiFi.SSID(wifi_idx).c_str());
-            Serial.println();
-            if (Serial)
-              clear_serial_input_buffer();
+    //  handle initial wifi setting from the serial console command line, first 2 minutes only
+    // if (!wifi_sta_connected && Serial.available() && millis() < 1000 * 120)
+    if ((serial_command_state <= SERIAL_COMMAND_STATE_WAITWIFIPWD) && (!wifi_sta_connected)) {
+        if (Serial.available()) {
+            serial_command = Serial.readStringUntil('\n');
+            if (serial_command_state == SERIAL_COMMAND_STATE_WAITWIFICODE) // waiting for wifi code or setup string /SSID/PASSWORD/
+            {
+                // check code validity
+                if (serial_command == "DHCP") {
+                    s.static_ip_enabled = false;
+                    Serial.println("NET: static_ip_enabled=false (saved), rebooting and switching to DHCP");
+                    save_config();
+                    ESP.restart();
+                }
+                else if (serial_command.startsWith("WIFI") && isdigit(serial_command[4]) && serial_command.length() <= 6) {
+                    int wifi_idx = serial_command.substring(4).toInt() - WIFI_OPTION_NOWIFI_SERIAL;
+                    if (wifi_idx < network_count && wifi_idx >= 0) {
+                        strncpy(s.wifi_ssid, WiFi.SSID(wifi_idx).c_str(), 30);
+                        Serial.printf(PSTR("Enter password for network %s\n"), WiFi.SSID(wifi_idx).c_str());
+                        Serial.println();
+                        if (Serial)
+                            clear_serial_input_buffer();
 
-            serial_command_state = SERIAL_COMMAND_STATE_WAITWIFIPWD;
-          }
-          else if (wifi_idx == -1) // no wifi selected, WIFI_OPTION_NOWIFI_SERIAL must be 1
-          {
-            s.wifi_ssid[0] = 0;
-            save_config();
-            log_msg(MSG_TYPE_FATAL, "Continue with disabled WiFI.", true);
-            serial_command_state = SERIAL_COMMAND_STATE_NOPROCESS;
-          }
-          else
-          {
-            Serial.println("SERIAL");
-            Serial.println(wifi_idx);
-          }
+                        serial_command_state = SERIAL_COMMAND_STATE_WAITWIFIPWD;
+                    }
+                    else if (wifi_idx == -1) // no wifi selected, WIFI_OPTION_NOWIFI_SERIAL must be 1
+                    {
+                        s.wifi_ssid[0] = 0;
+                        save_config();
+                        log_msg(MSG_TYPE_FATAL, "Continue with disabled WiFI.", true);
+                        serial_command_state = SERIAL_COMMAND_STATE_NOPROCESS;
+                    }
+                    else {
+                        Serial.println("SERIAL");
+                        Serial.println(wifi_idx);
+                    }
+                }
+            }
+            else if (serial_command_state == SERIAL_COMMAND_STATE_WAITWIFIPWD) // waiting for wifi password
+            {
+                strncpy(s.wifi_password, serial_command.c_str(), 30);
+                for (int j = 0; j < strlen(s.wifi_password); j++)
+                    if (s.wifi_password[j] < 32) // cleanup, line feed
+                        s.wifi_password[j] = 0;
+
+                Serial.printf(PSTR("Restarting with the new WiFI settings (SSID: %s, password: %s). Wait...\n\n\n"), s.wifi_ssid, s.wifi_password);
+                Serial.println();
+                if (Serial)
+                    Serial.flush();
+                save_config();
+                log_msg(MSG_TYPE_FATAL, "Restarting with the new WiFI settings.", true);
+
+                delay(2000);
+                ESP.restart();
+            }
         }
-      }
-      else if (serial_command_state == SERIAL_COMMAND_STATE_WAITWIFIPWD) // waiting for wifi password
-      {
-        strncpy(s.wifi_password, serial_command.c_str(), 30);
-        for (int j = 0; j < strlen(s.wifi_password); j++)
-          if (s.wifi_password[j] < 32) // cleanup, line feed
-            s.wifi_password[j] = 0;
-
-        Serial.printf(PSTR("Restarting with the new WiFI settings (SSID: %s, password: %s). Wait...\n\n\n"), s.wifi_ssid, s.wifi_password);
-        Serial.println();
-        if (Serial)
-          Serial.flush();
-        save_config();
-        log_msg(MSG_TYPE_FATAL, "Restarting with the new WiFI settings.", true);
-
-        delay(2000);
-        ESP.restart();
-      }
     }
-  }
 };
-
 
 /**
  * @brief Set the netting source variable based on settings, called after setting change/init
@@ -89,105 +87,92 @@ void process_settings_serial()
  * @return true
  * @return false
  */
-bool set_netting_source()
-{
-  // TODO: tähän voisi lisätä myös päättelyn onko sitä ylimääräistä vai ei, vai?
+bool set_netting_source() {
+    // TODO: tähän voisi lisätä myös päättelyn onko sitä ylimääräistä vai ei, vai?
 
-  // primary grid measurement
-  if (s.energy_meter_type != ENERGYM_NONE)
-  {
-    vars.set(VARIABLE_NET_ESTIMATE_SOURCE, VARIABLE_NET_ESTIMATE_SOURCE_MEAS_ENERGY);
-    return true;
-  }
-  // secondary production measurement
-  else if (s.production_meter_type != PRODUCTIONM_NONE)
-  {
-    vars.set(VARIABLE_NET_ESTIMATE_SOURCE, VARIABLE_NET_ESTIMATE_SOURCE_MEAS_PRODUCTION);
-    return true;
-  }
-  // tertiary local solar forecast
-  else if (strlen(s.forecast_loc) > 2)
-  {
-    vars.set(VARIABLE_NET_ESTIMATE_SOURCE, VARIABLE_NET_ESTIMATE_SOURCE_SOLAR_FORECAST);
-    return true;
-  }
-  else
-  {
-    vars.set(VARIABLE_NET_ESTIMATE_SOURCE, 0L);
-    return false;
-  }
+    // primary grid measurement
+    if (s.energy_meter_type != ENERGYM_NONE) {
+        vars.set(VARIABLE_NET_ESTIMATE_SOURCE, VARIABLE_NET_ESTIMATE_SOURCE_MEAS_ENERGY);
+        return true;
+    }
+    // secondary production measurement
+    else if (s.production_meter_type != PRODUCTIONM_NONE) {
+        vars.set(VARIABLE_NET_ESTIMATE_SOURCE, VARIABLE_NET_ESTIMATE_SOURCE_MEAS_PRODUCTION);
+        return true;
+    }
+    // tertiary local solar forecast
+    else if (strlen(s.forecast_loc) > 2) {
+        vars.set(VARIABLE_NET_ESTIMATE_SOURCE, VARIABLE_NET_ESTIMATE_SOURCE_SOLAR_FORECAST);
+        return true;
+    }
+    else {
+        vars.set(VARIABLE_NET_ESTIMATE_SOURCE, 0L);
+        return false;
+    }
 }
 
 /**
  * @brief Reads settings from eeprom to s and s_influx data structures
  *
  */
-void load_config()
-{
-  reset_config(); // Initialize defaults and check_value
+void load_config() {
+    reset_config(); // Initialize defaults and check_value
 
-  if (!load_config_from_nvs())
-  {
-    Preferences prefs;
-    bool has_key = false;
-    if (prefs.begin("arska", true))
-    {
-      has_key = prefs.isKey("cfg_json");
-      prefs.end();
+    if (!load_config_from_nvs()) {
+        Preferences prefs;
+        bool has_key = false;
+        if (prefs.begin("arska", true)) {
+            has_key = prefs.isKey("cfg_json");
+            prefs.end();
+        }
+
+        if (!has_key) {
+            Serial.println(F("[NVS] Empty NVS (first boot), saving default config"));
+            save_config();
+        }
+        else {
+            Serial.println(F("[NVS] WARNING: Existing config failed to load, keeping defaults in RAM without overwriting NVS!"));
+        }
+        return;
     }
 
-    if (!has_key)
-    {
-      Serial.println(F("[NVS] Empty NVS (first boot), saving default config"));
-      save_config();
-    }
-    else
-    {
-      Serial.println(F("[NVS] WARNING: Existing config failed to load, keeping defaults in RAM without overwriting NVS!"));
-    }
-    return;
-  }
+    hw_template_idx = get_hw_template_idx(s.hw_template_id); // update cached variable
 
-  hw_template_idx = get_hw_template_idx(s.hw_template_id); // update cached variable
-
-  if (s.netting_period_sec == 0)
-  { // TODO: should not happen normally, only if not well resetted
-    s.netting_period_sec = 900;
-  }
+    if (s.netting_period_sec == 0) { // TODO: should not happen normally, only if not well resetted
+        s.netting_period_sec = 900;
+    }
 
 #ifdef REMOTE_ENABLED
-  s.wg_private_key[MAX_WG_KEY_LENGTH - 1] = '\0'; // null termination
+    s.wg_private_key[MAX_WG_KEY_LENGTH - 1] = '\0'; // null termination
 #endif
 
 #ifdef PRICE_ELERING_ENABLED
-  // convert old Elering codes to EntsoE codes,
-  if (strncmp(s.entsoe_area_code, "elering:", 8) == 0)
-  {
-    Serial.printf(PSTR("Converting Elering country code %s -> "), &s.entsoe_area_code[8]);
-    get_entsoe_country_code(&s.entsoe_area_code[8], s.entsoe_area_code);
-    Serial.println(s.entsoe_area_code);
-    save_config();
-  }
+    // convert old Elering codes to EntsoE codes,
+    if (strncmp(s.entsoe_area_code, "elering:", 8) == 0) {
+        Serial.printf(PSTR("Converting Elering country code %s -> "), &s.entsoe_area_code[8]);
+        get_entsoe_country_code(&s.entsoe_area_code[8], s.entsoe_area_code);
+        Serial.println(s.entsoe_area_code);
+        save_config();
+    }
 
 #endif
 
-  set_netting_source();
+    set_netting_source();
 
-  ch_prio_sort(); // experimental, keep sorted channel array up to date
+    ch_prio_sort(); // experimental, keep sorted channel array up to date
 }
 
 /**
  * @brief Writes settings to eeprom
  *
  */
-void save_config()
-{
-  set_netting_source();
-  
-  bool save_ok = save_config_to_nvs();
-  Serial.printf(PSTR("save_config: Writing config to NVS. Result %s\n"), save_ok ? "OK" : "FAILED");
+void save_config() {
+    set_netting_source();
 
-  ch_prio_sort(); // experimental, keep sorted channel array up to date
+    bool save_ok = save_config_to_nvs();
+    Serial.printf(PSTR("save_config: Writing config to NVS. Result %s\n"), save_ok ? "OK" : "FAILED");
+
+    ch_prio_sort(); // experimental, keep sorted channel array up to date
 }
 
 /**
@@ -200,37 +185,34 @@ void save_config()
 #define CONNECT_TIMEOUT_EXTERNAL 30 // unsecure http is not really used in external communication
 #define CONNECT_TIMEOUT_INTERNAL 5
 
-String httpGETRequest(const char *url, int32_t connect_timeout_s)
-{
-  uint32_t call_started = millis();
-  WiFiClient wifi_client;
+String httpGETRequest(const char *url, int32_t connect_timeout_s) {
+    uint32_t call_started = millis();
+    WiFiClient wifi_client;
 
-  HTTPClient http;
-  http.setReuse(false);
-  // http.useHTTP10(true); // for json input, maybe also for disable chunked response
+    HTTPClient http;
+    http.setReuse(false);
+    // http.useHTTP10(true); // for json input, maybe also for disable chunked response
 
-  http.setConnectTimeout(connect_timeout_s * 1000);
-  http.begin(wifi_client, url); //  IP address with path or Domain name with URL path
+    http.setConnectTimeout(connect_timeout_s * 1000);
+    http.begin(wifi_client, url); //  IP address with path or Domain name with URL path
 
-  delay(100);
-  int httpResponseCode = http.GET(); //  Send HTTP GET request
+    delay(100);
+    int httpResponseCode = http.GET(); //  Send HTTP GET request
 
-  String payload = "{}";
+    String payload = "{}";
 
-  if (httpResponseCode > 0)
-  {
-    payload = http.getString();
-  }
-  else
-  {
-    Serial.printf(PSTR("Error, httpResponseCode: %d in time %lu\n"), httpResponseCode, (millis() - call_started));
+    if (httpResponseCode > 0) {
+        payload = http.getString();
+    }
+    else {
+        Serial.printf(PSTR("Error, httpResponseCode: %d in time %lu\n"), httpResponseCode, (millis() - call_started));
+        http.end();
+        return String("");
+    }
+    // Free resources
     http.end();
-    return String("");
-  }
-  // Free resources
-  http.end();
 
-  return payload;
+    return payload;
 }
 
 // [EXTRACTED -> src/sensors_temp.cpp (orig lines 3545-3736)]
@@ -241,13 +223,13 @@ String httpGETRequest(const char *url, int32_t connect_timeout_s)
 
 typedef struct
 {
-  uint16_t id;
-  char name[MAX_WG_HOST_LENGTH];
-  uint32_t gw_ip;
-  uint32_t netmask;
-  char public_key[MAX_WG_KEY_LENGTH];
-  uint16_t port;
-  char hostname[MAX_WG_HOST_LENGTH];
+    uint16_t id;
+    char name[MAX_WG_HOST_LENGTH];
+    uint32_t gw_ip;
+    uint32_t netmask;
+    char public_key[MAX_WG_KEY_LENGTH];
+    uint16_t port;
+    char hostname[MAX_WG_HOST_LENGTH];
 
 } wg_peer_st;
 
@@ -262,91 +244,80 @@ unsigned long last_wg_handshake = 0;
 
 static WireGuard wg;
 
-int get_peer_idx(int id)
-{
-  for (int peer_idx = 0; peer_idx < WG_PEER_COUNT; peer_idx++)
-  {
-    if (id == wg_peers[peer_idx].id)
-    {
-      return peer_idx;
+int get_peer_idx(int id) {
+    for (int peer_idx = 0; peer_idx < WG_PEER_COUNT; peer_idx++) {
+        if (id == wg_peers[peer_idx].id) {
+            return peer_idx;
+        }
     }
-  }
-  Serial.printf("DEBUG get_hw_template_idx for %d returned -1\n", id);
-  return 0;
+    Serial.printf("DEBUG get_hw_template_idx for %d returned -1\n", id);
+    return 0;
 }
 
-bool wg_handshake(bool force_reconnect)
-{
-  if (!net_link_connected())
-  {
-    wg_status = REMOTE_STATUS_NO_INTERNET;
-    return false;
-  }
-
-  if (strlen(s.wg_private_key) < 44)
-  {
-    wg_status = REMOTE_STATUS_INVALID_PARAMS;
-    return false;
-  }
-  if (s.wg_peer_id == 0)
-  {
-    wg_status = REMOTE_STATUS_UNDEFINED;
-    return false;
-  }
-
-  last_wg_handshake = millis();
-  if (s.wg_expires < time(nullptr))
-  {
-    if (wg.is_initialized())
-    {
-      log_msg(MSG_TYPE_INFO, "Remote connection expired.", true);
-      wg.end();
-      s.wg_expires = 0;
-      wg_status = REMOTE_STATUS_EXPIRED;
-      save_config();
+bool wg_handshake(bool force_reconnect) {
+    if (!net_link_connected()) {
+        wg_status = REMOTE_STATUS_NO_INTERNET;
+        return false;
     }
-    return false;
-  }
-  yield();
 
-  // time_t now_infunc = time(nullptr);
-  // localtime_r(&now_infunc, &tm_struct);
-  //  snprintf(date_str, sizeof(date_str), "%04d-%02d-%02dT%02d:%02d:%02d", tm_struct.tm_year + 1900, tm_struct.tm_mon + 1, tm_struct.tm_mday, tm_struct.tm_hour, tm_struct.tm_min, tm_struct.tm_sec);
+    if (strlen(s.wg_private_key) < 44) {
+        wg_status = REMOTE_STATUS_INVALID_PARAMS;
+        return false;
+    }
+    if (s.wg_peer_id == 0) {
+        wg_status = REMOTE_STATUS_UNDEFINED;
+        return false;
+    }
 
-  int wg_peer_idx = get_peer_idx(s.wg_peer_id);
-  if (wg_peer_idx == 0)
-  {
-    wg_status = REMOTE_STATUS_INVALID_PARAMS;
-    return false;
-  }
+    last_wg_handshake = millis();
+    if (s.wg_expires < time(nullptr)) {
+        if (wg.is_initialized()) {
+            log_msg(MSG_TYPE_INFO, "Remote connection expired.", true);
+            wg.end();
+            s.wg_expires = 0;
+            wg_status = REMOTE_STATUS_EXPIRED;
+            save_config();
+        }
+        return false;
+    }
+    yield();
 
-  bool test_ok = test_host(IPAddress(wg_peers[wg_peer_idx].gw_ip), 2);
+    // time_t now_infunc = time(nullptr);
+    // localtime_r(&now_infunc, &tm_struct);
+    //  snprintf(date_str, sizeof(date_str), "%04d-%02d-%02dT%02d:%02d:%02d", tm_struct.tm_year + 1900, tm_struct.tm_mon + 1, tm_struct.tm_mday, tm_struct.tm_hour, tm_struct.tm_min, tm_struct.tm_sec);
 
-  yield();
+    int wg_peer_idx = get_peer_idx(s.wg_peer_id);
+    if (wg_peer_idx == 0) {
+        wg_status = REMOTE_STATUS_INVALID_PARAMS;
+        return false;
+    }
 
-  if (!wg.is_initialized() || !test_ok)
-  {
-    if (wg.is_initialized())
-      wg.end();
-    // Serial.print(date_str);
-    Serial.print(" connecting wg:");
+    bool test_ok = test_host(IPAddress(wg_peers[wg_peer_idx].gw_ip), 2);
 
-    wg.begin(
-        s.wg_local_ip, wg_peers[wg_peer_idx].netmask, wg_peers[wg_peer_idx].port, wg_peers[wg_peer_idx].gw_ip,
-        s.wg_private_key,
-        wg_peers[wg_peer_idx].hostname,
-        wg_peers[wg_peer_idx].public_key,
-        wg_peers[wg_peer_idx].port, IPAddress(0, 0, 0, 0), IPAddress(0, 0, 0, 0) // filters
-        ,
-        false // default interface
-    );
-  }
-  if (!wg.is_initialized())
-    wg_status = REMOTE_STATUS_NOT_INITIATED;
-  else
-    wg_status = test_host(IPAddress(wg_peers[wg_peer_idx].gw_ip), 2) ? REMOTE_STATUS_OK : REMOTE_STATUS_TEST_FAILED;
-  // test_ok = test_host(IPAddress(wg_peers[wg_peer_idx].gw_ip), 2);
-  return (wg_status == REMOTE_STATUS_OK);
+    yield();
+
+    if (!wg.is_initialized() || !test_ok) {
+        if (wg.is_initialized())
+            wg.end();
+        // Serial.print(date_str);
+        Serial.print(" connecting wg:");
+
+        wg.begin(
+            s.wg_local_ip, wg_peers[wg_peer_idx].netmask, wg_peers[wg_peer_idx].port, wg_peers[wg_peer_idx].gw_ip,
+            s.wg_private_key,
+            wg_peers[wg_peer_idx].hostname,
+            wg_peers[wg_peer_idx].public_key,
+            wg_peers[wg_peer_idx].port, IPAddress(0, 0, 0, 0), IPAddress(0, 0, 0, 0) // filters
+            ,
+            false // default interface
+        );
+    }
+    if (!wg.is_initialized())
+        wg_status = REMOTE_STATUS_NOT_INITIATED;
+    else
+        wg_status = test_host(IPAddress(wg_peers[wg_peer_idx].gw_ip), 2) ? REMOTE_STATUS_OK : REMOTE_STATUS_TEST_FAILED;
+    // test_ok = test_host(IPAddress(wg_peers[wg_peer_idx].gw_ip), 2);
+    return (wg_status == REMOTE_STATUS_OK);
 }
 
 // WireGuard configuration --- UPDATE this configuration from JSON
@@ -355,22 +326,19 @@ bool wg_handshake(bool force_reconnect)
 
 #ifdef MDNS_ENABLED
 
-void start_mdns_service()
-{
-  // initialize mDNS service
-  esp_err_t err = mdns_init();
-  if (err)
-  {
-    Serial.printf("MDNS Init failed: %d\n", err);
-    return;
-  }
-  else
-    Serial.println("Started mDNS.");
-  // set hostname
-  mdns_hostname_set(s.mdns_id);
-  // set default instance
-  mdns_instance_name_set("Arska Energy");
-  mdns_service_add(NULL, "_http", "_tcp", 80, NULL, 0);
+void start_mdns_service() {
+    // initialize mDNS service
+    esp_err_t err = mdns_init();
+    if (err) {
+        Serial.printf("MDNS Init failed: %d\n", err);
+        return;
+    }
+    else
+        Serial.println("Started mDNS.");
+    // set hostname
+    mdns_hostname_set(s.mdns_id);
+    // set default instance
+    mdns_instance_name_set("Arska Energy");
+    mdns_service_add(NULL, "_http", "_tcp", 80, NULL, 0);
 }
 #endif
-
