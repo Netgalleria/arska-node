@@ -160,13 +160,23 @@ void reset_config() {
  * @return true
  * @return false
  */
-bool ajson_str_to_mem(JsonVariant parent_node, char *doc_key, char *tostr, size_t buffer_length) {
+bool ajson_str_to_mem(JsonVariant parent_node, const char *doc_key, char *tostr, size_t buffer_length, bool skip_empty = false) {
     JsonVariant element = parent_node[doc_key];
+    
     if (!element.isNull()) {
-        Serial.println(element.as<const char *>());
-        strncpy(tostr, element.as<const char *>(), buffer_length - 1); // leave one char for a null-character
+        const char *val = element.as<const char *>();
+        
+        // Jos skip_empty on true ja arvo on tyhjä merkkijono, hylätään muutos
+        if (skip_empty && (val == nullptr || val[0] == '\0')) {
+            return false;
+        }
+
+        Serial.println(val);
+        strncpy(tostr, val, buffer_length - 1); // leave one char for a null-character
+        tostr[buffer_length - 1] = '\0';         // varmistetaan merkkijonon loppuminen
         return true;
     }
+    
     // Serial.printf("Element %s isNull.\n", doc_key);
     return false;
 }
@@ -182,8 +192,8 @@ void create_settings_doc(DynamicJsonDocument &doc, bool include_password, bool f
 
     doc["export_time"] = export_time;
 
+    doc["wifi_ssid"] = s.wifi_ssid;
     if (include_password) { // no wifi parameters
-        doc["wifi_ssid"] = s.wifi_ssid;
         doc["wifi_password"] = s.wifi_password;
         doc["http_password"] = s.http_password;
         doc["http_password2"] = s.http_password;
@@ -571,8 +581,8 @@ bool store_settings_from_json_doc_dyn(DynamicJsonDocument &doc, bool is_nvs_load
     char http_password2[MAX_ID_STR_LENGTH];
     int channel_idx_loop = 0;
 
-    ajson_str_to_mem(doc, (char *)"wifi_ssid", s.wifi_ssid, sizeof(s.wifi_ssid));
-    ajson_str_to_mem(doc, (char *)"wifi_password", s.wifi_password, sizeof(s.wifi_password));
+    ajson_str_to_mem(doc, (char *)"wifi_ssid", s.wifi_ssid, sizeof(s.wifi_ssid),true);
+    ajson_str_to_mem(doc, (char *)"wifi_password", s.wifi_password, sizeof(s.wifi_password),true);
 
     s.static_ip_enabled = ajson_bool_get(doc, (char *)"static_ip_enabled", s.static_ip_enabled);
     s.net_static_ip = ajson_ip_get(doc, (char *)"net_static_ip", s.net_static_ip);
