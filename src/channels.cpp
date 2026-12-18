@@ -165,9 +165,7 @@ int get_channel_to_switch_prio(bool is_rise) {
         // select channels to switch on or change profile, select first channel
         // with lowest priority value ie best priority
         
-        get_channel_to_switch_prio ch 0 , profile: 141, wannabe_profile: 125, is_rise true, s.ch[channel_idx].priority 0
-current ch_profile_consuming_level  -5 , wannabe ch_profile_consuming_level: 0, matching_prio 0 ,matching_prio_channel -1
-before end matching_prio 0 ,matching_prio_channel -1
+
 
 
         if (is_rise && (ch_profile_consuming_level(s.ch[channel_idx].wannabe_profile) >= ch_profile_consuming_level(s.ch[channel_idx].profile))) {
