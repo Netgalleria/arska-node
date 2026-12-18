@@ -684,44 +684,35 @@
                         </div>
                       </div>
 
-                      <div class="mt-2">
-                        <!--
-                        <button class="btn btn-sm btn-outline-secondary w-100 text-start d-flex justify-content-between align-items-center"
-                          type="button"
-                          data-bs-toggle="collapse"
-                          data-bs-target="#open_meteo_collapse"
-                          aria-expanded="false"
-                          aria-controls="open_meteo_collapse">
-                          <span>Panel coordinates &amp; tilt</span>
-                          <span class="text-muted small">Expand</span>
-                        </button>
--->
-                        <h2 class="accordion-header" id="solarpanel_accordionh3">
-                          <button class="accordion-button" type="button" data-bs-toggle="collapse"
-                            data-bs-target="#open_meteo_collapse" aria-expanded="true" aria-controls="open_meteo_collapse">
-                            Panel coordinates &amp; tilt
-                          </button>
-                        </h2>
-
-
-                        <div class="collapse mt-2" id="open_meteo_collapse">
-                          <div class="border rounded p-2 bg-light">
-                            <div class="row g-2">
-                              <div class="col-sm-6">
-                                <label for="latitude" class="form-label">Latitude (-90&deg; to 90&deg;)</label>
-                                <input type="number" min="-90" max="90" step="any" class="form-control" id="latitude" placeholder="-90 - 90">
-                              </div>
-                              <div class="col-sm-6">
-                                <label for="longitude" class="form-label">Longitude (-180&deg; to 180&deg;)</label>
-                                <input type="number" min="-180" max="180" step="any" class="form-control" id="longitude" placeholder="-180 - 180">
-                              </div>
-                              <div class="col-sm-6">
-                                <label for="declination" class="form-label">Declination / Tilt (0&deg;&ndash;90&deg;)</label>
-                                <input type="number" min="0" max="90" class="form-control" id="declination" placeholder="0 = horizontal, 90 = vertical">
-                              </div>
-                              <div class="col-sm-6">
-                                <label for="azimuth" class="form-label">Azimuth (-180&deg; to 180&deg;)</label>
-                                <input type="number" min="-180" max="180" class="form-control" id="azimuth" placeholder="0 = South, -90 = East, 90 = West">
+                      <div class="accordion mt-2" id="solarPanelAccordion">
+                        <div class="accordion-item">
+                          <h2 class="accordion-header" id="solarPanelHeading">
+                            <button class="accordion-button collapsed py-2" type="button" data-bs-toggle="collapse"
+                              data-bs-target="#open_meteo_collapse" aria-expanded="false"
+                              aria-controls="open_meteo_collapse">
+                              Panel coordinates &amp; tilt
+                            </button>
+                          </h2>
+                          <div id="open_meteo_collapse" class="accordion-collapse collapse"
+                            aria-labelledby="solarPanelHeading" data-bs-parent="#solarPanelAccordion">
+                            <div class="accordion-body">
+                              <div class="row g-2">
+                                <div class="col-sm-6">
+                                  <label for="latitude" class="form-label">Latitude (-90&deg; to 90&deg;)</label>
+                                  <input type="number" min="-90" max="90" step="any" class="form-control" id="latitude" placeholder="-90 - 90">
+                                </div>
+                                <div class="col-sm-6">
+                                  <label for="longitude" class="form-label">Longitude (-180&deg; to 180&deg;)</label>
+                                  <input type="number" min="-180" max="180" step="any" class="form-control" id="longitude" placeholder="-180 - 180">
+                                </div>
+                                <div class="col-sm-6">
+                                  <label for="declination" class="form-label">Declination / Tilt (0&deg;&ndash;90&deg;)</label>
+                                  <input type="number" min="0" max="90" class="form-control" id="declination" placeholder="0 = horizontal, 90 = vertical">
+                                </div>
+                                <div class="col-sm-6">
+                                  <label for="azimuth" class="form-label">Azimuth (-180&deg; to 180&deg;)</label>
+                                  <input type="number" min="-180" max="180" class="form-control" id="azimuth" placeholder="0 = South, -90 = East, 90 = West">
+                                </div>
                               </div>
                             </div>
                           </div>
@@ -762,7 +753,6 @@
                   <!--./card-footer-->
                 </div><!-- energy_forecast -card-->
               </div>
-
               <!--./col-->
               <div class="col">
                 <!-- Energy metering
