@@ -40,7 +40,7 @@ void reset_config() {
 
     bool first_reset = (memcmp(s.http_username, "admin", 5) != 0); // if "admin" in the memory
     // save http_password over memory cleanup
-    if (!first_reset) { 
+    if (!first_reset) {
         strncpy(current_password, s.http_password, sizeof(current_password));
     }
 
@@ -64,6 +64,7 @@ void reset_config() {
     strncpy(s.wifi_password, current_wifi_password, sizeof(s.wifi_password));
 
     strncpy(s.custom_ntp_server, "", sizeof(s.custom_ntp_server));
+
     s.declination = 30;
     s.azimuth = 0;
 
@@ -187,6 +188,12 @@ void create_settings_doc(DynamicJsonDocument &doc, bool include_password, bool f
         doc["http_password"] = s.http_password;
         doc["http_password2"] = s.http_password;
     }
+
+    doc["static_ip_enabled"] = s.static_ip_enabled;
+    doc["net_static_ip"] = s.net_static_ip.toString();
+    doc["net_gateway"] = s.net_gateway.toString();
+    doc["net_netmask"] = s.net_netmask.toString();
+
     doc["http_username"] = s.http_username;
 
     if (!for_nvs) {
@@ -217,6 +224,7 @@ void create_settings_doc(DynamicJsonDocument &doc, bool include_password, bool f
         doc["energy_meter_port"] = s.energy_meter_port;
         doc["energy_meter_pollingfreq"] = s.energy_meter_pollingfreq;
     }
+
 #ifdef METER_HAN_DIRECT_ENABLED
     doc["energy_meter_gpio"] = s.energy_meter_gpio;
 #endif
@@ -565,6 +573,11 @@ bool store_settings_from_json_doc_dyn(DynamicJsonDocument &doc, bool is_nvs_load
 
     ajson_str_to_mem(doc, (char *)"wifi_ssid", s.wifi_ssid, sizeof(s.wifi_ssid));
     ajson_str_to_mem(doc, (char *)"wifi_password", s.wifi_password, sizeof(s.wifi_password));
+
+    s.static_ip_enabled = ajson_bool_get(doc, (char *)"static_ip_enabled", s.static_ip_enabled);
+    s.net_static_ip = ajson_ip_get(doc, (char *)"net_static_ip", s.net_static_ip);
+    s.net_gateway = ajson_ip_get(doc, (char *)"net_gateway", s.net_gateway);
+    s.net_netmask = ajson_ip_get(doc, (char *)"net_netmask", s.net_netmask);
 
     ajson_str_to_mem(doc, (char *)"entsoe_api_key", s.entsoe_api_key, sizeof(s.entsoe_api_key));
     ajson_str_to_mem(doc, (char *)"entsoe_area_code", s.entsoe_area_code, sizeof(s.entsoe_area_code));
