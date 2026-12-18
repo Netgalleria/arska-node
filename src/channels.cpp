@@ -28,7 +28,7 @@ int8_t ch_consuming_profile(uint8_t profile) {
     */
 
 // positive if consumes, negative if discharge,
-int8_t ch_profile_consuming_level(uint8_t profile) { // based on profile constants
+int ch_profile_consuming_level(uint8_t profile) { // based on profile constants
     if (profile == CH_PROFILE_UP)
         return 1;
     else if (CH_PROFILE_BATT_CHARGE_100 <= profile && profile <= CH_PROFILE_BATT_DISCHARGE_100)
@@ -183,6 +183,8 @@ int get_channel_to_switch_prio(bool is_rise) {
                 matching_prio_channel = channel_idx;
             }
         }
+        Serial.printf("ch_profile_consuming_level  %d , ch_profile_consuming_level: %d, matching_prio %d ,matching_prio_channel %d\n", ch_profile_consuming_level(s.ch[channel_idx].wannabe_profile), ch_profile_consuming_level(s.ch[channel_idx].profile),matching_prio,matching_prio_channel);
+
     }
 
 

@@ -80,7 +80,7 @@ int64_t getTimestamp(int year, int mon, int mday, int hour, int min, int sec) {
 
 #ifdef BATTERY_ENABLED
 bool ch_is_multi_state(int channel_idx);
-int8_t ch_profile_consuming_level(uint8_t profile);
+int ch_profile_consuming_level(uint8_t profile);
 #endif
 
 #ifdef SENSOR_DS18B20_ENABLED
