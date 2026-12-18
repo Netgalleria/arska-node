@@ -78,10 +78,8 @@ int64_t getTimestamp(int year, int mon, int mday, int hour, int min, int sec) {
     return sec + 60 * (min + 60 * (hour + 24 * days_since_1970));
 }
 
-#ifdef BATTERY_ENABLED
 bool ch_is_multi_state(int channel_idx);
 int ch_profile_consuming_level(uint8_t profile);
-#endif
 
 #ifdef SENSOR_DS18B20_ENABLED
 void print_onewire_address(DeviceAddress deviceAddress);

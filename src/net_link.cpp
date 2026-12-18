@@ -173,8 +173,8 @@ void wifi_event_handler(WiFiEvent_t event, WiFiEventInfo_t info)
       Serial.printf(PSTR("Disconnected from WiFi Network (reason: %d)\n"), reason);
 
       // Reititin hylkäsi yhteyden (tyypillinen fläshäyksen tai reitittimen buutin yhteydessä)
-      // 2 = AUTH_EXPIRE, 15 = 4WAY_HANDSHAKE_TIMEOUT, 17 = ASSOC_TOOMANY, 203 = ASSOC_FAIL
-      if (reason == 2 || reason == 15 || reason == 17 || reason == 203)
+      // 2 = AUTH_EXPIRE, 15 = 4WAY_HANDSHAKE_TIMEOUT, 17 = ASSOC_TOOMANY, 203 = ASSOC_FAIL, 208 = ASSOC_COMEBACK_TIME_TOO_LONG
+      if (reason == 2 || reason == 15 || reason == 17 || reason == 203 || reason == 208)
       {
         wifi_assoc_refused = true;
       }

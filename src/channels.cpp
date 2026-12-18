@@ -149,7 +149,7 @@ void read_channels_stats() {
  * @return int
  */
 int get_channel_to_switch_prio(bool is_rise) {
-    uint8_t matching_prio;
+    uint8_t matching_prio =0;
     int matching_prio_channel = -1;
     //  Serial.printf("get_channel_to_switch_prio is_rise %s \n", is_rise ?
     //  "true" : "false");
@@ -159,7 +159,7 @@ int get_channel_to_switch_prio(bool is_rise) {
             continue; // and be happy, no change needed
         }
         else {
-            Serial.printf("get_channel_to_switch_prio ch %d , profile: %d, wannabe_profile: %d\n",channel_idx,s.ch[channel_idx].profile,s.ch[channel_idx].wannabe_profile);
+            Serial.printf("get_channel_to_switch_prio ch %d , profile: %d, wannabe_profile: %d, is_rise %s\n",channel_idx,s.ch[channel_idx].profile,s.ch[channel_idx].wannabe_profile,is_rise ?  "true" : "false");
         }
 
         // select channels to switch on or change profile, select first channel
@@ -183,13 +183,12 @@ int get_channel_to_switch_prio(bool is_rise) {
                 matching_prio_channel = channel_idx;
             }
         }
-        Serial.printf("ch_profile_consuming_level  %d , ch_profile_consuming_level: %d, matching_prio %d ,matching_prio_channel %d\n", ch_profile_consuming_level(s.ch[channel_idx].wannabe_profile), ch_profile_consuming_level(s.ch[channel_idx].profile),matching_prio,matching_prio_channel);
-
+        Serial.printf("current ch_profile_consuming_level  %d , wannabe ch_profile_consuming_level: %d, matching_prio %d ,matching_prio_channel %d\n", ch_profile_consuming_level(s.ch[channel_idx].wannabe_profile), ch_profile_consuming_level(s.ch[channel_idx].profile),matching_prio,matching_prio_channel);
     }
-
-
+    Serial.printf("before end matching_prio %d ,matching_prio_channel %d\n",matching_prio,matching_prio_channel);
     return matching_prio_channel;
 }
+
 
 /**
  * @brief Test gpio and optionally set pin mode for gpio switches
@@ -847,6 +846,7 @@ void set_relays(bool grid_protection_delay_used) {
             }
         }
     } // drop / rise
+    
     // retry unsuccesfull actuator swithch
     for (int channel_idx = 0; channel_idx < CHANNEL_COUNT; channel_idx++) {
         if (channel_actuator_retry_needed_now(channel_idx)) {
