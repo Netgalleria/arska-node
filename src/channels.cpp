@@ -164,11 +164,18 @@ int get_channel_to_switch_prio(bool is_rise) {
 
         // select channels to switch on or change profile, select first channel
         // with lowest priority value ie best priority
+        
+        get_channel_to_switch_prio ch 0 , profile: 141, wannabe_profile: 125, is_rise true, s.ch[channel_idx].priority 0
+current ch_profile_consuming_level  -5 , wannabe ch_profile_consuming_level: 0, matching_prio 0 ,matching_prio_channel -1
+before end matching_prio 0 ,matching_prio_channel -1
+
+
         if (is_rise && (ch_profile_consuming_level(s.ch[channel_idx].wannabe_profile) >= ch_profile_consuming_level(s.ch[channel_idx].profile))) {
             Serial.printf("get_channel_to_switch_prio ch %d wanna to be up  \n", channel_idx);
             if (matching_prio_channel == -1 || matching_prio > s.ch[channel_idx].priority) {
                 matching_prio = s.ch[channel_idx].priority;
                 matching_prio_channel = channel_idx;
+                Serial.printf("MATCH\n");
             }
         }
         // select channels to switch off,  select first channel (up) with highest
@@ -180,6 +187,8 @@ int get_channel_to_switch_prio(bool is_rise) {
             if (matching_prio_channel == -1 || matching_prio < s.ch[channel_idx].priority) {
                 matching_prio = s.ch[channel_idx].priority;
                 matching_prio_channel = channel_idx;
+                Serial.printf("MATCH\n");
+
             }
         }
         Serial.printf("current ch_profile_consuming_level  %d , wannabe ch_profile_consuming_level: %d, matching_prio %d ,matching_prio_channel %d\n", ch_profile_consuming_level(s.ch[channel_idx].wannabe_profile), ch_profile_consuming_level(s.ch[channel_idx].profile),matching_prio,matching_prio_channel);
