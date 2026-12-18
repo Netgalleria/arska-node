@@ -11,8 +11,15 @@ bool is_valid_ipv4(const IPAddress &ip) {
 
 bool is_valid_netmask(const IPAddress &mask) {
     if (!is_valid_ipv4(mask)) return false;
-    const uint32_t m = static_cast<uint32_t>(mask);
-    if (m == 0xFFFFFFFFUL) return false;
+
+    const uint32_t m = (static_cast<uint32_t>(mask[0]) << 24) |
+                       (static_cast<uint32_t>(mask[1]) << 16) |
+                       (static_cast<uint32_t>(mask[2]) << 8)  |
+                       static_cast<uint32_t>(mask[3]);
+
+    // Hylkää /0 (0.0.0.0) ja /32 (255.255.255.255)
+    if (m == 0x00000000UL || m == 0xFFFFFFFFUL) return false;
+
     const uint32_t inv = ~m;
     return (inv & (inv + 1U)) == 0U;
 }

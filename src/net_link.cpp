@@ -220,16 +220,18 @@ bool connect_network() {
     }
 
     if (wifi_sta_connection_required) {
+
+        wifi_assoc_refused = false;
+        bool cooldown_done = false;
+
         WiFi.mode(WIFI_STA);
         WiFi.setHostname("arska");
         Serial.printf(PSTR("Trying to connect wifi [%s] with password [%s]\n"), s.wifi_ssid, s.wifi_password);
 
-        wifi_assoc_refused = false;
-        bool cooldown_done = false;
-        WiFi.mode(WIFI_STA);
         if (!netcfg::apply_static_ip(s, WiFi)) {
             WiFi.config(INADDR_NONE, INADDR_NONE, INADDR_NONE);
         }
+
         WiFi.begin(s.wifi_ssid, s.wifi_password);
         connect_started = millis();
 
