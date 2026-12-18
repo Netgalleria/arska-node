@@ -653,191 +653,93 @@
                 </div><!-- price data-card-->
               </div>
               <!--./col-->
-              <div class="col">
+<div class="col">
                 <!-- Energy Forecast
                 ================================================== -->
                 <div class="card white-card mb-3" id="energy_forecast:card">
                   <div class="card-header">
-                    <h5 class="card-title">Energy Forecast</h5>
-                    <div class="chart-info d-flex align-items-center mt-2 mt-xl-0">
-                      <span class="text-muted"> Open Meteo based solar energy forecast requires location coordinates and
-                        panel setup (tilt+azimuth). FMI solar forecast is available in
-                        Finland only and is calculated in selected locations with a model panel setup (tilt 30°,
-                        South).</span>
+                    <h5 class="card-title mb-1">Energy Forecast</h5>
+                    <div class="chart-info">
+                      <span class="text-muted small">
+                        Forecasts and baseline consumption are exposed as rule variables. Solar uses Open-Meteo for your panels; wind uses FMI for Finland.
+                      </span>
                     </div>
-                    <!--./chart-info-->
                   </div>
                   <!--./card-header-->
                   <div class="card-body">
-                    <div class="mb-2">
-                      <label for="pv_power" class="form-label">Panel peak power (W)</label>
-                      <input type="number" min="0" class="form-control" id="pv_power" placeholder="0">
+                    <!-- Solar Forecast (Open-Meteo) -->
+                    <div class="mb-3">
+                      <h6 class="mb-2">Solar Forecast (Own Panels)</h6>
+                      <div class="row g-2">
+                        <div class="col-sm-6">
+                          <label for="solar_forecast_source" class="form-label">Solar Forecast Source</label>
+                          <select id="solar_forecast_source" class="form-select" aria-label="variable">
+                            <option value="0">not in use</option>
+                            <option value="3">Open Meteo</option>
+                          </select>
+                        </div>
+                        <div class="col-sm-6">
+                          <label for="pv_power" class="form-label">Panel peak power (W)</label>
+                          <input type="number" min="0" class="form-control" id="pv_power" placeholder="0">
+                        </div>
+                      </div>
+
+                      <div class="mt-2">
+                        <button class="btn btn-sm btn-outline-secondary w-100 text-start d-flex justify-content-between align-items-center"
+                          type="button"
+                          data-bs-toggle="collapse"
+                          data-bs-target="#open_meteo_collapse"
+                          aria-expanded="false"
+                          aria-controls="open_meteo_collapse">
+                          <span>Panel coordinates &amp; tilt</span>
+                          <span class="text-muted small">Expand</span>
+                        </button>
+                        <div class="collapse mt-2" id="open_meteo_collapse">
+                          <div class="border rounded p-2 bg-light">
+                            <div class="row g-2">
+                              <div class="col-sm-6">
+                                <label for="latitude" class="form-label">Latitude (-90&deg; to 90&deg;)</label>
+                                <input type="number" min="-90" max="90" step="any" class="form-control" id="latitude" placeholder="-90 - 90">
+                              </div>
+                              <div class="col-sm-6">
+                                <label for="longitude" class="form-label">Longitude (-180&deg; to 180&deg;)</label>
+                                <input type="number" min="-180" max="180" step="any" class="form-control" id="longitude" placeholder="-180 - 180">
+                              </div>
+                              <div class="col-sm-6">
+                                <label for="declination" class="form-label">Declination / Tilt (0&deg;&ndash;90&deg;)</label>
+                                <input type="number" min="0" max="90" class="form-control" id="declination" placeholder="0 = horizontal, 90 = vertical">
+                              </div>
+                              <div class="col-sm-6">
+                                <label for="azimuth" class="form-label">Azimuth (-180&deg; to 180&deg;)</label>
+                                <input type="number" min="-180" max="180" class="form-control" id="azimuth" placeholder="0 = South, -90 = East, 90 = West">
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
                     </div>
-                    <div class="mb-2">
+
+                    <hr class="my-3">
+
+                    <!-- Consumption -->
+                    <div class="mb-3">
+                      <h6 class="mb-2">Consumption</h6>
                       <label for="baseload" class="form-label">Daytime baseload (W)</label>
-                      <input type="number" class="form-control" id="baseload" placeholder="0">
+                      <input type="number" min="0" class="form-control" id="baseload" placeholder="0">
+                      <div class="form-text">Estimated daytime base consumption for rule calculations.</div>
                     </div>
 
-                    <div class="mb-2">
-                      <label for="solar_forecast_source" class="form-label">Solar Forecast Source</label>
-                      <select id="solar_forecast_source" class="form-select" aria-label="variable">
-                        <option value="0">not in use</option>
-                        <option value="1">FMI (Finland only)</option>
-                        <option value="3">Open Meteo (experimental)</option>
-                      </select>
-                    </div>
-                    <div class="mb-3">
-                      <h5>Open Meteo Settings</h5>
-                    </div>
-                    <div class="mb-2">
-                      <label for="latitude" class="form-label">Latitude of panel location (-90° - 90°)</label>
-                      <input type="number" min="-90" max="90" class="form-control" id="latitude" placeholder="-90 - 90">
-                    </div>
-                    <div class="mb-2">
-                      <label for="longitude" class="form-label">Longitude of panel location (-180° - 180°)</label>
-                      <input type="number" min="-180" max="180" class="form-control" id="longitude"
-                        placeholder="-180 - 180">
-                    </div>
-                    <div class="mb-2">
-                      <label for="declination" class="form-label">Declination/Tilt (0° horizontal - 90°
-                        vertical)</label>
-                      <input type="number" min="0" class="form-control" id="declination"
-                        placeholder="0 = horizontal, 90 = vertical">
-                    </div>
-                    <div class="mb-2">
-                      <label for="azimuth" class="form-label">Azimuth (0° south, -90° east, 90° west)</label>
-                      <input type="number" min="-180" max="180" class="form-control" id="azimuth"
-                        placeholder="West = 90, South = 0, East = -90">
+                    <hr class="my-3">
 
-                    </div>
-                    <div class="mb-3">
-                      <h5>FMI Settings</h5>
-                    </div>
+                    <!-- Wind Forecast (FMI) -->
                     <div class="mb-2">
-                      <label for="forecast_loc" class="form-label">Forecast location</label>
+                      <h6 class="mb-2">Wind Forecast (National)</h6>
+                      <label for="forecast_loc" class="form-label">Wind forecast location</label>
                       <select id="forecast_loc" class="form-select" aria-label="variable">
-                        <option value="#">not in use</option>
-                        <option value="634317">Akaa</option>
-                        <option value="661576">Alajärvi</option>
-                        <option value="661352">Alavus</option>
-                        <option value="660158">Espoo</option>
-                        <option value="659935">Forssa</option>
-                        <option value="659681">Haapajärvi</option>
-                        <option value="659554">Haapavesi</option>
-                        <option value="659169">Hamina</option>
-                        <option value="659101">Hanko</option>
-                        <option value="658921">Harjavalta</option>
-                        <option value="658288">Heinola</option>
-                        <option value="658225">Helsinki</option>
-                        <option value="658108">Hetta</option>
-                        <option value="657180">Huittinen</option>
-                        <option value="656913">Hyvinkää</option>
-                        <option value="659180">Hämeenlinna</option>
-                        <option value="656820">Iisalmi</option>
-                        <option value="656789">Ikaalinen</option>
-                        <option value="656688">Imatra</option>
-                        <option value="656657">Inari</option>
-                        <option value="655808">Joensuu</option>
-                        <option value="655533">Juankoski</option>
-                        <option value="655194">Jyväskylä</option>
-                        <option value="656083">Jämsä</option>
-                        <option value="655958">Järvenpää</option>
-                        <option value="655130">Kaarina</option>
-                        <option value="654899">Kajaani</option>
-                        <option value="654837">Kalajoki</option>
-                        <option value="654363">Kankaanpää</option>
-                        <option value="654314">Kannus</option>
-                        <option value="653960">Karkkila</option>
-                        <option value="653758">Kaskinen</option>
-                        <option value="653627">Kauhajoki</option>
-                        <option value="653616">Kauhava</option>
-                        <option value="653559">Kauniainen</option>
-                        <option value="653281">Kemi</option>
-                        <option value="653272">Kemijärvi</option>
-                        <option value="653185">Kerava</option>
-                        <option value="652977">Keuruu</option>
-                        <option value="652793">Kilpisjärvi</option>
-                        <option value="652615">Kitee</option>
-                        <option value="652590">Kittilä</option>
-                        <option value="652559">Kiuruvesi</option>
-                        <option value="651980">Kokemäki</option>
-                        <option value="651943">Kokkola</option>
-                        <option value="650946">Kotka</option>
-                        <option value="650859">Kouvola</option>
-                        <option value="650769">Kristiinankaupunki</option>
-                        <option value="650705">Kuhmo</option>
-                        <option value="650224">Kuopio</option>
-                        <option value="650095">Kurikka</option>
-                        <option value="649360">Lahti</option>
-                        <option value="649302">Laitila</option>
-                        <option value="648900">Lappeenranta</option>
-                        <option value="648855">Lapua</option>
-                        <option value="648090">Lieksa</option>
-                        <option value="647751">Lohja</option>
-                        <option value="647731">Loimaa</option>
-                        <option value="647571">Loviisa</option>
-                        <option value="3041732">Mariehamn</option>
-                        <option value="646005">Mikkeli</option>
-                        <option value="645672">Muonio</option>
-                        <option value="646705">Mänttä</option>
-                        <option value="645211">Naantali</option>
-                        <option value="644632">Nilsiä</option>
-                        <option value="644499">Nivala</option>
-                        <option value="644450">Nokia</option>
-                        <option value="644187">Nurmes</option>
-                        <option value="644100">Nykarleby</option>
-                        <option value="645081">Närpes</option>
-                        <option value="643644">Orimattila</option>
-                        <option value="643629">Orivesi</option>
-                        <option value="643497">Oulainen</option>
-                        <option value="643492">Oulu</option>
-                        <option value="643453">Outokumpu</option>
-                        <option value="643153">Paimio</option>
-                        <option value="642673">Parainen</option>
-                        <option value="642657">Parkano</option>
-                        <option value="642367">Pello</option>
-                        <option value="641869">Pieksämäki</option>
-                        <option value="656130">Pietarsaari</option>
-                        <option value="640999">Pori</option>
-                        <option value="660561">Porvoo</option>
-                        <option value="640803">Pudasjärvi</option>
-                        <option value="640441">Pyhäjärvi</option>
-                        <option value="640276">Raahe</option>
-                        <option value="640124">Raisio</option>
-                        <option value="639853">Raseborg</option>
-                        <option value="639734">Rauma</option>
-                        <option value="639406">Riihimäki</option>
-                        <option value="638936">Rovaniemi</option>
-                        <option value="638321">Saarijärvi</option>
-                        <option value="-10017507">Saariselkä</option>
-                        <option value="-10000380">Salla</option>
-                        <option value="637948">Salo</option>
-                        <option value="-16011686">Sastamala</option>
-                        <option value="637292">Savonlinna</option>
-                        <option value="637219">Seinäjoki</option>
-                        <option value="636464">Sodankylä</option>
-                        <option value="636345">Somero</option>
-                        <option value="635692">Suonenjoki</option>
-                        <option value="634963">Tampere</option>
-                        <option value="634093">Tornio</option>
-                        <option value="633679">Turku</option>
-                        <option value="633395">Ulvila</option>
-                        <option value="633268">Utsjoki</option>
-                        <option value="633221">Uusikaupunki</option>
-                        <option value="632978">Vaasa</option>
-                        <option value="632672">Valkeakoski</option>
-                        <option value="632453">Vantaa</option>
-                        <option value="632370">Varkaus</option>
-                        <option value="631560">Viitasaari</option>
-                        <option value="631459">Vilppula</option>
-                        <option value="631376">Virrat</option>
-                        <option value="630768">Ylivieska</option>
-                        <option value="630752">Ylöjärvi</option>
-                        <option value="661896">Ähtäri</option>
-                        <option value="662095">Äänekoski</option>
+                        <option value="0">not in use</option>
+                        <option value="358">Finland (FMI)</option>
                       </select>
                     </div>
-
 
                     <div id="energy_forecast:alert"></div>
                   </div>
@@ -850,6 +752,7 @@
                   <!--./card-footer-->
                 </div><!-- energy_forecast -card-->
               </div>
+
               <!--./col-->
               <div class="col">
                 <!-- Energy metering
@@ -1215,7 +1118,7 @@
                               </div>
                             </div>
 
-                             <label for="netting_period_sec" class="form-label">Data security</label>
+                            <label for="netting_period_sec" class="form-label">Data security</label>
                             <div class="mb-2 form-check form-switch">
                               <input class="form-check-input" type="checkbox" id="disable_ca_checks">
                               <label class="form-check-label" for="disable_ca_checks">Disable server identity
@@ -1246,17 +1149,7 @@
                       </div>
                     </div>
 
-                    <!-- Admin password (kept here for now) -->
-                    <div class="mb-2">
-                      <label for="http_password" class="form-label">New password for 'admin'</label>
-                      <input type="password" class="form-control" id="http_password" placeholder=""
-                        autocomplete="new-password">
-                    </div>
-                    <div class="mb-2">
-                      <label for="http_password2" class="form-label">Rewrite 'admin' password to change</label>
-                      <input type="password" class="form-control" id="http_password2" placeholder=""
-                        autocomplete="new-password">
-                    </div>
+
 
                     <div id="network:alert"></div>
                   </div>
@@ -1388,6 +1281,17 @@
                                 <option value="3">devantech-esp32lr42</option>
                               </select>
                             </div>
+                            <!-- Admin password (kept here for now) -->
+                            <div class="mb-2">
+                              <label for="http_password" class="form-label">New password for 'admin'</label>
+                              <input type="password" class="form-control" id="http_password" placeholder=""
+                                autocomplete="new-password">
+                            </div>
+                            <div class="mb-2">
+                              <label for="http_password2" class="form-label">Rewrite 'admin' password to change</label>
+                              <input type="password" class="form-control" id="http_password2" placeholder=""
+                                autocomplete="new-password">
+                            </div>
                             <div class="mb-2">
                               <a href="/update">Manual upgrade</a>
                             </div>
@@ -1404,7 +1308,7 @@
                               </div>
                             </div>
 
-                           
+
                             <div id="admin:alert"></div>
                             <button class="btn btn-primary" type="submit" id="admin:save" disabled="">
                               <span data-feather="save" style="pointer-events: none;" class="align-text-bottom"></span>

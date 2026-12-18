@@ -234,7 +234,7 @@ String ChunkReader::read_line()
 #define DISABLE_FMI_IDENTITY_CHECK // disable server cert check for Finnish Meteorogical Institute renewable forecast
 
 /**
- * @brief Get the solar forecast from FMI open data.
+ * @brief Get the wind forecast from FMI open data.
  *
  * @return true
  * @return false
