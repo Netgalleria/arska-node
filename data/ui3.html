@@ -653,7 +653,11 @@
                 </div><!-- price data-card-->
               </div>
               <!--./col-->
-<div class="col">
+
+              
+
+
+              <div class="col">
                 <!-- Energy Forecast
                 ================================================== -->
                 <div class="card white-card mb-3" id="energy_forecast:card">
@@ -670,7 +674,7 @@
                     <!-- Solar Forecast (Open-Meteo) -->
                     <div class="mb-3">
                       <h6 class="mb-2">Solar Forecast (Own Panels)</h6>
-                      <div class="row g-2">
+                      <div class="row g-2 mb-2">
                         <div class="col-sm-6">
                           <label for="solar_forecast_source" class="form-label">Solar Forecast Source</label>
                           <select id="solar_forecast_source" class="form-select" aria-label="variable">
@@ -696,23 +700,45 @@
                           <div id="open_meteo_collapse" class="accordion-collapse collapse"
                             aria-labelledby="solarPanelHeading" data-bs-parent="#solarPanelAccordion">
                             <div class="accordion-body">
-                              <div class="row g-2">
-                                <div class="col-sm-6">
+                              <div class="row g-2 align-items-end mb-3">
+                                <div class="col-sm-4">
+                                  <button type="button" class="btn btn-sm btn-outline-primary w-100" id="btn_use_browser_location">
+                                    Use browser location
+                                  </button>
+                                </div>
+                                <div class="col-6 col-sm-4">
                                   <label for="latitude" class="form-label">Latitude (-90&deg; to 90&deg;)</label>
-                                  <input type="number" min="-90" max="90" step="any" class="form-control" id="latitude" placeholder="-90 - 90">
+                                  <input type="number" min="-90" max="90" step="0.01" class="form-control" id="latitude" placeholder="-90 - 90">
                                 </div>
-                                <div class="col-sm-6">
+                                <div class="col-6 col-sm-4">
                                   <label for="longitude" class="form-label">Longitude (-180&deg; to 180&deg;)</label>
-                                  <input type="number" min="-180" max="180" step="any" class="form-control" id="longitude" placeholder="-180 - 180">
+                                  <input type="number" min="-180" max="180" step="0.01" class="form-control" id="longitude" placeholder="-180 - 180">
                                 </div>
-                                <div class="col-sm-6">
-                                  <label for="declination" class="form-label">Declination / Tilt (0&deg;&ndash;90&deg;)</label>
-                                  <input type="number" min="0" max="90" class="form-control" id="declination" placeholder="0 = horizontal, 90 = vertical">
+                              </div>
+
+                              <div class="mb-3">
+                                <div class="d-flex flex-wrap justify-content-between align-items-center gap-1 mb-1">
+                                  <label for="declination" class="form-label mb-0">Declination / Tilt (0&deg; to 90&deg;)</label>
+                                  <div class="btn-group btn-group-sm" role="group" aria-label="Tilt presets">
+                                    <button type="button" class="btn btn-outline-secondary" data-tilt-preset="0">Flat 0&deg;</button>
+                                    <button type="button" class="btn btn-outline-secondary" data-tilt-preset="30">Roof 30&deg;</button>
+                                    <button type="button" class="btn btn-outline-secondary" data-tilt-preset="90">Wall 90&deg;</button>
+                                  </div>
                                 </div>
-                                <div class="col-sm-6">
-                                  <label for="azimuth" class="form-label">Azimuth (-180&deg; to 180&deg;)</label>
-                                  <input type="number" min="-180" max="180" class="form-control" id="azimuth" placeholder="0 = South, -90 = East, 90 = West">
+                                <input type="number" min="0" max="90" class="form-control" id="declination" placeholder="0 = horizontal, 90 = vertical">
+                              </div>
+
+                              <div>
+                                <div class="d-flex flex-wrap justify-content-between align-items-center gap-1 mb-1">
+                                  <label for="azimuth" class="form-label mb-0">Azimuth (-180&deg; to 180&deg;)</label>
+                                  <div class="btn-group btn-group-sm" role="group" aria-label="Azimuth presets">
+                                    <button type="button" class="btn btn-outline-secondary" data-azimuth-preset="-90">East -90&deg;</button>
+                                    <button type="button" class="btn btn-outline-secondary" data-azimuth-preset="0">South 0&deg;</button>
+                                    <button type="button" class="btn btn-outline-secondary" data-azimuth-preset="90">West 90&deg;</button>
+                                  </div>
                                 </div>
+                                <input type="number" min="-180" max="180" class="form-control" id="azimuth" placeholder="0 = South, -90 = East, 90 = West">
+                                <div class="form-text">0&deg; South, -90&deg; East, 90&deg; West.</div>
                               </div>
                             </div>
                           </div>
@@ -754,6 +780,66 @@
                 </div><!-- energy_forecast -card-->
               </div>
 
+              <script>
+                (function () {
+                  const card = document.getElementById("energy_forecast:card");
+                  if (!card) return;
+
+                  function setFieldValue(id, value) {
+                    const el = document.getElementById(id);
+                    if (!el) return;
+                    el.value = value;
+                    el.dispatchEvent(new Event("input", { bubbles: true }));
+                    el.dispatchEvent(new Event("change", { bubbles: true }));
+                  }
+
+                  function showAlert(message, type = "warning") {
+                    const alertBox = document.getElementById("energy_forecast:alert");
+                    if (!alertBox) return;
+                    alertBox.innerHTML = `<div class="alert alert-${type} py-2 mt-3 mb-0 small" role="alert">${message}</div>`;
+                  }
+
+                  card.querySelectorAll("[data-tilt-preset]").forEach((btn) => {
+                    btn.addEventListener("click", () => {
+                      setFieldValue("declination", btn.dataset.tiltPreset);
+                    });
+                  });
+
+                  card.querySelectorAll("[data-azimuth-preset]").forEach((btn) => {
+                    btn.addEventListener("click", () => {
+                      setFieldValue("azimuth", btn.dataset.azimuthPreset);
+                    });
+                  });
+
+                  const locBtn = document.getElementById("btn_use_browser_location");
+                  if (locBtn) {
+                    locBtn.addEventListener("click", () => {
+                      if (!navigator.geolocation) {
+                        showAlert("Geolocation is not supported by this browser.");
+                        return;
+                      }
+                      const originalText = locBtn.textContent;
+                      locBtn.disabled = true;
+                      locBtn.textContent = "Locating...";
+
+                      navigator.geolocation.getCurrentPosition(
+                        (pos) => {
+                          setFieldValue("latitude", pos.coords.latitude.toFixed(2));
+                          setFieldValue("longitude", pos.coords.longitude.toFixed(2));
+                          locBtn.disabled = false;
+                          locBtn.textContent = originalText;
+                        },
+                        () => {
+                          showAlert("Could not read browser location. Enter coordinates manually.");
+                          locBtn.disabled = false;
+                          locBtn.textContent = originalText;
+                        },
+                        { timeout: 10000 }
+                      );
+                    });
+                  }
+                })();
+              </script>
               
               <!--./col-->
               <div class="col">
