@@ -372,7 +372,7 @@ void onWebSettingsGet(AsyncWebServerRequest *request) {
     }
     DynamicJsonDocument doc(CONFIG_JSON_SIZE_MAX);
 
-    create_settings_doc(doc, (format == 0));
+    create_settings_doc(doc, (format == 1));
 
     serializeJson(doc, output);
     if (format == 0) {

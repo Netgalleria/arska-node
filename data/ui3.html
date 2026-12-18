@@ -1214,6 +1214,33 @@
                                   inputmode="decimal" pattern="^(?:[0-9]{1,3}\.){3}[0-9]{1,3}$">
                               </div>
                             </div>
+
+                             <label for="netting_period_sec" class="form-label">Data security</label>
+                            <div class="mb-2 form-check form-switch">
+                              <input class="form-check-input" type="checkbox" id="disable_ca_checks">
+                              <label class="form-check-label" for="disable_ca_checks">Disable server identity
+                                check.</label>
+                              <span class="text-muted">If disabled external server identity is not checked when
+                                connected. This can resolve some connection problems.</span>
+                            </div>
+
+                            <div id="mdns_div" class="collapse in">
+                              <label class="form-label">Network discovery (mDNS)</label>
+
+                              <div class="mb-2 form-check form-switch">
+                                <input class="form-check-input" type="checkbox" id="mdns_active">
+                                <label class="form-check-label" for="mdns_active">mDNS activated</label>
+                              </div>
+                              <div class="mb-2">
+                                <label for="mdns_id" class="form-label">mDNS device name</label>
+                                <input type="text" class="form-control" id="mdns_id" placeholder="arska" size="10"
+                                  maxlength="10">
+                              </div>
+                              <span class="text-muted">Add .local to the id when browsing, eg. http://arska.local
+                              </span>
+                            </div>
+
+
                           </div>
                         </div>
                       </div>
@@ -1377,32 +1404,7 @@
                               </div>
                             </div>
 
-                            <label for="netting_period_sec" class="form-label">Data security</label>
-                            <div class="mb-2 form-check form-switch">
-                              <input class="form-check-input" type="checkbox" id="disable_ca_checks">
-                              <label class="form-check-label" for="disable_ca_checks">Disable server identity
-                                check.</label>
-                              <span class="text-muted">If disabled external server identity is not checked when
-                                connected. This can resolve some connection problems.</span>
-                            </div>
-
-                            <div id="mdns_div" class="collapse in">
-                              <label class="form-label">Network discovery (mDNS)</label>
-
-                              <div class="mb-2 form-check form-switch">
-                                <input class="form-check-input" type="checkbox" id="mdns_active">
-                                <label class="form-check-label" for="mdns_active">mDNS activated</label>
-                              </div>
-                              <div class="mb-2">
-                                <label for="mdns_id" class="form-label">mDNS device name</label>
-                                <input type="text" class="form-control" id="mdns_id" placeholder="arska" size="10"
-                                  maxlength="10">
-                              </div>
-                              <span class="text-muted">Add .local to the id when browsing, eg. http://arska.local
-                              </span>
-                            </div>
-
-
+                           
                             <div id="admin:alert"></div>
                             <button class="btn btn-primary" type="submit" id="admin:save" disabled="">
                               <span data-feather="save" style="pointer-events: none;" class="align-text-bottom"></span>
