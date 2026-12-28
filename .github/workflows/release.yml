@@ -26,7 +26,6 @@ jobs:
   build-firmware:
     runs-on: ubuntu-latest
     env:
-      PIP_CACHE_DIR: ${{ runner.temp }}/pip
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
