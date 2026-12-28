@@ -2,11 +2,152 @@
 <html lang="fi">
   <head>
     <meta charset="utf-8" />
-    <title>Arska Node Web Flasher</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Arska Node — Web Flasher</title>
     <script type="module" src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module"></script>
+    <style>
+      :root {
+        --bg: #0f172a;
+        --card: #1e293b;
+        --text: #f8fafc;
+        --muted: #94a3b8;
+        --accent: #38bdf8;
+        --border: #334155;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: system-ui, -apple-system, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.5;
+      }
+      .wrap {
+        max-width: 780px;
+        margin: 40px auto;
+        padding: 0 20px;
+      }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 24px;
+      }
+      h1 { margin: 0 0 8px; font-size: 1.6rem; }
+      .muted { color: var(--muted); margin: 0 0 20px; }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 14px;
+        margin-bottom: 20px;
+      }
+      label { display: block; font-size: 0.9rem; color: var(--muted); margin-bottom: 6px; }
+      select {
+        width: 100%;
+        padding: 10px 12px;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+        background: var(--bg);
+        color: var(--text);
+        font-size: 1rem;
+      }
+      .meta {
+        background: rgba(15, 23, 42, 0.55);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 14px 16px;
+        margin-bottom: 20px;
+        font-size: 0.92rem;
+      }
+      .actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+      .note { margin-top: 18px; font-size: 0.85rem; color: var(--muted); }
+      code { color: var(--accent); }
+    </style>
   </head>
   <body>
-    <h1>Arska Node v1.4.0-alfa.0</h1>
-    <esp-web-install-button manifest="./manifest.json"></esp-web-install-button>
+    <main class="wrap">
+      <section class="card">
+        <h1>Arska Node Web Flasher</h1>
+        <p class="muted">Asenna firmware ja LittleFS suoraan selaimesta (Chrome / Edge, Web Serial).</p>
+
+        <div class="grid">
+          <div>
+            <label for="versionSelect">Versio</label>
+            <select id="versionSelect"></select>
+          </div>
+          <div>
+            <label for="buildSelect">Laite / Build</label>
+            <select id="buildSelect"></select>
+          </div>
+        </div>
+
+        <div class="meta" id="buildInfo"></div>
+
+        <div class="actions">
+          <div id="flasherMount"></div>
+        </div>
+
+        <p class="note">
+          Vinkki: esiversioissa (<code>alfa</code>/<code>alpha</code>) suosittelemme tyhjennystä (<em>Erase device</em>), jotta vanha LittleFS-data ei aiheuta ristiriitoja.
+        </p>
+      </section>
+    </main>
+
+    <script>
+      const CATALOG = [
+        {
+          version: "v1.4.0-alfa.0",
+          channel: "Pre-release",
+          notes: "Ensimmäinen pioarduino / ESP32 core 3.x -testipaketti (4 Mt flash).",
+          builds: [
+            {
+              id: "esp32-generic-6ch",
+              label: "ESP32 Generic 6CH (4 MB, partitions_4M.csv)",
+              manifest: "./manifests/v1.4.0-alfa.0-esp32-generic-6ch.json"
+            }
+          ]
+        }
+      ];
+
+      const versionSelect = document.getElementById("versionSelect");
+      const buildSelect = document.getElementById("buildSelect");
+      const buildInfo = document.getElementById("buildInfo");
+      const flasherMount = document.getElementById("flasherMount");
+
+      function populateVersions() {
+        versionSelect.innerHTML = CATALOG.map(
+          (v, i) => `<option value="${i}">${v.version} (${v.channel})</option>`
+        ).join("");
+        populateBuilds();
+      }
+
+      function populateBuilds() {
+        const ver = CATALOG[Number(versionSelect.value)];
+        buildSelect.innerHTML = ver.builds
+          .map((b, i) => `<option value="${i}">${b.label}</option>`)
+          .join("");
+        renderSelection();
+      }
+
+      function renderSelection() {
+        const ver = CATALOG[Number(versionSelect.value)];
+        const bld = ver.builds[Number(buildSelect.value)];
+
+        buildInfo.innerHTML = `
+          <div><strong>Valittu:</strong> ${ver.version} — ${bld.label}</div>
+          <div><strong>Manifesti:</strong> <code>${bld.manifest}</code></div>
+          <div><strong>Huomiot:</strong> ${ver.notes}</div>
+        `;
+
+        flasherMount.innerHTML = "";
+        const btn = document.createElement("esp-web-install-button");
+        btn.setAttribute("manifest", bld.manifest);
+        flasherMount.appendChild(btn);
+      }
+
+      versionSelect.addEventListener("change", populateBuilds);
+      buildSelect.addEventListener("change", renderSelection);
+      populateVersions();
+    </script>
   </body>
 </html>
