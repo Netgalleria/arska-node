@@ -1,0 +1,113 @@
+name: Build and Release Firmware
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag (e.g. v1.4.0-rc1)"
+        required: true
+        type: string
+      prerelease:
+        description: "Mark as prerelease"
+        required: false
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+env:
+  PIO_ENV: esp32-generic-6ch
+  PIP_CACHE_DIR: ${{ runner.temp }}/pip
+
+jobs:
+  build-firmware:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install PlatformIO Core
+        run: |
+          python -m pip install --upgrade pip
+          pip install --upgrade platformio
+
+      - name: Restore PlatformIO cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.platformio
+            .pio
+          key: pio-${{ runner.os }}-${{ env.PIO_ENV }}-${{ hashFiles('platformio.ini') }}
+          restore-keys: |
+            pio-${{ runner.os }}-${{ env.PIO_ENV }}-
+            pio-${{ runner.os }}-
+
+      - name: Build UI bundle (if generator exists)
+        run: |
+          if [ -f scripts/build_ui.sh ]; then
+            chmod +x scripts/build_ui.sh
+            ./scripts/build_ui.sh
+          fi
+
+      - name: Stamp version metadata
+        run: |
+          REF_TAG="${{ inputs.tag || github.ref_name }}"
+          BUILD_NUM="${{ github.run_number }}"
+          echo "VERSION=${REF_TAG}+${BUILD_NUM}" > data/data/version.txt
+          cat data/data/version.txt
+
+      - name: Build firmware
+        run: pio run -e "${{ env.PIO_ENV }}"
+
+      - name: Build LittleFS image
+        run: pio run -e "${{ env.PIO_ENV }}" -t buildfs
+
+      - name: Stage release artifacts
+        run: |
+          REF_TAG="${{ inputs.tag || github.ref_name }}"
+          OUT_DIR="release_assets"
+          mkdir -p "$OUT_DIR"
+
+          BUILD_DIR=".pio/build/${{ env.PIO_ENV }}"
+          cp "$BUILD_DIR/firmware.bin" "$OUT_DIR/arska-${REF_TAG}-firmware.bin"
+          cp "$BUILD_DIR/littlefs.bin" "$OUT_DIR/arska-${REF_TAG}-littlefs.bin"
+
+          if [ -f "$BUILD_DIR/bootloader.bin" ]; then
+            cp "$BUILD_DIR/bootloader.bin" "$OUT_DIR/arska-${REF_TAG}-bootloader.bin"
+          fi
+          if [ -f "$BUILD_DIR/partitions.bin" ]; then
+            cp "$BUILD_DIR/partitions.bin" "$OUT_DIR/arska-${REF_TAG}-partitions.bin"
+          fi
+
+          (
+            cd "$OUT_DIR"
+            sha256sum * > SHA256SUMS.txt
+          )
+          ls -lh "$OUT_DIR"
+
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: arska-binaries-${{ inputs.tag || github.ref_name }}
+          path: release_assets/*
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ inputs.tag || github.ref_name }}
+          name: Arska Node ${{ inputs.tag || github.ref_name }} (build ${{ github.run_number }})
+          prerelease: ${{ inputs.tag != '' && inputs.prerelease || contains(github.ref_name, '-') }}
+          generate_release_notes: true
+          files: release_assets/*
