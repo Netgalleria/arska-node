@@ -1,0 +1,16 @@
+{
+  "name": "Arska Node",
+  "version": "",
+  "new_install_prompt_erase": true,
+  "builds": [
+    {
+      "chipFamily": "ESP32",
+      "parts": [
+        { "path": "../firmware//arska--bootloader.bin", "offset": 0 },
+        { "path": "../firmware//arska--partitions.bin", "offset": 32768 },
+        { "path": "../firmware//arska--firmware.bin", "offset": 131072 },
+        { "path": "../firmware//arska--littlefs.bin", "offset": 3538944 }
+      ]
+    }
+  ]
+}
