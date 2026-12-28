@@ -48,3 +48,4 @@ __pycache__/
 scripts/run_aider_eth_tmux.sh
 scripts/run_pio_tmux.sh
 tests/ui/
+.aider.tags.cache.v4/

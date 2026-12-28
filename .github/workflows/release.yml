@@ -21,7 +21,6 @@ permissions:
 
 env:
   PIO_ENV: esp32-generic-6ch
-  PIP_CACHE_DIR: ${{ runner.temp }}/pip
 
 jobs:
   build-firmware:
