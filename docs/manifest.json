@@ -1,0 +1,28 @@
+{
+  "name": "Arska Node",
+  "version": "1.4.0-alfa.0",
+  "new_install_prompt_erase": true,
+  "builds": [
+    {
+      "chipFamily": "ESP32",
+      "parts": [
+        {
+          "path": "https://github.com/Netgalleria/arska-node/releases/download/v1.4.0-alfa.0/arska-v1.4.0-alfa.0-bootloader.bin",
+          "offset": 0
+        },
+        {
+          "path": "https://github.com/Netgalleria/arska-node/releases/download/v1.4.0-alfa.0/arska-v1.4.0-alfa.0-partitions.bin",
+          "offset": 32768
+        },
+        {
+          "path": "https://github.com/Netgalleria/arska-node/releases/download/v1.4.0-alfa.0/arska-v1.4.0-alfa.0-firmware.bin",
+          "offset": 131072
+        },
+        {
+          "path": "https://github.com/Netgalleria/arska-node/releases/download/v1.4.0-alfa.0/arska-v1.4.0-alfa.0-littlefs.bin",
+          "offset": 3538944
+        }
+      ]
+    }
+  ]
+}
