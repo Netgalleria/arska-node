@@ -1,35 +1,29 @@
-name: Build and Release Firmware
+name: Release Firmware & Web Flasher
 
 on:
   push:
     tags:
       - "v*"
-  workflow_dispatch:
-    inputs:
-      tag:
-        description: "Release tag (e.g. v1.4.0-rc.1)"
-        required: true
-        type: string
-      prerelease:
-        description: "Mark as prerelease"
-        required: false
-        type: boolean
-        default: true
 
 permissions:
   contents: write
+  pages: write
+  id-token: write
 
-env:
-  PIO_ENV: esp32-generic-6ch
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
-  build-firmware:
+  build-and-release:
     runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -38,84 +32,86 @@ jobs:
 
       - name: Install PlatformIO Core
         run: |
-          python -m pip install --upgrade pip
-          pip install --upgrade platformio
+          python3 -m pip install --upgrade pip
+          pip install platformio
 
-      - name: Restore PlatformIO cache
-        uses: actions/cache@v4
-        with:
-          path: |
-            ~/.platformio
-            .pio
-          key: pio-${{ runner.os }}-${{ env.PIO_ENV }}-${{ hashFiles('platformio.ini') }}
-          restore-keys: |
-            pio-${{ runner.os }}-${{ env.PIO_ENV }}-
-            pio-${{ runner.os }}-
-
-      - name: Build UI bundle (if generator exists)
+      - name: Build firmware and LittleFS
         run: |
-          if [ -f scripts/build_ui.sh ]; then
-            chmod +x scripts/build_ui.sh
-            ./scripts/build_ui.sh
-          fi
+          pio run -e esp32-generic-6ch
+          pio run -e esp32-generic-6ch -t buildfs
 
-      - name: Stamp version metadata
+      - name: Collect release assets and checksums
+        env:
+          TAG: ${{ github.ref_name }}
         run: |
-          REF_TAG="${{ inputs.tag || github.ref_name }}"
-          BUILD_NUM="${{ github.run_number }}"
-          echo "VERSION=${REF_TAG}+${BUILD_NUM}" > data/data/version.txt
-          cat data/data/version.txt
+          set -euo pipefail
+          case "$TAG" in
+            v*) ;;
+            *) echo "Invalid TAG: '$TAG'"; exit 1 ;;
+          esac
 
-      - name: Build firmware
-        run: pio run -e "${{ env.PIO_ENV }}"
+          BUILD_DIR=".pio/build/esp32-generic-6ch"
+          mkdir -p release_assets
 
-      - name: Build LittleFS image
-        run: pio run -e "${{ env.PIO_ENV }}" -t buildfs
-
-      - name: Stage release artifacts
-        run: |
-          REF_TAG="${{ inputs.tag || github.ref_name }}"
-          OUT_DIR="release_assets"
-          mkdir -p "$OUT_DIR"
-
-          BUILD_DIR=".pio/build/${{ env.PIO_ENV }}"
-          cp "$BUILD_DIR/firmware.bin" "$OUT_DIR/arska-${REF_TAG}-firmware.bin"
-          cp "$BUILD_DIR/littlefs.bin" "$OUT_DIR/arska-${REF_TAG}-littlefs.bin"
-
-          if [ -f "$BUILD_DIR/bootloader.bin" ]; then
-            cp "$BUILD_DIR/bootloader.bin" "$OUT_DIR/arska-${REF_TAG}-bootloader.bin"
-          fi
-          if [ -f "$BUILD_DIR/partitions.bin" ]; then
-            cp "$BUILD_DIR/partitions.bin" "$OUT_DIR/arska-${REF_TAG}-partitions.bin"
-          fi
+          cp "$BUILD_DIR/bootloader.bin" "release_assets/arska-${TAG}-bootloader.bin"
+          cp "$BUILD_DIR/partitions.bin" "release_assets/arska-${TAG}-partitions.bin"
+          cp "$BUILD_DIR/firmware.bin" "release_assets/arska-${TAG}-firmware.bin"
+          cp "$BUILD_DIR/littlefs.bin" "release_assets/arska-${TAG}-littlefs.bin"
 
           (
-            cd "$OUT_DIR"
-            sha256sum * > SHA256SUMS.txt
+            cd release_assets
+            sha256sum arska-${TAG}-*.bin > SHA256SUMS.txt
           )
-          ls -lh "$OUT_DIR"
-
-      - name: Upload build artifacts
-        uses: actions/upload-artifact@v4
-        with:
-          name: arska-binaries-${{ inputs.tag || github.ref_name }}
-          path: release_assets/*
+          ls -la release_assets
 
       - name: Publish GitHub Release
-        if: startsWith(github.ref, 'refs/tags/') || inputs.tag != ''
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: ${{ inputs.tag || github.ref_name }}
-          name: Arska Node ${{ inputs.tag || github.ref_name }} (build ${{ github.run_number }})
-          prerelease: true
+          prerelease: ${{ contains(github.ref_name, '-alfa') || contains(github.ref_name, '-alpha') || contains(github.ref_name, '-beta') || contains(github.ref_name, '-rc') }}
           generate_release_notes: true
           files: release_assets/*
 
-      - name: Deploy binaries and flasher to GitHub Pages
-        if: startsWith(github.ref, 'refs/tags/v')
-        uses: peaceiris/actions-gh-pages@v4
+      - name: Build GitHub Pages bundle
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          rm -rf pages_dist
+          mkdir -p "pages_dist/firmware/${TAG}" "pages_dist/manifests"
+
+          if [ -f docs/index.html ]; then
+            cp docs/index.html pages_dist/index.html
+          fi
+
+          cp -f release_assets/arska-${TAG}-*.bin "pages_dist/firmware/${TAG}/"
+
+          cat <<EOF > "pages_dist/manifests/${TAG}-esp32-generic-6ch.json"
+          {
+            "name": "Arska Node",
+            "version": "${TAG#v}",
+            "new_install_prompt_erase": true,
+            "builds": [
+              {
+                "chipFamily": "ESP32",
+                "parts": [
+                  { "path": "../firmware/${TAG}/arska-${TAG}-bootloader.bin", "offset": 0 },
+                  { "path": "../firmware/${TAG}/arska-${TAG}-partitions.bin", "offset": 32768 },
+                  { "path": "../firmware/${TAG}/arska-${TAG}-firmware.bin", "offset": 131072 },
+                  { "path": "../firmware/${TAG}/arska-${TAG}-littlefs.bin", "offset": 3538944 }
+                ]
+              }
+            ]
+          }
+          EOF
+
+          python3 -m json.tool "pages_dist/manifests/${TAG}-esp32-generic-6ch.json" > /dev/null
+          ls -la "pages_dist/firmware/${TAG}" "pages_dist/manifests"
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
         with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ./pages_dist
-          destination_dir: .
-          keep_files: true
+          path: pages_dist
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
