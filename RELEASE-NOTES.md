@@ -1,5 +1,16 @@
 # Arska release notes
 
+## Arska 1.4
+* Updated Arduino platform 2.x -> 3.x
+* New device partition table - first install only with cable connection
+* New internal non-volatile storage for settings 
+* Static ip-addresses
+* Preliminary ethernet board support (tested with Olimex ESP32-EVB)
+* Recovers from unsuccesfull wifi relay switching
+* Some UI tweaks, at the settings page
+
+
+
 ## Arska 1.3 
 
 ### New features 
