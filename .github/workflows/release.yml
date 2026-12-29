@@ -59,10 +59,13 @@ jobs:
           cp "$BUILD_DIR/littlefs.bin" "release_assets/arska-${TAG}-littlefs.bin"
 
           BOOT_APP0="$(find "${HOME}/.platformio/packages" -name "boot_app0.bin" -type f | head -n 1)"
-          test -n "$BOOT_APP0"
+          test -n "$BOOT_APP0" && ls -lh "$BOOT_APP0"
+
+          mkdir -p release_assets "pages_dist/firmware/${TAG}"
+
           cp "$BOOT_APP0" "release_assets/arska-${TAG}-boot_app0.bin"
           cp "$BOOT_APP0" "pages_dist/firmware/${TAG}/arska-${TAG}-boot_app0.bin"
-          
+
           (
             cd release_assets
             sha256sum arska-${TAG}-*.bin > SHA256SUMS.txt
