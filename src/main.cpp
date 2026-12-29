@@ -214,7 +214,7 @@ AsyncWebServer server_web(80);
 bool server_web_running = false;
 
 // Clock functions, supports optional DS3231 RTC
-bool rtc_found = false;
+
 
 const int price_variable_blocks[] = {9, 24}; //!< price ranks are calculated in 9 and 24 period windows
 
@@ -243,7 +243,6 @@ const int httpsPort = 443;
 
 // #ifdef RTC_DS3231_ENABLED
 
-// RTC_DS3231 rtc; //!< Real time clock object
 /*
 
    Take a broken-down time and convert it to calendar time (seconds since the Epoch 1970)
@@ -1458,7 +1457,13 @@ void read_production_meter() {
 // [EXTRACTED -> src/config_storage.cpp (orig lines 8064-8835)]
 
 // [EXTRACTED -> src/web_handlers.cpp (orig lines 8837-9466)]
+
+bool rtc_found = false;
+uint32_t time_corrected_last_ms = 0;
+
+
 #ifdef RTC_PCF8563_ENABLED
+RTC_PCF8563 rtc;
 // RTC functionality - work in progress
 void setRTC() {
     DateTime new_time = DateTime(time(nullptr));
@@ -1482,6 +1487,7 @@ void getRTC() {
         Serial.printf("Internal time set from RTC, now: %lu\n", time(nullptr));
     }
 }
+
 void on_ntp_time_sync(timeval *tv) {
     // Serial.printf("Got NTP update %ld\n", tv->tv_sec);
     //  TODO: set RTC if exists
@@ -1805,6 +1811,7 @@ void setup() {
     io_tasks();
 
 #ifdef HW_SHIFTREG_ENABLED
+    uint8_t register_out = 0;
     // shift register setup
     if (hw_template_idx != -1) {
         io_tasks();

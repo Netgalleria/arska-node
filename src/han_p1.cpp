@@ -77,7 +77,7 @@ bool check_telegram_crc(const char *telegram)
 
 #ifdef METER_HAN_ENABLED
 
-uint32_t time_corrected_last_ms = 0;
+//uint32_t time_corrected_last_ms = 0;
 // timestamp of last received time correction from HAN P1 direct
 #define CORRECTION_DURATION_MINIMUM_HAN_MS (3600 * 1000 * 8) // once on 8 hours (if no correction from sntp)
 

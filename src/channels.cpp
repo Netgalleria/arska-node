@@ -505,6 +505,8 @@ bool apply_relay_state(int channel_idx, bool init_relay) {
             pin_val = (up ? HIGH : LOW);
 
 #ifdef HW_SHIFTREG_ENABLED
+        uint8_t register_out = 0;
+
         // local relays connected through shift register
         if (hw_templates[hw_template_idx].hw_io.shiftreg_relay_output) {
             if (s.ch[channel_idx].relay_id < MAX_REGISTER_BITS) {

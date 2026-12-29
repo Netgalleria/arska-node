@@ -127,13 +127,16 @@ template<typename T> class timeSeriesTemplate;
 #include "RTClib.h"
 #include "esp_sntp.h" //required by on_ntp_time_sync
 #define PCF8563_SLAVE_ADDRESS (0x51)
-RTC_PCF8563 rtc;
+
+extern void setRTC();
 #endif
 
 #ifdef CRASH_REPORTING_ENABLED
 #include "esp_core_dump.h"
 #include "esp_partition.h"
 #endif
+
+
 
 /*
 #ifdef RTC_DS3231_ENABLED
@@ -792,7 +795,10 @@ typedef struct
 #ifdef SENSOR_DS18B20_ENABLED
   sensor_struct sensors[MAX_DS18B20_SENSORS]; //!< 1-wire temperature sensors
 #endif
-  int hw_template_id; //!< hardware template defining channel gpios, see hw_templates
+
+
+
+int hw_template_id; //!< hardware template defining channel gpios, see hw_templates
 #ifdef INFLUX_REPORT_ENABLED
   char influx_url[70];
   char influx_token[100];
@@ -1048,6 +1054,9 @@ void log_msg(uint8_t type, const char *msg, bool write_to_file = false, bool upd
 #ifdef SENSOR_DS18B20_ENABLED
 extern DallasTemperature sensors;
 #endif
+#ifdef HW_SHIFTREG_ENABLED
+extern void updateShiftRegister();
+#endif
 extern char error_msg_buf[ERROR_MSG_LEN];
 extern time_t temperature_updated_ts;
 
@@ -1078,6 +1087,9 @@ bool parse_han_message();
 bool read_energy_meter_han_wifi();
 void IRAM_ATTR receive_energy_meter_han_triggered();
 void IRAM_ATTR receive_energy_meter_han_direct_2();
+
+extern uint32_t time_corrected_last_ms;
+extern bool rtc_found;
 
 // --- Shared globals & defines (batch 4b) ---
 #define CONNECT_TIMEOUT_INTERNAL 5
@@ -1176,6 +1188,8 @@ extern String update_releases;
 extern bool todo_in_loop_restart;
 extern bool todo_in_loop_update_firmware_partition;
 extern bool todo_in_loop_get_releases;
+extern bool todo_in_loop_save_time_to_rtc;
+
 
 void save_config();
 void io_tasks(uint8_t state = STATE_NA);
