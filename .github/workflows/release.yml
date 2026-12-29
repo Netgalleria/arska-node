@@ -58,6 +58,11 @@ jobs:
           cp "$BUILD_DIR/firmware.bin" "release_assets/arska-${TAG}-firmware.bin"
           cp "$BUILD_DIR/littlefs.bin" "release_assets/arska-${TAG}-littlefs.bin"
 
+          BOOT_APP0="$(find "${HOME}/.platformio/packages" -name "boot_app0.bin" -type f | head -n 1)"
+          test -n "$BOOT_APP0"
+          cp "$BOOT_APP0" "release_assets/arska-${TAG}-boot_app0.bin"
+          cp "$BOOT_APP0" "pages_dist/firmware/${TAG}/arska-${TAG}-boot_app0.bin"
+          
           (
             cd release_assets
             sha256sum arska-${TAG}-*.bin > SHA256SUMS.txt
@@ -94,8 +99,9 @@ jobs:
               {
                 "chipFamily": "ESP32",
                 "parts": [
-                  { "path": "../firmware/${TAG}/arska-${TAG}-bootloader.bin", "offset": 0 },
+                  { "path": "../firmware/${TAG}/arska-${TAG}-bootloader.bin", "offset": 4096 },
                   { "path": "../firmware/${TAG}/arska-${TAG}-partitions.bin", "offset": 32768 },
+                  { "path": "../firmware/${TAG}/arska-${TAG}-boot_app0.bin", "offset": 57344 },
                   { "path": "../firmware/${TAG}/arska-${TAG}-firmware.bin", "offset": 131072 },
                   { "path": "../firmware/${TAG}/arska-${TAG}-littlefs.bin", "offset": 3538944 }
                 ]
