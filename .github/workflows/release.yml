@@ -82,8 +82,13 @@ jobs:
       - name: Build GitHub Pages bundle
         env:
           TAG: ${{ github.ref_name }}
+          PAGES_BASE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
         run: |
           set -euo pipefail
+
+          PREV_RELEASES_TMP="$(mktemp)"
+          curl -fsSL "${PAGES_BASE_URL}/releases.json" -o "$PREV_RELEASES_TMP" || rm -f "$PREV_RELEASES_TMP"
+
           rm -rf pages_dist
           mkdir -p "pages_dist/firmware/${TAG}" "pages_dist/manifests"
 
@@ -114,8 +119,43 @@ jobs:
           EOF
 
           python3 -m json.tool "pages_dist/manifests/${TAG}-esp32-generic-6ch.json" > /dev/null
-          ls -la "pages_dist/firmware/${TAG}" "pages_dist/manifests"
 
+          PREV_RELEASES_PATH="$PREV_RELEASES_TMP" python3 - <<'PY'
+          import json, os, pathlib
+
+          tag = os.environ["TAG"]
+          prev_path = pathlib.Path(os.environ["PREV_RELEASES_PATH"])
+          out = pathlib.Path("pages_dist/releases.json")
+
+          data = {"latest": tag, "releases": []}
+          if prev_path.exists():
+              try:
+                  loaded = json.loads(prev_path.read_text(encoding="utf-8"))
+                  if isinstance(loaded, dict):
+                      data = loaded
+              except json.JSONDecodeError:
+                  pass
+
+          entry = {
+              "tag": tag,
+              "label": f"ESP32 6ch — {tag}",
+              "manifest": f"./manifests/{tag}-esp32-generic-6ch.json",
+              "firmware": f"./firmware/{tag}/arska-{tag}-firmware.bin",
+              "littlefs": f"./firmware/{tag}/arska-{tag}-littlefs.bin",
+          }
+
+          releases = [r for r in data.get("releases", []) if isinstance(r, dict) and r.get("tag") != tag]
+          releases.insert(0, entry)
+          data["latest"] = tag
+          data["releases"] = releases[:20]
+
+          out.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
+          PY
+
+          rm -f "$PREV_RELEASES_TMP"
+          python3 -m json.tool pages_dist/releases.json > /dev/null
+          ls -la "pages_dist/firmware/${TAG}" "pages_dist/manifests" pages_dist/releases.json
+          
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
