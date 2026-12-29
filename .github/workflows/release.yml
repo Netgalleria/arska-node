@@ -304,3 +304,21 @@ jobs:
           )
           cp release_assets/SHA256SUMS.txt "pages_dist/firmware/${TAG}/SHA256SUMS.txt"
           python3 -m json.tool pages_dist/releases.json > /dev/null
+          ls -la release_assets pages_dist/manifests
+          
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          prerelease: ${{ contains(github.ref_name, '-alfa') || contains(github.ref_name, '-alpha') || contains(github.ref_name, '-beta') || contains(github.ref_name, '-rc') }}
+          generate_release_notes: true
+          make_latest: true
+          files: release_assets/*
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: pages_dist
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
