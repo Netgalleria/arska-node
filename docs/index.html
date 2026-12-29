@@ -3,282 +3,188 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Arska Node — Asennus ja päivitys</title>
+  <title>Arska Node — Web Flasher & Lataukset</title>
   <script type="module" src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module"></script>
   <style>
-    :root {
-      --bg-top: #085f6a;
-      --bg-bottom: #009b8d;
-      --card: #ffffff;
-      --ink: #172b30;
-      --muted: #5c7278;
-      --surface: #f4f7f8;
-      --accent: #00b894;
-      --accent-ink: #ffffff;
-      --border: #d9e4e6;
-      --banner-bg: #e6f4f6;
-    }
-
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      min-height: 100vh;
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      color: var(--ink);
-      background: linear-gradient(125deg, var(--bg-top) 0%, #0a7d84 48%, var(--bg-bottom) 100%);
-    }
-
-    .topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      padding: 16px 28px;
-      color: #ffffff;
-      background: rgba(5, 58, 66, 0.45);
-      backdrop-filter: blur(6px);
-    }
-
-    .brand {
-      font-size: 1.5rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-    }
-
-    .nav {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 18px;
-      font-size: 0.95rem;
-    }
-
-    .nav a {
-      color: #ffffff;
-      text-decoration: none;
-      padding: 6px 12px;
-      border-radius: 6px;
-      background: rgba(255, 255, 255, 0.14);
-    }
-
-    .wrap {
-      max-width: 920px;
-      margin: 32px auto 56px;
-      padding: 0 18px;
-    }
-
-    .card {
-      background: var(--card);
-      border-radius: 14px;
-      padding: 28px;
-      box-shadow: 0 14px 36px rgba(0, 35, 40, 0.22);
-    }
-
-    .controls {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 14px;
-      background: var(--surface);
-      padding: 16px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      margin-bottom: 18px;
-    }
-
-    label {
-      display: block;
-      font-size: 0.8rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--muted);
-      margin-bottom: 6px;
-    }
-
-    select {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: #ffffff;
-      color: var(--ink);
-      font-size: 0.95rem;
-    }
-
-    .banner {
-      background: var(--banner-bg);
-      border-left: 4px solid var(--accent);
-      padding: 12px 16px;
-      border-radius: 8px;
-      font-size: 0.92rem;
-      margin-bottom: 22px;
-    }
-
-    .flash-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 16px;
-      margin-bottom: 26px;
-    }
-
-    esp-web-install-button {
-      --esp-tools-button-color: var(--accent-ink);
-      --esp-tools-button-background-color: var(--accent);
-      --esp-tools-button-hover-color: var(--accent-ink);
-      --esp-tools-button-hover-background-color: #009b7d;
-      --esp-tools-button-border-radius: 8px;
-    }
-
-    .downloads {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 12px;
-      margin-top: 12px;
-    }
-
-    .dl-btn {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 12px 16px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--ink);
-      text-decoration: none;
-      font-weight: 600;
-    }
-
-    .dl-btn:hover {
-      border-color: var(--accent);
-    }
-
-    .guide {
-      margin-top: 26px;
-      padding-top: 20px;
-      border-top: 1px solid var(--border);
-      color: var(--muted);
-      font-size: 0.95rem;
-      line-height: 1.6;
-    }
-
-    .guide h2 {
-      margin: 0 0 10px;
-      font-size: 1.1rem;
-      color: var(--ink);
-    }
+    body { font-family: system-ui, -apple-system, sans-serif; max-width: 760px; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; }
+    .row { display: flex; gap: 1rem; flex-wrap: wrap; margin: 1rem 0; }
+    label { display: flex; flex-direction: column; gap: 0.35rem; font-weight: 600; flex: 1 1 220px; }
+    select { padding: 0.55rem; font-size: 1rem; }
+    .warning-box { border: 1px solid #d4a72c; background: #fff8c5; color: #4d2d00; border-radius: 8px; padding: 0.9rem 1.1rem; margin: 1rem 0; }
+    .warning-box strong { display: block; margin-bottom: 0.25rem; }
+    .card { border: 1px solid #d0d7de; border-radius: 8px; padding: 1.25rem; margin-top: 1rem; }
+    .meta { color: #57606a; font-size: 0.92rem; margin-bottom: 1rem; }
+    .links { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1rem; align-items: center; }
+    .note { color: #57606a; font-size: 0.85rem; margin-top: 0.75rem; }
+    .error { color: #cf222e; font-weight: 600; }
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="brand">arska</div>
-    <nav class="nav">
-      <a href="#usb">USB-asennus</a>
-      <a href="#ota">OTA-tiedostot</a>
-      <a href="#ohjeet">Ohjeet</a>
-      <a href="https://github.com/Netgalleria/arska-node" target="_blank" rel="noopener">GitHub</a>
-    </nav>
-  </header>
+  <h1>Arska Node — Web Flasher</h1>
+  <p>Valitse julkaisuversio ja laitevariantti. Webflasher vaatii Chrome-, Edge- tai Opera-selaimen.</p>
 
-  <main class="wrap">
-    <section class="card" id="usb">
-      <div class="controls">
-        <div>
-          <label for="targetSelect">Laite / versio</label>
-          <select id="targetSelect">
-          </select>
-        </div>
-      </div>
+  <div class="row">
+    <label>
+      Julkaisu
+      <select id="releaseSelect" disabled></select>
+    </label>
+    <label>
+      Laitevariantti (target)
+      <select id="targetSelect" disabled></select>
+    </label>
+  </div>
 
-      <div class="banner">
-        <strong>Varmuuskopioi asetukset ennen päivitystä.</strong> USB-asennus vaatii Chrome- tai Edge-selaimen; etäpäivityksessä lataa tiedostot alta ja vie ne osoitteeseen <code>http://&lt;laite-ip&gt;/update</code>.
-      </div>
+  <div class="warning-box" id="migrationNotice" role="alert">
+    <strong>Huomio: partitiotaulun ja storage-migraation vaatima täysi tyhjennys</strong>
+    Tämä julkaisulinja käyttää päivitettyä partitiotaulua ja <code>storage</code>-osiota. Tee täysi flash-tyhjennys (Erase) ennen asennusta ja palauta asetukset tarvittaessa varmuuskopiosta.
+  </div>
 
-      <div class="flash-row">
-        <esp-web-install-button id="installBtn" manifest="./manifests/v1.4.0-alfa.0-esp32-generic-6ch.json">
-          <button slot="activate">Asenna kaapelilla</button>
-        </esp-web-install-button>
-        <span id="manifestLabel" style="color: var(--muted); font-size: 0.9rem;"></span>
-      </div>
+  <div class="card" id="panel" hidden>
+    <div class="meta" id="metaText"></div>
+    <esp-web-install-button id="flashBtn"></esp-web-install-button>
+    <div class="links">
+      <a id="fwLink" href="#" download>Lataa firmware.bin</a>
+      <a id="fsLink" href="#" download>Lataa littlefs.bin</a>
+      <a id="shaLink" href="#" download>SHA256SUMS.txt</a>
+      <a id="relLink" href="#" target="_blank" rel="noopener" hidden>GitHub Release</a>
+    </div>
+    <div class="note" id="historyNote" hidden>
+      Vanhemman tagin paikalliset Pages-binäärit voivat puuttua uudelleenkäytön jälkeen — käytä tarvittaessa GitHub Release -linkkiä.
+    </div>
+  </div>
 
-      <div id="ota">
-        <label>Manuaalinen OTA-päivitys (/update)</label>
-        <div class="downloads">
-          <a class="dl-btn" id="dlFw" href="#" download>
-            <span>Lataa firmware.bin</span>
-            <span>↓</span>
-          </a>
-          <a class="dl-btn" id="dlFs" href="#" download>
-            <span>Lataa littlefs.bin</span>
-            <span>↓</span>
-          </a>
-        </div>
-      </div>
+  <p class="error" id="errorBox" hidden></p>
 
-      <div class="guide" id="ohjeet">
-        <h2>Yleiset asennus- ja päivitysohjeet</h2>
-        <!-- Korvaa tai laajenna tämä lohko julkaisukohtaisella ohjetekstillä -->
-        <p>
-          <strong>Kaapelilla:</strong> Liitä ESP32 USB-porttiin, valitse versio ja paina <em>Asenna kaapelilla</em>.
-          Valinnaisen tyhjennyksen jälkeen laite avaa tarvittaessa <code>Arska-XXXXXXX</code>-verkon (<code>http://192.168.4.1/</code>).
-        </p>
-        <p>
-          <strong>Etänä (/update):</strong> Lataa ensin <code>firmware.bin</code> ja tarvittaessa <code>littlefs.bin</code>.
-          Jos laite päivittää tiedostojärjestelmän automaattisesti ohjelman jälkeen, erillistä toista latausta ei välttämättä tarvita.
-        </p>
-      </div>
-    </section>
-  </main>
-<script>
-    const select = document.getElementById("targetSelect");
-    const installBtn = document.getElementById("installBtn");
-    const dlFw = document.getElementById("dlFw");
-    const dlFs = document.getElementById("dlFs");
-    const manifestLabel = document.getElementById("manifestLabel");
+  <script>
+    const releaseSelect = document.getElementById("releaseSelect");
+    const targetSelect = document.getElementById("targetSelect");
+    const migrationNotice = document.getElementById("migrationNotice");
+    const panel = document.getElementById("panel");
+    const metaText = document.getElementById("metaText");
+    const flashBtn = document.getElementById("flashBtn");
+    const fwLink = document.getElementById("fwLink");
+    const fsLink = document.getElementById("fsLink");
+    const shaLink = document.getElementById("shaLink");
+    const relLink = document.getElementById("relLink");
+    const historyNote = document.getElementById("historyNote");
+    const errorBox = document.getElementById("errorBox");
 
-    function syncTarget() {
-      const opt = select.selectedOptions[0];
-      if (!opt) return;
-      const manifest = opt.dataset.manifest || "";
-      installBtn.setAttribute("manifest", manifest);
-      dlFw.href = opt.dataset.fw || "#";
-      dlFs.href = opt.dataset.fs || "#";
-      manifestLabel.textContent = manifest ? "Manifesti: " + manifest : "";
+    let releasesData = [];
+    let latestTag = "";
+
+    function showError(msg) {
+      errorBox.textContent = msg;
+      errorBox.hidden = false;
+      panel.hidden = true;
     }
 
-    function renderReleases(data) {
-      const list = Array.isArray(data?.releases) ? data.releases : [];
-      if (!list.length) return;
+    function withBust(url, bust) {
+      if (!url || !bust) return url;
+      if (/^https?:\/\//i.test(url)) return url;
+      const sep = url.includes("?") ? "&" : "?";
+      return `${url}${sep}v=${encodeURIComponent(bust)}`;
+    }
 
-      select.innerHTML = "";
-      for (const rel of list) {
+    function renderTarget() {
+      const release = releasesData[Number(releaseSelect.value)];
+      const targets = release && Array.isArray(release.targets) ? release.targets : [];
+      const target = targets[Number(targetSelect.value)];
+
+      if (!release || !target) {
+        panel.hidden = true;
+        return;
+      }
+
+      errorBox.hidden = true;
+      panel.hidden = false;
+
+      const bust = release.run_id || release.tag || "";
+      const parts = [
+        `Versio: ${release.tag}`,
+        release.run_id ? `Ajo: ${release.run_id}` : null,
+        target.chipFamily ? `Piiri: ${target.chipFamily}` : null,
+        target.flashSize ? `Flash: ${target.flashSize}` : null,
+        target.filesystemPartition ? `FS-partitio: ${target.filesystemPartition}` : null
+      ].filter(Boolean);
+      metaText.textContent = parts.join(" · ");
+
+      migrationNotice.hidden = target.filesystemPartition !== "storage";
+
+      flashBtn.setAttribute("manifest", withBust(target.manifest, bust));
+
+      if (target.firmware) {
+        fwLink.href = withBust(target.firmware, bust);
+        fwLink.hidden = false;
+      } else {
+        fwLink.hidden = true;
+      }
+
+      if (target.littlefs) {
+        fsLink.href = withBust(target.littlefs, bust);
+        fsLink.hidden = false;
+      } else {
+        fsLink.hidden = true;
+      }
+
+      shaLink.href = withBust(`./firmware/${release.tag}/SHA256SUMS.txt`, bust);
+
+      if (release.release_url) {
+        relLink.href = release.release_url;
+        relLink.hidden = false;
+      } else {
+        relLink.hidden = true;
+      }
+
+      historyNote.hidden = release.tag === latestTag;
+    }
+
+    function populateTargets() {
+      const release = releasesData[Number(releaseSelect.value)];
+      const targets = release && Array.isArray(release.targets) ? release.targets : [];
+
+      targetSelect.innerHTML = "";
+      targets.forEach((t, idx) => {
         const opt = document.createElement("option");
-        opt.value = rel.tag;
-        opt.textContent = rel.label || rel.tag;
-        opt.dataset.manifest = rel.manifest || "";
-        opt.dataset.fw = rel.firmware || "";
-        opt.dataset.fs = rel.littlefs || "";
-        select.appendChild(opt);
-      }
+        opt.value = String(idx);
+        opt.textContent = t.flashSize ? `${t.label} (${t.flashSize})` : (t.label || t.slug);
+        targetSelect.appendChild(opt);
+      });
 
-      if (data.latest && [...select.options].some(o => o.value === data.latest)) {
-        select.value = data.latest;
-      }
-      syncTarget();
+      targetSelect.disabled = targets.length === 0;
+      renderTarget();
     }
 
-    select.addEventListener("change", syncTarget);
-    syncTarget();
+    async function init() {
+      try {
+        const res = await fetch(`./releases.json?t=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        latestTag = data.latest || "";
+        releasesData = Array.isArray(data.releases)
+          ? data.releases.filter((r) => r && Array.isArray(r.targets) && r.targets.length > 0)
+          : [];
 
-    fetch("./releases.json", { cache: "no-store" })
-      .then(res => (res.ok ? res.json() : null))
-      .then(data => {
-        if (data) renderReleases(data);
-      })
-      .catch(() => {
-        // Jätetään kovakoodattu fallback-optio käyttöön paikallisessa/ensimmäisessä ajossa
-      });
+        if (releasesData.length === 0) throw new Error("releases.json on tyhjä");
+
+        releaseSelect.innerHTML = "";
+        releasesData.forEach((r, idx) => {
+          const opt = document.createElement("option");
+          opt.value = String(idx);
+          opt.textContent = r.tag === latestTag ? `${r.tag} (uusin)` : r.tag;
+          releaseSelect.appendChild(opt);
+        });
+
+        releaseSelect.disabled = false;
+        releaseSelect.addEventListener("change", populateTargets);
+        targetSelect.addEventListener("change", renderTarget);
+
+        populateTargets();
+      } catch (err) {
+        showError(`Julkaisutietojen lataus epäonnistui: ${err.message}`);
+      }
+    }
+
+    init();
   </script>
 </body>
 </html>

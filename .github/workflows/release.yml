@@ -15,12 +15,42 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  build-and-release:
+  prepare:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+    outputs:
+      matrix: ${{ steps.targets.outputs.matrix }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
+      - name: Load release targets
+        id: targets
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, os, pathlib
+
+          targets = json.loads(pathlib.Path(".github/release-targets.json").read_text(encoding="utf-8"))
+          if not isinstance(targets, list) or not targets:
+              raise SystemExit("No targets found in .github/release-targets.json")
+
+          seen = set()
+          for t in targets:
+              slug = t["slug"]
+              if slug in seen:
+                  raise SystemExit(f"Duplicate slug in release-targets.json: {slug}")
+              seen.add(slug)
+
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as fh:
+              fh.write("matrix=" + json.dumps({"include": targets}, separators=(",", ":")) + "\n")
+          PY
+
+  build:
+    needs: prepare
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJson(needs.prepare.outputs.matrix) }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -36,13 +66,17 @@ jobs:
           pip install platformio
 
       - name: Build firmware and LittleFS
+        env:
+          PIO_ENV: ${{ matrix.env }}
         run: |
-          pio run -e esp32-generic-6ch
-          pio run -e esp32-generic-6ch -t buildfs
+          set -euo pipefail
+          pio run -e "$PIO_ENV"
+          pio run -e "$PIO_ENV" -t buildfs
 
-      - name: Collect release assets and checksums
+      - name: Collect env assets, verify partition table, and write metadata
         env:
           TAG: ${{ github.ref_name }}
+          TARGET_JSON: ${{ toJson(matrix) }}
         run: |
           set -euo pipefail
           case "$TAG" in
@@ -50,117 +84,223 @@ jobs:
             *) echo "Invalid TAG: '$TAG'"; exit 1 ;;
           esac
 
-          BUILD_DIR=".pio/build/esp32-generic-6ch"
-          mkdir -p release_assets
+          python3 - <<'PY'
+          import json, os, pathlib, shutil
 
-          cp "$BUILD_DIR/bootloader.bin" "release_assets/arska-${TAG}-bootloader.bin"
-          cp "$BUILD_DIR/partitions.bin" "release_assets/arska-${TAG}-partitions.bin"
-          cp "$BUILD_DIR/firmware.bin" "release_assets/arska-${TAG}-firmware.bin"
-          cp "$BUILD_DIR/littlefs.bin" "release_assets/arska-${TAG}-littlefs.bin"
+          tag = os.environ["TAG"]
+          target = json.loads(os.environ["TARGET_JSON"])
+          env_name = target["env"]
+          slug = target["slug"]
+          offsets = target["offsets"]
 
-          BOOT_APP0="$(find "${HOME}/.platformio/packages" -name "boot_app0.bin" -type f | head -n 1)"
-          test -n "$BOOT_APP0" && ls -lh "$BOOT_APP0"
+          fs_part = target.get("filesystemPartition")
+          parts_file = target.get("partitionsTable")
+          if fs_part and parts_file:
+              parts_csv = pathlib.Path(parts_file)
+              if not parts_csv.is_file():
+                  raise SystemExit(f"Partition table not found: {parts_csv}")
+              expected = f"0x{int(offsets['littlefs']):x}".lower()
+              found = False
+              for line in parts_csv.read_text(encoding="utf-8").splitlines():
+                  stripped = line.strip()
+                  if not stripped or stripped.startswith("#"):
+                      continue
+                  cols = [c.strip() for c in stripped.split(",")]
+                  if len(cols) >= 4 and cols[0] == fs_part and cols[3].lower() == expected:
+                      found = True
+                      break
+              if not found:
+                  raise SystemExit(f"Partition mismatch: '{fs_part}' at {expected} not found in {parts_csv}")
 
-          mkdir -p release_assets "pages_dist/firmware/${TAG}"
+          build_dir = pathlib.Path(".pio/build") / env_name
+          out_dir = pathlib.Path("target_bundle")
+          out_dir.mkdir(parents=True, exist_ok=True)
 
-          cp "$BOOT_APP0" "release_assets/arska-${TAG}-boot_app0.bin"
-          cp "$BOOT_APP0" "pages_dist/firmware/${TAG}/arska-${TAG}-boot_app0.bin"
+          prefix = f"arska-{tag}-{slug}"
+          required = {
+              "bootloader": "bootloader.bin",
+              "partitions": "partitions.bin",
+              "firmware": "firmware.bin",
+              "littlefs": "littlefs.bin",
+          }
 
-          (
-            cd release_assets
-            sha256sum arska-${TAG}-*.bin > SHA256SUMS.txt
-          )
-          ls -la release_assets
+          parts = []
+          for key, src_name in required.items():
+              if key not in offsets:
+                  continue
+              src = build_dir / src_name
+              if not src.is_file():
+                  raise SystemExit(f"Missing build artifact: {src}")
+              dst_name = f"{prefix}-{key}.bin"
+              shutil.copy2(src, out_dir / dst_name)
+              parts.append({"path": f"../firmware/{tag}/{dst_name}", "offset": int(offsets[key])})
 
-      - name: Publish GitHub Release
-        uses: softprops/action-gh-release@v2
+          if target.get("includeBootApp0") and "boot_app0" in offsets:
+              pkg_root = pathlib.Path.home() / ".platformio/packages"
+              matches = sorted(pkg_root.rglob("boot_app0.bin"))
+              if not matches:
+                  raise SystemExit("includeBootApp0 is true, but boot_app0.bin was not found")
+              dst_name = f"{prefix}-boot_app0.bin"
+              shutil.copy2(matches[0], out_dir / dst_name)
+              parts.append({"path": f"../firmware/{tag}/{dst_name}", "offset": int(offsets["boot_app0"])})
+
+          parts.sort(key=lambda p: p["offset"])
+
+          manifest = {
+              "name": f"Arska Node ({target['label']})",
+              "version": tag.lstrip("v"),
+              "new_install_prompt_erase": True,
+              "builds": [
+                  {
+                      "chipFamily": target["chipFamily"],
+                      "parts": parts,
+                  }
+              ],
+          }
+
+          meta = {
+              "env": env_name,
+              "slug": slug,
+              "label": target["label"],
+              "chipFamily": target["chipFamily"],
+              "flashSize": target.get("flashSize"),
+              "filesystem": target.get("filesystem"),
+              "filesystemPartition": fs_part,
+              "manifest_file": f"{tag}-{slug}.json",
+              "manifest": manifest,
+              "firmware_file": f"{prefix}-firmware.bin",
+              "littlefs_file": f"{prefix}-littlefs.bin",
+          }
+          (out_dir / "meta.json").write_text(json.dumps(meta, indent=2) + "\n", encoding="utf-8")
+          PY
+
+      - name: Upload target bundle artifact
+        uses: actions/upload-artifact@v4
         with:
-          prerelease: ${{ contains(github.ref_name, '-alfa') || contains(github.ref_name, '-alpha') || contains(github.ref_name, '-beta') || contains(github.ref_name, '-rc') }}
-          generate_release_notes: true
-          files: release_assets/*
+          name: target-${{ matrix.slug }}
+          path: target_bundle/
 
-      - name: Build GitHub Pages bundle
+  publish:
+    needs: [prepare, build]
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Download all target artifacts
+        uses: actions/download-artifact@v4
+        with:
+          pattern: target-*
+          path: downloaded_targets
+
+      - name: Assemble release assets and Pages bundle
         env:
           TAG: ${{ github.ref_name }}
-          PAGES_BASE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
+          RUN_ID: ${{ github.run_id }}
+          RUN_ATTEMPT: ${{ github.run_attempt }}
+          PAGES_BASE_URL: ${{ steps.deployment.outputs.page_url }}
+          RESET_RELEASES: ${{ inputs.reset_releases || 'false' }}
+          PREV_RELEASES_PATH: prev_releases.json
         run: |
           set -euo pipefail
 
-          PREV_RELEASES_TMP="$(mktemp)"
-          curl -fsSL "${PAGES_BASE_URL}/releases.json" -o "$PREV_RELEASES_TMP" || rm -f "$PREV_RELEASES_TMP"
-
-          rm -rf pages_dist
-          mkdir -p "pages_dist/firmware/${TAG}" "pages_dist/manifests"
+          rm -rf release_assets pages_dist prev_releases.json
+          mkdir -p release_assets "pages_dist/firmware/${TAG}" "pages_dist/manifests"
 
           if [ -f docs/index.html ]; then
             cp docs/index.html pages_dist/index.html
           fi
 
-          cp -f release_assets/arska-${TAG}-*.bin "pages_dist/firmware/${TAG}/"
+          # Yritä hakea nykyinen releases.json Pagesista (ei kaada ekaa ajoa tai 404:ää)
+          SITE_URL="${PAGES_BASE_URL:-https://${GITHUB_REPOSITORY_OWNER}.github.io/${GITHUB_REPOSITORY#*/}}"
+          curl -fsSL "${SITE_URL%/}/releases.json" -o prev_releases.json || true
 
-          cat <<EOF > "pages_dist/manifests/${TAG}-esp32-generic-6ch.json"
-          {
-            "name": "Arska Node",
-            "version": "${TAG#v}",
-            "new_install_prompt_erase": true,
-            "builds": [
-              {
-                "chipFamily": "ESP32",
-                "parts": [
-                  { "path": "../firmware/${TAG}/arska-${TAG}-bootloader.bin", "offset": 4096 },
-                  { "path": "../firmware/${TAG}/arska-${TAG}-partitions.bin", "offset": 32768 },
-                  { "path": "../firmware/${TAG}/arska-${TAG}-boot_app0.bin", "offset": 57344 },
-                  { "path": "../firmware/${TAG}/arska-${TAG}-firmware.bin", "offset": 131072 },
-                  { "path": "../firmware/${TAG}/arska-${TAG}-littlefs.bin", "offset": 3538944 }
-                ]
-              }
-            ]
-          }
-          EOF
-
-          python3 -m json.tool "pages_dist/manifests/${TAG}-esp32-generic-6ch.json" > /dev/null
-
-          PREV_RELEASES_PATH="$PREV_RELEASES_TMP" python3 - <<'PY'
-          import json, os, pathlib
+          python3 - <<'PY'
+          import json, os, pathlib, shutil
 
           tag = os.environ["TAG"]
-          prev_path = pathlib.Path(os.environ["PREV_RELEASES_PATH"])
-          out = pathlib.Path("pages_dist/releases.json")
+          run_id = f"{os.environ['RUN_ID']}.{os.environ['RUN_ATTEMPT']}"
+          reset_history = os.environ.get("RESET_RELEASES", "").lower() in ("1", "true", "yes")
 
-          data = {"latest": tag, "releases": []}
-          if prev_path.exists():
+          dl_root = pathlib.Path("downloaded_targets")
+          release_assets = pathlib.Path("release_assets")
+          fw_dir = pathlib.Path("pages_dist/firmware") / tag
+          manifest_dir = pathlib.Path("pages_dist/manifests")
+
+          metas = []
+          for meta_path in sorted(dl_root.glob("*/meta.json")):
+              bundle_dir = meta_path.parent
+              meta = json.loads(meta_path.read_text(encoding="utf-8"))
+              metas.append(meta)
+
+              for bin_path in bundle_dir.glob("*.bin"):
+                  shutil.copy2(bin_path, release_assets / bin_path.name)
+                  shutil.copy2(bin_path, fw_dir / bin_path.name)
+
+              manifest_path = manifest_dir / meta["manifest_file"]
+              manifest_path.write_text(json.dumps(meta["manifest"], indent=2) + "\n", encoding="utf-8")
+
+          if not metas:
+              raise SystemExit("No target bundles downloaded")
+
+          metas.sort(key=lambda m: m["slug"])
+
+          prev_path = pathlib.Path(os.environ["PREV_RELEASES_PATH"])
+          existing = []
+          if not reset_history and prev_path.exists():
               try:
                   loaded = json.loads(prev_path.read_text(encoding="utf-8"))
-                  if isinstance(loaded, dict):
-                      data = loaded
+                  if isinstance(loaded, dict) and isinstance(loaded.get("releases"), list):
+                      existing = [
+                          r for r in loaded["releases"]
+                          if isinstance(r, dict)
+                          and r.get("tag") != tag
+                          and isinstance(r.get("targets"), list)
+                      ]
               except json.JSONDecodeError:
-                  pass
+                  existing = []
 
           entry = {
               "tag": tag,
-              "label": f"ESP32 6ch — {tag}",
-              "manifest": f"./manifests/{tag}-esp32-generic-6ch.json",
-              "firmware": f"./firmware/{tag}/arska-{tag}-firmware.bin",
-              "littlefs": f"./firmware/{tag}/arska-{tag}-littlefs.bin",
+              "run_id": run_id,
+              "targets": [
+                  {
+                      "env": m["env"],
+                      "slug": m["slug"],
+                      "label": m["label"],
+                      "chipFamily": m["chipFamily"],
+                      "flashSize": m.get("flashSize"),
+                      "filesystem": m.get("filesystem"),
+                      "filesystemPartition": m.get("filesystemPartition"),
+                      "manifest": f"./manifests/{m['manifest_file']}",
+                      "firmware": f"./firmware/{tag}/{m['firmware_file']}",
+                      "littlefs": f"./firmware/{tag}/{m['littlefs_file']}",
+                  }
+                  for m in metas
+              ],
           }
 
-          releases = [r for r in data.get("releases", []) if isinstance(r, dict) and r.get("tag") != tag]
-          releases.insert(0, entry)
-          data["latest"] = tag
-          data["releases"] = releases[:20]
+          releases = [entry] + existing
+          data = {
+              "latest": tag,
+              "releases": releases[:20],
+          }
 
+          out = pathlib.Path("pages_dist/releases.json")
           out.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
           PY
 
-          rm -f "$PREV_RELEASES_TMP"
+          (
+            cd release_assets
+            sha256sum arska-${TAG}-*.bin > SHA256SUMS.txt
+          )
+          cp release_assets/SHA256SUMS.txt "pages_dist/firmware/${TAG}/SHA256SUMS.txt"
           python3 -m json.tool pages_dist/releases.json > /dev/null
-          ls -la "pages_dist/firmware/${TAG}" "pages_dist/manifests" pages_dist/releases.json
-          
-      - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: pages_dist
-
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
