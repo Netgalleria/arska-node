@@ -1,0 +1,38 @@
+[
+  {
+    "env": "esp32-generic-6ch",
+    "slug": "esp32-generic-6ch",
+    "label": "ESP32 6ch",
+    "chipFamily": "ESP32",
+    "flashSize": "4MB",
+    "partitionsTable": "partitions_4M.csv",
+    "filesystem": "littlefs",
+    "filesystemPartition": "storage",
+    "includeBootApp0": true,
+    "offsets": {
+      "bootloader": 4096,
+      "partitions": 32768,
+      "boot_app0": 122880,
+      "firmware": 131072,
+      "littlefs": 3538944
+    }
+  },
+  {
+    "env": "esp32s3",
+    "slug": "esp32s3",
+    "label": "ESP32-S3",
+    "chipFamily": "ESP32-S3",
+    "flashSize": "4MB",
+    "partitionsTable": "partitions_4M.csv",
+    "filesystem": "littlefs",
+    "filesystemPartition": "storage",
+    "includeBootApp0": true,
+    "offsets": {
+      "bootloader": 0,
+      "partitions": 32768,
+      "boot_app0": 122880,
+      "firmware": 131072,
+      "littlefs": 3538944
+    }
+  }
+]
