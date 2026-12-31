@@ -35,8 +35,8 @@
   </div>
 
   <div class="warning-box" id="migrationNotice" role="alert">
-    <strong>Huomio: partitiotaulun ja storage-migraation vaatima täysi tyhjennys</strong>
-    Tämä julkaisulinja käyttää päivitettyä partitiotaulua ja <code>storage</code>-osiota. Tee täysi flash-tyhjennys (Erase) ennen asennusta ja palauta asetukset tarvittaessa varmuuskopiosta.
+    <strong>Huomio: partitiotaulun muutoksen vaatima täysi tyhjennys</strong>
+    Tämä julkaisulinja käyttää päivitettyä partitiotaulua. Tee täysi flash-tyhjennys (Erase) ennen ensimmäistä 1.4 haaran asennusta ja palauta asetukset tarvittaessa varmuuskopiosta.
   </div>
 
   <div class="card" id="panel" hidden>
@@ -108,7 +108,7 @@
       ].filter(Boolean);
       metaText.textContent = parts.join(" · ");
 
-      migrationNotice.hidden = target.filesystemPartition !== "storage";
+      migrationNotice.hidden = target.filesystemPartition !== "spiffs";
 
       flashBtn.setAttribute("manifest", withBust(target.manifest, bust));
 

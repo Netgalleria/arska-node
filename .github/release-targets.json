@@ -7,7 +7,7 @@
     "flashSize": "4MB",
     "partitionsTable": "partitions_4M.csv",
     "filesystem": "littlefs",
-    "filesystemPartition": "storage",
+    "filesystemPartition": "spiffs",
     "includeBootApp0": true,
     "offsets": {
       "bootloader": 4096,
@@ -25,7 +25,7 @@
     "flashSize": "4MB",
     "partitionsTable": "partitions_4M.csv",
     "filesystem": "littlefs",
-    "filesystemPartition": "storage",
+    "filesystemPartition": "spiffs",
     "includeBootApp0": true,
     "offsets": {
       "bootloader": 0,
