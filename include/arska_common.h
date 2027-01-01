@@ -79,6 +79,20 @@ bool load_config_from_nvs();
 
 #include "version.h"
 
+// new 1.4 tag based way 
+#ifndef ARSKA_FW_VERSION
+  #define ARSKA_FW_VERSION "dev"
+#endif
+#ifndef ARSKA_GIT_SHA
+  #define ARSKA_GIT_SHA "unknown"
+#endif
+#ifndef ARSKA_BUILD_NUM
+  #define ARSKA_BUILD_NUM 0
+#endif
+#ifndef ARSKA_BUILD_UTC
+  #define ARSKA_BUILD_UTC ""
+#endif
+
 // net_link.cpp
 extern volatile bool wifi_assoc_refused;
 
