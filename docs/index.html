@@ -233,105 +233,77 @@
       targetSelect.disabled = targets.length === 0;
       renderTarget();
     }
+function normalizeTarget(t, fallback = {}) {
+  const slug = t.slug || t.target || fallback.target || "";
+  return {
+    ...fallback,
+    ...t,
+    slug,
+    label: t.label || slug || fallback.label || "",
+    sha: t.sha || fallback.sha || "",
+    built_at: t.built_at || fallback.built_at || "",
+    run_ref: t.run_ref || fallback.run_ref || "",
+  };
+}
 
-    async function init() {
-      try {
-        const res = await fetch(`./releases.json?t=${Date.now()}`, { cache: "no-store" });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const data = await res.json();
-        latestTag = data.latest || "";
+async function init() {
+  try {
+    const res = await fetch(`./releases.json?t=${Date.now()}`, { cache: "no-store" });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+    latestTag = data.latest || "";
 
-        const rawReleases = Array.isArray(data.releases) ? data.releases : [];
-        const grouped = new Map();
+    const rawReleases = Array.isArray(data.releases) ? data.releases : [];
+    const grouped = new Map();
 
-        for (const r of rawReleases) {
-          if (!r || !r.tag) continue;
+    for (const r of rawReleases) {
+      if (!r || !r.tag) continue;
 
-          if (Array.isArray(r.targets) && r.targets.length > 0) {
-            const existing = grouped.get(r.tag);
-            const normalizedTargets = r.targets.map((t) => ({
-              slug: t.slug || t.target || "esp32-generic-6ch",
-              label: t.label || t.slug || t.target || r.tag,
-              chipFamily: t.chipFamily || "ESP32",
-              flashSize: t.flashSize || "",
-              filesystem: t.filesystem || "littlefs",
-              filesystemPartition: t.filesystemPartition || t.filesystem || "littlefs",
-              sha: t.sha || r.sha || "",
-              built_at: t.built_at || r.built_at || "",
-              run_ref: t.run_ref || r.run_ref || "",
-              manifest: t.manifest,
-              firmware: t.firmware,
-              littlefs: t.littlefs,
-            }));
+      const entry = grouped.get(r.tag) || {
+        tag: r.tag,
+        sha: r.sha || "",
+        built_at: r.built_at || "",
+        run_ref: r.run_ref || "",
+        targets: [],
+      };
 
-            if (!existing) {
-              grouped.set(r.tag, {
-                tag: r.tag,
-                sha: r.sha || normalizedTargets[0]?.sha || "",
-                built_at: r.built_at || normalizedTargets[0]?.built_at || "",
-                run_ref: r.run_ref || normalizedTargets[0]?.run_ref || "",
-                targets: normalizedTargets,
-              });
-            } else {
-              existing.targets.push(...normalizedTargets);
-            }
-            continue;
-          }
+      const sourceTargets = Array.isArray(r.targets) && r.targets.length > 0
+        ? r.targets
+        : [r];
 
-          let rel = grouped.get(r.tag);
-          if (!rel) {
-            rel = {
-              tag: r.tag,
-              sha: r.sha || "",
-              built_at: r.built_at || "",
-              run_ref: r.run_ref || "",
-              targets: [],
-            };
-            grouped.set(r.tag, rel);
-          }
-
-          if (!rel.sha && r.sha) rel.sha = r.sha;
-          if (!rel.built_at && r.built_at) rel.built_at = r.built_at;
-          if (!rel.run_ref && r.run_ref) rel.run_ref = r.run_ref;
-
-          const slug = r.target || "esp32-generic-6ch";
-          rel.targets.push({
-            slug,
-            label: r.label || slug,
-            chipFamily: r.chipFamily || "ESP32",
-            flashSize: r.flashSize || "",
-            filesystem: r.filesystem || "littlefs",
-            filesystemPartition: r.filesystemPartition || r.filesystem || "littlefs",
-            sha: r.sha || rel.sha || "",
-            built_at: r.built_at || rel.built_at || "",
-            run_ref: r.run_ref || rel.run_ref || "",
-            manifest: r.manifest,
-            firmware: r.firmware,
-            littlefs: r.littlefs,
-          });
-        }
-
-        releasesData = Array.from(grouped.values()).filter((r) => r.targets.length > 0);
-        if (releasesData.length === 0) throw new Error("releases.json on tyhjä");
-
-        releaseSelect.innerHTML = "";
-        releasesData.forEach((r, idx) => {
-          const opt = document.createElement("option");
-          opt.value = String(idx);
-          opt.textContent = r.tag === latestTag ? `${r.tag} (uusin)` : r.tag;
-          releaseSelect.appendChild(opt);
-        });
-
-        releaseSelect.disabled = false;
-        releaseSelect.addEventListener("change", populateTargets);
-        targetSelect.addEventListener("change", renderTarget);
-
-        populateTargets();
-      } catch (err) {
-        showError(`Julkaisutietojen lataus epäonnistui: ${err.message}`);
+      for (const t of sourceTargets) {
+        entry.targets.push(normalizeTarget(t, entry));
       }
+
+      entry.sha = entry.sha || entry.targets[0]?.sha || "";
+      entry.built_at = entry.built_at || entry.targets[0]?.built_at || "";
+      entry.run_ref = entry.run_ref || entry.targets[0]?.run_ref || "";
+
+      grouped.set(r.tag, entry);
     }
 
+    releasesData = Array.from(grouped.values()).filter((r) => r.targets.length > 0);
+    if (releasesData.length === 0) throw new Error("releases.json on tyhjä");
+
+    releaseSelect.innerHTML = "";
+    releasesData.forEach((r, idx) => {
+      const opt = document.createElement("option");
+      opt.value = String(idx);
+      opt.textContent = r.tag === latestTag ? `${r.tag} (uusin)` : r.tag;
+      releaseSelect.appendChild(opt);
+    });
+
+    releaseSelect.disabled = false;
+    releaseSelect.addEventListener("change", populateTargets);
+    targetSelect.addEventListener("change", renderTarget);
+
+    populateTargets();
+  } catch (err) {
+    console.error("init() kaatui:", err);
+    const firstFrame = (err.stack || "").split("\n")[1]?.trim() || "";
+    showError(`Julkaisutietojen lataus epäonnistui: ${err.message}${firstFrame ? ` (${firstFrame})` : ""}`);
+  }
+}
     init();
   </script>
 </body>
