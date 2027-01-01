@@ -211,6 +211,7 @@ jobs:
           TARGETS_FILE: release-targets.json
         run: |
           set -euo pipefail
+          trap 'echo "VIRHE rivillä $LINENO (exit=$?)" >&2' ERR
 
           test -f "$TARGETS_FILE"
 
