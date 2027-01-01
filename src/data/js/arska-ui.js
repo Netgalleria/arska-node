@@ -2113,7 +2113,8 @@ function load_application_config() {
         success: function (data) {
             g_application = data; console.log("got g_application");
             // versions
-            let version_str = "Current version: " + g_application.VERSION;
+          //  let version_str = "Current version: " + g_application.VERSION;
+            let version_str = "Current version: " + g_application.FW_VERSION + ' (' + g_application.BUILD_UTC + ')';
             if (g_application.VERSION.localeCompare(g_application.version_fs) != 0) {
                 version_str += ` <span class="text-warning">Filesystem version '${g_application.version_fs}' differs!</span>`;
             }
