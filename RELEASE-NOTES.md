@@ -8,6 +8,8 @@
 * Preliminary ethernet board support (tested with Olimex ESP32-EVB)
 * Recovers from unsuccesfull wifi relay switching
 * Some UI tweaks, at the settings page
+* Releases build by Github Actions, new web flasher https://netgalleria.github.io/arska-node/ 
+* Firmware update from the settings page is not currently working, use web flasher with a cable or download and upload to /update
 
 
 
