@@ -4,7 +4,8 @@
 .vscode/launch.json
 .vscode/ipch
 docs/html
-
+data/data/version.txt
+include/version.h
 lilygo.log
 data/js/arska-ui.js.gz
 

@@ -15,7 +15,8 @@ sha = run_git(["rev-parse", "--short=7", "HEAD"]) or "nogit"
 if run_git(["status", "--porcelain"]):
     sha += "-dirty"
 
-build_num = os.environ.get("BUILD_NUMBER") or str(int(time.time()) // 600)
+build_num_start = 1798761600 # 1.1.2027
+build_num = os.environ.get("BUILD_NUMBER") or str(int(time.time()-build_num_start) // 3600)
 build_utc = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
 
 def q(val):
