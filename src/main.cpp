@@ -1163,10 +1163,10 @@ void onWebApplicationGet(AsyncWebServerRequest *request) {
     ADD_JSON_TEXT(doc, "VERSION_SHORT", VERSION_SHORT);
     ADD_JSON_TEXT(doc, "version_fs", version_fs);
 
-    ADD_JSON_TEXT(doc, "ARSKA_FW_VERSION", FW_VERSION);
-    ADD_JSON_TEXT(doc, "ARSKA_GIT_SHA", GIT_SHA);
-    ADD_JSON_TEXT(doc, "ARSKA_BUILD_NUM", BUILD_NUM);
-    ADD_JSON_TEXT(doc, "ARSKA_BUILD_UTC", BUILD_UTC);
+    ADD_JSON_TEXT(doc, "FW_VERSION", ARSKA_FW_VERSION);
+    ADD_JSON_TEXT(doc, "GIT_SHA", ARSKA_GIT_SHA);
+    ADD_JSON_TEXT(doc, "BUILD_NUM", ARSKA_BUILD_NUM);
+    ADD_JSON_TEXT(doc, "BUILD_UTC", ARSKA_BUILD_UTC);
 
 
     ADD_JSON_TEXT(doc, "wifi_ip", net_link_local_ip());
