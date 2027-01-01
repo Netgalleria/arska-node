@@ -208,7 +208,8 @@ jobs:
           BUILD_UTC: ${{ github.event.head_commit.timestamp }}
           GIT_SHA: ${{ github.sha }}
           RUN_REF: ${{ github.run_id }}.${{ github.run_attempt }}
-          TARGETS_FILE: release-targets.json
+          TARGETS_FILE: .github/release-targets.json
+
         run: |
           set -euo pipefail
           trap 'echo "VIRHE rivillä $LINENO (exit=$?)" >&2' ERR
