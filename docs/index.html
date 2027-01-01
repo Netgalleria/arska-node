@@ -234,16 +234,83 @@
       renderTarget();
     }
 
-    async function init() {
+async function init() {
       try {
         const res = await fetch(`./releases.json?t=${Date.now()}`, { cache: "no-store" });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = await res.json();
         latestTag = data.latest || "";
-        releasesData = Array.isArray(data.releases)
-          ? data.releases.filter((r) => r && Array.isArray(r.targets) && r.targets.length > 0)
-          : [];
 
+        const rawReleases = Array.isArray(data.releases) ? data.releases : [];
+        const grouped = new Map();
+
+        for (const r of rawReleases) {
+          if (!r || !r.tag) continue;
+
+          if (Array.isArray(r.targets) && r.targets.length > 0) {
+            const existing = grouped.get(r.tag);
+            const normalizedTargets = r.targets.map((t) => ({
+              slug: t.slug || t.target || "esp32-generic-6ch",
+              label: t.label || t.slug || t.target || r.tag,
+              chipFamily: t.chipFamily || "ESP32",
+              flashSize: t.flashSize || "",
+              filesystem: t.filesystem || "littlefs",
+              filesystemPartition: t.filesystemPartition || t.filesystem || "littlefs",
+              sha: t.sha || r.sha || "",
+              built_at: t.built_at || r.built_at || "",
+              run_ref: t.run_ref || r.run_ref || "",
+              manifest: t.manifest,
+              firmware: t.firmware,
+              littlefs: t.littlefs,
+            }));
+
+            if (!existing) {
+              grouped.set(r.tag, {
+                tag: r.tag,
+                sha: r.sha || normalizedTargets[0]?.sha || "",
+                built_at: r.built_at || normalizedTargets[0]?.built_at || "",
+                run_ref: r.run_ref || normalizedTargets[0]?.run_ref || "",
+                targets: normalizedTargets,
+              });
+            } else {
+              existing.targets.push(...normalizedTargets);
+            }
+            continue;
+          }
+
+          if (!grouped.has(r.tag)) {
+            grouped.set(r.tag, {
+              tag: r.tag,
+              sha: r.sha || "",
+              built_at: r.built_at || "",
+              run_ref: r.run_ref || "",
+              targets: [],
+            });
+          }
+
+          const rel = grouped.get(r.tag);
+          if (!rel.sha && r.sha) rel.sha = r.sha;
+          if (!rel.built_at && r.built_at) rel.built_at = r.built_at;
+          if (!rel.run_ref && r.run_ref) rel.run_ref = r.run_ref;
+
+          const slug = r.target || "esp32-generic-6ch";
+          rel.targets.push({
+            slug,
+            label: r.label || slug,
+            chipFamily: r.chipFamily || "ESP32",
+            flashSize: r.flashSize || "",
+            filesystem: r.filesystem || "littlefs",
+            filesystemPartition: r.filesystemPartition || r.filesystem || "littlefs",
+            sha: r.sha || rel.sha || "",
+            built_at: r.built_at || rel.built_at || "",
+            run_ref: r.run_ref || rel.run_ref || "",
+            manifest: r.manifest,
+            firmware: r.firmware,
+            littlefs: r.littlefs,
+          });
+        }
+
+        releasesData = Array.from(grouped.values()).filter((r) => r.targets.length > 0);
         if (releasesData.length === 0) throw new Error("releases.json on tyhjä");
 
         releaseSelect.innerHTML = "";
