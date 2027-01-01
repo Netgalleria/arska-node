@@ -208,61 +208,27 @@ jobs:
           BUILD_UTC: ${{ github.event.head_commit.timestamp }}
           GIT_SHA: ${{ github.sha }}
           RUN_REF: ${{ github.run_id }}.${{ github.run_attempt }}
+          TARGETS_FILE: release-targets.json
         run: |
           set -euo pipefail
+
+          test -f "$TARGETS_FILE"
 
           PREV_RELEASES_TMP="$(mktemp)"
           curl -fsSL "${PAGES_BASE_URL}/releases.json" -o "$PREV_RELEASES_TMP" || rm -f "$PREV_RELEASES_TMP"
 
-          rm -rf pages_dist
-          mkdir -p "pages_dist/firmware/${TAG}" "pages_dist/manifests"
+          rm -rf pages_dist release_assets
+          mkdir -p "pages_dist/firmware/${TAG}" "pages_dist/manifests" release_assets
 
           if [ -f docs/index.html ]; then
             cp docs/index.html pages_dist/index.html
           fi
 
-          echo "=== Diagnostiikka: .bin-tiedostot ==="
-          pwd
-          ls -la release_assets 2>/dev/null || echo "no release_assets"
-          find . -maxdepth 4 -name "*.bin" || true
-
-          shopt -s nullglob
-          bins=(release_assets/arska-"${TAG}"-*.bin)
-          if [ "${#bins[@]}" -eq 0 ]; then
-            bins=(release_assets/*.bin)
-          fi
-          if [ "${#bins[@]}" -eq 0 ]; then
-            echo "VIRHE: release_assets-kansiossa ei ole .bin-tiedostoja."
-            exit 1
-          fi
-          cp -f "${bins[@]}" "pages_dist/firmware/${TAG}/"
-
-          cat <<EOF > "pages_dist/manifests/${TAG}-esp32-generic-6ch.json"
-          {
-            "name": "Arska Node",
-            "version": "${TAG#v}",
-            "new_install_prompt_erase": true,
-            "builds": [
-              {
-                "chipFamily": "ESP32",
-                "parts": [
-                  { "path": "../firmware/${TAG}/arska-${TAG}-bootloader.bin", "offset": 4096 },
-                  { "path": "../firmware/${TAG}/arska-${TAG}-partitions.bin", "offset": 32768 },
-                  { "path": "../firmware/${TAG}/arska-${TAG}-boot_app0.bin", "offset": 57344 },
-                  { "path": "../firmware/${TAG}/arska-${TAG}-firmware.bin", "offset": 131072 },
-                  { "path": "../firmware/${TAG}/arska-${TAG}-littlefs.bin", "offset": 3538944 }
-                ]
-              }
-            ]
-          }
-          EOF
-
-          python3 -m json.tool "pages_dist/manifests/${TAG}-esp32-generic-6ch.json" > /dev/null
-
           PREV_RELEASES_PATH="$PREV_RELEASES_TMP" python3 - <<'PY'
-          import datetime, json, os, pathlib
+          import datetime, json, os, pathlib, shutil
 
           tag = os.environ["TAG"]
+          version = tag.lstrip("v")
           sha = os.environ.get("GIT_SHA", "")[:7]
           built_at = (
               os.environ.get("BUILD_UTC")
@@ -270,9 +236,95 @@ jobs:
           )
           run_ref = os.environ.get("RUN_REF", "")
 
+          targets = json.loads(pathlib.Path(os.environ["TARGETS_FILE"]).read_text(encoding="utf-8"))
+          if not isinstance(targets, list) or not targets:
+              raise SystemExit("VIRHE: release-targets.json on tyhjä tai virheellinen.")
+
+          fw_dir = pathlib.Path(f"pages_dist/firmware/{tag}")
+          manifest_dir = pathlib.Path("pages_dist/manifests")
+          assets_dir = pathlib.Path("release_assets")
+
+          entries = []
+          for t in targets:
+              slug = t["slug"]
+              label = t.get("label", slug)
+              chip_family = t["chipFamily"]
+              flash_size = t.get("flashSize", "")
+              fs_type = t.get("filesystem", "littlefs")
+              fs_part = t.get("filesystemPartition", fs_type)
+              off = t["offsets"]
+
+              src_candidates = [
+                  pathlib.Path(f"downloaded_targets/target-{slug}"),
+                  pathlib.Path(f"downloaded_targets/{slug}"),
+                  assets_dir,
+              ]
+              src_dir = next((p for p in src_candidates if p.is_dir() and any(p.glob("*.bin"))), None)
+              if src_dir is None:
+                  raise SystemExit(f"VIRHE: .bin-tiedostoja ei löytynyt targetille {slug}.")
+
+              bins = sorted(src_dir.glob(f"arska-{tag}-{slug}-*.bin")) or sorted(src_dir.glob(f"arska-{tag}-*.bin"))
+              if not bins:
+                  bins = sorted(src_dir.glob("*.bin"))
+              if not bins:
+                  raise SystemExit(f"VIRHE: {src_dir} ei sisällä .bin-tiedostoja targetille {slug}.")
+
+              for b in bins:
+                  dest_name = b.name if f"-{slug}-" in b.name else f"arska-{tag}-{slug}-{b.name}"
+                  dest_fw = fw_dir / dest_name
+                  shutil.copy2(b, dest_fw)
+                  shutil.copy2(b, assets_dir / dest_name)
+
+              def part_file(kind: str) -> str:
+                  preferred = f"arska-{tag}-{slug}-{kind}.bin"
+                  if (fw_dir / preferred).exists():
+                      return preferred
+                  fallback = f"arska-{tag}-{kind}.bin"
+                  return fallback if (fw_dir / fallback).exists() else preferred
+
+              parts = [
+                  {"path": f"../firmware/{tag}/{part_file('bootloader')}", "offset": off["bootloader"]},
+                  {"path": f"../firmware/{tag}/{part_file('partitions')}", "offset": off["partitions"]},
+              ]
+              if t.get("includeBootApp0", True):
+                  parts.append({"path": f"../firmware/{tag}/{part_file('boot_app0')}", "offset": off["boot_app0"]})
+              parts.extend([
+                  {"path": f"../firmware/{tag}/{part_file('firmware')}", "offset": off["firmware"]},
+                  {"path": f"../firmware/{tag}/{part_file(fs_type)}", "offset": off[fs_type]},
+              ])
+              
+              # lisätty
+              mkdir -p "pages_dist/firmware/${TAG}" "pages_dist/manifests"
+              cp -f downloaded_targets/target-esp32-generic-6ch/*.bin "pages_dist/firmware/${TAG}/"
+              cp -f downloaded_targets/target-esp32s3/*.bin "pages_dist/firmware/${TAG}/"
+
+              manifest = {
+                  "name": f"Arska Node ({label})",
+                  "version": version,
+                  "new_install_prompt_erase": True,
+                  "builds": [{"chipFamily": chip_family, "parts": parts}],
+              }
+              manifest_file = f"{tag}-{slug}.json"
+              (manifest_dir / manifest_file).write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+
+              entries.append({
+                  "tag": tag,
+                  "target": slug,
+                  "label": f"{label} — {tag}",
+                  "chipFamily": chip_family,
+                  "flashSize": flash_size,
+                  "filesystem": fs_type,
+                  "filesystemPartition": fs_part,
+                  "sha": sha,
+                  "built_at": built_at,
+                  "run_ref": run_ref,
+                  "manifest": f"./manifests/{manifest_file}",
+                  "firmware": f"./firmware/{tag}/{part_file('firmware')}",
+                  "littlefs": f"./firmware/{tag}/{part_file(fs_type)}",
+              })
+
           prev_path = pathlib.Path(os.environ["PREV_RELEASES_PATH"])
           out = pathlib.Path("pages_dist/releases.json")
-
           data = {"latest": tag, "releases": []}
           if prev_path.exists():
               try:
@@ -282,33 +334,25 @@ jobs:
               except json.JSONDecodeError:
                   pass
 
-          entry = {
-              "tag": tag,
-              "target": "esp32-generic-6ch",
-              "label": f"ESP32 6ch — {tag}",
-              "sha": sha,
-              "built_at": built_at,
-              "run_ref": run_ref,
-              "manifest": f"./manifests/{tag}-esp32-generic-6ch.json",
-              "firmware": f"./firmware/{tag}/arska-{tag}-firmware.bin",
-              "littlefs": f"./firmware/{tag}/arska-{tag}-littlefs.bin",
-          }
-
+          keys = {(e["tag"], e["target"]) for e in entries}
           releases = [
               r for r in data.get("releases", [])
               if isinstance(r, dict)
-              and not (r.get("tag") == tag and r.get("target", "esp32-generic-6ch") == entry["target"])
+              and (r.get("tag"), r.get("target", "esp32-generic-6ch")) not in keys
           ]
-          releases.insert(0, entry)
+          data["releases"] = (entries + releases)[:40]
           data["latest"] = tag
-          data["releases"] = releases[:20]
 
           out.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
           PY
 
           rm -f "$PREV_RELEASES_TMP"
           python3 -m json.tool pages_dist/releases.json > /dev/null
+          for m in pages_dist/manifests/*.json; do
+            python3 -m json.tool "$m" > /dev/null
+          done
           ls -la "pages_dist/firmware/${TAG}" "pages_dist/manifests" pages_dist/releases.json
+               
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
         with:
