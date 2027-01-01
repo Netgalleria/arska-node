@@ -347,11 +347,16 @@ jobs:
           PY
 
           rm -f "$PREV_RELEASES_TMP"
-          python3 -m json.tool pages_dist/releases.json > /dev/null
-          for m in pages_dist/manifests/*.json; do
+          #tästä muutettu
+          shopt -s nullglob
+          manifests=(pages_dist/manifests/*.json)
+          echo "Manifestien määrä: ${#manifests[@]}"
+          for m in "${manifests[@]}"; do
             python3 -m json.tool "$m" > /dev/null
           done
+
           ls -la "pages_dist/firmware/${TAG}" "pages_dist/manifests" pages_dist/releases.json
+
                
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
