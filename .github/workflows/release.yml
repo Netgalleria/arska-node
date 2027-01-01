@@ -221,7 +221,21 @@ jobs:
             cp docs/index.html pages_dist/index.html
           fi
 
-          cp -f release_assets/arska-${TAG}-*.bin "pages_dist/firmware/${TAG}/"
+          echo "=== Diagnostiikka: .bin-tiedostot ==="
+          pwd
+          ls -la release_assets 2>/dev/null || echo "no release_assets"
+          find . -maxdepth 4 -name "*.bin" || true
+
+          shopt -s nullglob
+          bins=(release_assets/arska-"${TAG}"-*.bin)
+          if [ "${#bins[@]}" -eq 0 ]; then
+            bins=(release_assets/*.bin)
+          fi
+          if [ "${#bins[@]}" -eq 0 ]; then
+            echo "VIRHE: release_assets-kansiossa ei ole .bin-tiedostoja."
+            exit 1
+          fi
+          cp -f "${bins[@]}" "pages_dist/firmware/${TAG}/"
 
           cat <<EOF > "pages_dist/manifests/${TAG}-esp32-generic-6ch.json"
           {
@@ -270,6 +284,7 @@ jobs:
 
           entry = {
               "tag": tag,
+              "target": "esp32-generic-6ch",
               "label": f"ESP32 6ch — {tag}",
               "sha": sha,
               "built_at": built_at,
@@ -281,7 +296,8 @@ jobs:
 
           releases = [
               r for r in data.get("releases", [])
-              if isinstance(r, dict) and r.get("tag") != tag
+              if isinstance(r, dict)
+              and not (r.get("tag") == tag and r.get("target", "esp32-generic-6ch") == entry["target"])
           ]
           releases.insert(0, entry)
           data["latest"] = tag
@@ -293,7 +309,6 @@ jobs:
           rm -f "$PREV_RELEASES_TMP"
           python3 -m json.tool pages_dist/releases.json > /dev/null
           ls -la "pages_dist/firmware/${TAG}" "pages_dist/manifests" pages_dist/releases.json
-              
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
         with:
