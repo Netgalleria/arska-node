@@ -234,7 +234,7 @@
       renderTarget();
     }
 
-async function init() {
+    async function init() {
       try {
         const res = await fetch(`./releases.json?t=${Date.now()}`, { cache: "no-store" });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -278,17 +278,18 @@ async function init() {
             continue;
           }
 
-          if (!grouped.has(r.tag)) {
-            grouped.set(r.tag, {
+          let rel = grouped.get(r.tag);
+          if (!rel) {
+            rel = {
               tag: r.tag,
               sha: r.sha || "",
               built_at: r.built_at || "",
               run_ref: r.run_ref || "",
               targets: [],
-            });
+            };
+            grouped.set(r.tag, rel);
           }
 
-          const rel = grouped.get(r.tag);
           if (!rel.sha && r.sha) rel.sha = r.sha;
           if (!rel.built_at && r.built_at) rel.built_at = r.built_at;
           if (!rel.run_ref && r.run_ref) rel.run_ref = r.run_ref;
