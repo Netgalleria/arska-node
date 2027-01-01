@@ -209,7 +209,6 @@ jobs:
           GIT_SHA: ${{ github.sha }}
           RUN_REF: ${{ github.run_id }}.${{ github.run_attempt }}
           TARGETS_FILE: .github/release-targets.json
-
         run: |
           set -euo pipefail
           trap 'echo "VIRHE rivillä $LINENO (exit=$?)" >&2' ERR
@@ -294,11 +293,6 @@ jobs:
                   {"path": f"../firmware/{tag}/{part_file('firmware')}", "offset": off["firmware"]},
                   {"path": f"../firmware/{tag}/{part_file(fs_type)}", "offset": off[fs_type]},
               ])
-              
-              # lisätty
-              mkdir -p "pages_dist/firmware/${TAG}" "pages_dist/manifests"
-              cp -f downloaded_targets/target-esp32-generic-6ch/*.bin "pages_dist/firmware/${TAG}/"
-              cp -f downloaded_targets/target-esp32s3/*.bin "pages_dist/firmware/${TAG}/"
 
               manifest = {
                   "name": f"Arska Node ({label})",
@@ -349,16 +343,13 @@ jobs:
           PY
 
           rm -f "$PREV_RELEASES_TMP"
-          #tästä muutettu
+          python3 -m json.tool pages_dist/releases.json > /dev/null
           shopt -s nullglob
           manifests=(pages_dist/manifests/*.json)
-          echo "Manifestien määrä: ${#manifests[@]}"
           for m in "${manifests[@]}"; do
             python3 -m json.tool "$m" > /dev/null
           done
-
           ls -la "pages_dist/firmware/${TAG}" "pages_dist/manifests" pages_dist/releases.json
-
                
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
