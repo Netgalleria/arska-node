@@ -32,6 +32,6 @@ env.Append(CPPDEFINES=[
 
 FILENAME_VERSION_FS = 'data/data/version2.txt'
 hffs = """{}
-""".format(version))
+""".format(version)
 with open(FILENAME_VERSION_FS, 'w+') as f:
     f.write(hffs)
