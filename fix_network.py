@@ -14,7 +14,7 @@ import os
 
 pkg_dir = env.PioPlatform().get_package_dir("framework-arduinoespressif32")
 if pkg_dir:
-    libs = ["Network", "WiFi", "FS", "LittleFS", "HTTPClient", "WiFiClientSecure"]
+    libs = ["Network", "WiFi", "FS", "LittleFS", "HTTPClient", "WiFiClientSecure", "SPI"]
     paths = [
         os.path.join(pkg_dir, "libraries", name, "src")
         for name in libs
