@@ -287,7 +287,7 @@ bool check_filesystem_version() {
         return false;
 
     String current_version;
-    File info_file = FILESYSTEM.open("/data/version.txt", "r");
+    File info_file = FILESYSTEM.open("/data/version2.txt", "r");
 
     if (info_file.available()) {
         String current_fs_version = info_file.readStringUntil('\n'); // e.g. 0.92.0-rc1.1102 - 2022-09-28 12:24:56
