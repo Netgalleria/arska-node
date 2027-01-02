@@ -44,6 +44,7 @@ static bool connect_ethernet_boot() {
     Serial.println(F("Trying Ethernet if defined"));
     const auto &eth = hw_templates[hw_template_idx].eth;
     if (eth.bus == HW_ETH_BUS_NONE) {
+        Serial.println(F("DEBUG Ethernet not supported"));
         return false;
     }
 
