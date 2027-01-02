@@ -29,3 +29,9 @@ env.Append(CPPDEFINES=[
     ("ARSKA_BUILD_NUM", build_num),
     ("ARSKA_BUILD_UTC", q(build_utc)),
 ])
+
+FILENAME_VERSION_FS = 'data/data/version2.txt'
+hffs = """{}/{}/{}/{}
+""".format(q(version), q(sha),build_num, q(build_utc))
+with open(FILENAME_VERSION_FS, 'w+') as f:
+    f.write(hffs)
