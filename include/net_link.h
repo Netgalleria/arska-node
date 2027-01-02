@@ -7,11 +7,12 @@
 #include <ETH.h>
 bool net_link_try_ethernet_early();
 
-// Olimex ESP32-EVB Rev K defaults (overridable via build flags / macros)
-#ifndef ARSKA_ETH_PHY_TYPE
-#define ARSKA_ETH_PHY_TYPE ETH_PHY_LAN8720
-#endif
 
+#define ARSKA_PHY_LAN8720 ETH_PHY_LAN8720
+#define ARSKA_CLK_NONE    ETH_CLOCK_GPIO0_IN
+
+
+/*
 #ifndef ARSKA_ETH_PHY_ADDR
 #define ARSKA_ETH_PHY_ADDR 0
 #endif
@@ -48,6 +49,7 @@ bool net_link_try_ethernet_early();
 #define ARSKA_ETH_RXD1_PIN 26
 #endif
 
+
 // ESP32-EVB Rev K uses external 50 MHz clock input on GPIO0
 #ifndef ARSKA_ETH_CLK_MODE
 #define ARSKA_ETH_CLK_MODE ETH_CLOCK_GPIO0_IN
@@ -57,7 +59,7 @@ bool net_link_try_ethernet_early();
 #ifndef ARSKA_ETH_POWER_PIN
 #define ARSKA_ETH_POWER_PIN -1
 #endif
-
+*/
 #ifndef ARSKA_ETH_LINK_TIMEOUT_MS
 #define ARSKA_ETH_LINK_TIMEOUT_MS 6000
 #endif
@@ -68,6 +70,10 @@ bool net_link_try_ethernet_early();
 
 extern bool ethernet_active;
 
+#else
+
+#define ARSKA_PHY_LAN8720 0
+#define ARSKA_CLK_NONE    0
 
 #endif // ARSKA_ENABLE_ETH
 

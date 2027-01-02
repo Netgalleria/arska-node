@@ -706,6 +706,23 @@ struct device_db_struct
 
 device_db_struct device_db[] PROGMEM = {{"shelly1l", CH_TYPE_SHELLY_1GEN, 1}, {"shellyswitch", CH_TYPE_SHELLY_1GEN, 2}, {"shellyswitch25", CH_TYPE_SHELLY_1GEN, 2}, {"shelly4pro", CH_TYPE_SHELLY_1GEN, 4}, {"shellyplug", CH_TYPE_SHELLY_1GEN, 1}, {"shellyplug-s", CH_TYPE_SHELLY_1GEN, 1}, {"shellyem", CH_TYPE_SHELLY_1GEN, 1}, {"shellyem3", CH_TYPE_SHELLY_1GEN, 1}, {"shellypro2", CH_TYPE_SHELLY_2GEN, 2}};
 */
+
+enum hw_eth_bus_t : uint8_t {
+  HW_ETH_BUS_NONE = 0,
+  HW_ETH_BUS_RMII
+};
+
+struct hw_eth_struct {
+  hw_eth_bus_t bus;
+  uint8_t phy_type;   // esim. ETH_PHY_LAN8720 tai ETH_PHY_RTL8201
+  int8_t phy_addr;    // korttikohtainen osoite (tai -1)
+  int8_t mdc_gpio;    // -1 jos ei käytössä
+  int8_t mdio_gpio;
+  int8_t power_gpio;  // -1 jos ei käytössä
+  int8_t clk_mode;    // eth_clock_mode_t
+};
+
+
 struct hw_template_st
 {
   int id;
@@ -715,6 +732,7 @@ struct hw_template_st
   uint8_t energy_meter_gpio;
   uint8_t uart_tx_gpio_unused;
   hw_io_struct hw_io;
+  hw_eth_struct eth;
 };
 
 // Target/rule row stucture, elements of target array in channel, stored in non-volatile memory

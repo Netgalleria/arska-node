@@ -20,9 +20,11 @@ extern AsyncWebServer server_web;
 extern String wifi_mac_short;
 
 extern void set_timezone_ntp_settings(bool set_ntp);
+
 #ifdef MDNS_ENABLED
 extern void start_mdns_service();
 #endif
+
 extern void io_tasks(uint8_t state);
 extern bool is_http_relay(uint8_t ch_type);
 extern void clear_serial_input_buffer();
@@ -39,13 +41,18 @@ static bool connect_ethernet_boot() {
     }
     eth_boot_attempted = true;
 
-    Serial.println(F("Trying Ethernet pilot (ESP32-EVB Rev K defaults)..."));
-    if (!ETH.begin(ARSKA_ETH_PHY_TYPE,
-                   ARSKA_ETH_PHY_ADDR,
-                   ARSKA_ETH_MDC_PIN,
-                   ARSKA_ETH_MDIO_PIN,
-                   ARSKA_ETH_POWER_PIN,
-                   ARSKA_ETH_CLK_MODE)) {
+    Serial.println(F("Trying Ethernet if defined"));
+    const auto &eth = hw_templates[hw_template_idx].eth;
+    if (eth.bus == HW_ETH_BUS_NONE) {
+        return false;
+    }
+
+    if (!ETH.begin(static_cast<eth_phy_type_t>(eth.phy_type),
+                   eth.phy_addr,
+                   eth.mdc_gpio,
+                   eth.mdio_gpio,
+                   eth.power_gpio,
+                   static_cast<eth_clock_mode_t>(eth.clk_mode))) {
         Serial.println(F("ETH.begin() failed, falling back to WiFi."));
         return false;
     }
